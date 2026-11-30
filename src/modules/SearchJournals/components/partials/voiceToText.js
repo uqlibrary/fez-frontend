@@ -1,3 +1,6 @@
+// react-speech-recognition's precompiled code requires the global runtime.
+import 'regenerator-runtime/runtime';
+
 import React from 'react';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
