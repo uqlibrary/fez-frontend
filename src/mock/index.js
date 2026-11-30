@@ -284,7 +284,7 @@ export const setup = () => {
         .onGet(new RegExp(escapeRegExp(routes.EXISTING_RECORD_VERSION_API('.*', '.*').apiUrl)))
         // versions
         .reply(config => {
-            const mockRecords = [...mockData.recordVersion, ...mockData.recordVersionLegacy];
+            const mockRecords = [mockData.recordVersion, mockData.recordVersionLegacy];
             const matchedRecord = mockRecords.find(record => {
                 const tokens = config.url.split('/');
                 return (
@@ -313,7 +313,7 @@ export const setup = () => {
                 ...mockData.communitySearchList.data,
                 ...mockData.incompleteNTROlist.data,
                 ...mockData.internalTitleSearchList.data,
-                ...mockData.mockRecordToFix,
+                mockData.mockRecordToFix,
                 ...mockData.myRecordsList.data,
                 ...mockData.myDatasetList.data,
                 ...mockData.possibleUnclaimedList.data,
@@ -345,7 +345,7 @@ export const setup = () => {
                 ...mockData.trendingPublications.data,
                 ...mockData.unpublishedSearchList.data,
                 ...mockData.UQ353708.data,
-                ...mockData.UQ339703,
+                mockData.UQ339703,
             ];
             // const mockedPids = mockRecords.map(record => record.rek_pid);
             // console.log(`Mocking ${mockedPids.length} pids:`, mockedPids);
@@ -371,7 +371,7 @@ export const setup = () => {
                 ...mockData.communitySearchList.data,
                 ...mockData.incompleteNTROlist.data,
                 ...mockData.internalTitleSearchList.data,
-                ...mockData.mockRecordToFix,
+                mockData.mockRecordToFix,
                 ...mockData.myRecordsList.data,
                 ...mockData.myDatasetList.data,
                 ...mockData.possibleUnclaimedList.data,
@@ -403,7 +403,7 @@ export const setup = () => {
                 ...mockData.trendingPublications.data,
                 ...mockData.unpublishedSearchList.data,
                 ...mockData.UQ353708.data,
-                ...mockData.UQ339703,
+                mockData.UQ339703,
             ];
             // const mockedPids = mockRecords.map(record => record.rek_pid);
             // console.log(`Mocking ${mockedPids.length} pids:`, mockedPids);
@@ -458,7 +458,7 @@ export const setup = () => {
                 ...mockData.communitySearchList.data,
                 ...mockData.incompleteNTROlist.data,
                 ...mockData.internalTitleSearchList.data,
-                ...mockData.mockRecordToFix,
+                mockData.mockRecordToFix,
                 ...mockData.myRecordsList.data,
                 ...mockData.myDatasetList.data,
                 ...mockData.possibleUnclaimedList.data,
@@ -491,8 +491,8 @@ export const setup = () => {
                 ...mockData.trendingPublications.data,
                 ...mockData.unpublishedSearchList.data,
                 ...mockData.UQ353708.data,
-                ...mockData.UQ339703,
-                ...mockData.recordThatFailsDeletion,
+                mockData.UQ339703,
+                mockData.recordThatFailsDeletion,
             ];
             // const mockedPids = mockRecords.map(record => record.rek_pid);
             // console.log(`Mocking ${mockedPids.length} pids:`, mockedPids);
