@@ -1,6 +1,6 @@
 import React from 'react';
 import { formattedData } from 'mock/data/testing/publicationStats';
-import { PublicationStats } from './PublicationStats';
+import { PublicationStats, formatHindex } from './PublicationStats';
 import { rtlRender } from 'test-utils';
 
 function setup(testProps = {}) {
@@ -121,5 +121,32 @@ describe('PublicationStats component', () => {
         };
         const { container } = setup({ publicationsStats: fakeData });
         expect(container).toMatchSnapshot();
+    });
+
+    it('should render hindex values the API returns as strings', () => {
+        const fakeData = {
+            thomson_citation_count_i: { ...formattedData.thomson_citation_count_i, hindex: '1' },
+            scopus_citation_count_i: { ...formattedData.scopus_citation_count_i, hindex: 0 },
+        };
+        const { getByText } = setup({ publicationsStats: fakeData });
+        expect(getByText('1')).toBeInTheDocument();
+    });
+
+    it.each([
+        [12, '12'],
+        ['12', '12'],
+        [0.51, '1'],
+        ['0.9', '1'],
+        [0.499, 'N/A'],
+        [0, 'N/A'],
+        ['0', 'N/A'],
+        ['', 'N/A'],
+        [null, 'N/A'],
+        [undefined, 'N/A'],
+        ['abc', 'N/A'],
+        [-0.4, 'N/A'],
+        [Infinity, 'N/A'],
+    ])('formatHindex(%p) should return %p', (value, expected) => {
+        expect(formatHindex(value, 'N/A')).toBe(expected);
     });
 });
