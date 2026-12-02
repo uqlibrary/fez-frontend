@@ -9,6 +9,7 @@ import {
     WithReduxStore,
     WithMemoryRouter,
     fireEvent,
+    userEvent,
     waitForText,
     spyOnWindowLocationMethod,
 } from 'test-utils';
@@ -87,6 +88,21 @@ describe('Application component', () => {
     it('should render loading screen while account is loading', () => {
         const { container } = setup({ accountLoading: true });
         expect(container).toMatchSnapshot();
+    });
+
+    it('should render the page landmarks', () => {
+        const { getByRole } = setup({ account, author });
+        expect(getByRole('banner')).toBeInTheDocument();
+        expect(getByRole('search', { name: 'Site search' })).toBeInTheDocument();
+        expect(getByRole('main')).toHaveAttribute('id', 'content-container');
+    });
+
+    it('should have a skip link that moves focus to the main content', () => {
+        const { getByRole } = setup({ account, author });
+        const skipLink = getByRole('link', { name: 'Skip to main content' });
+        expect(skipLink).toHaveAttribute('href', '#content-container');
+        fireEvent.click(skipLink);
+        expect(getByRole('main')).toHaveFocus();
     });
 
     it('should render for anon user', () => {
@@ -183,13 +199,13 @@ describe('Application component', () => {
         expect(mockUseNavigate).toHaveBeenCalledWith('/admin/dashboard', { replace: true });
     });
 
-    it('should redirect to logout page', () => {
+    it('should redirect to logout page', async () => {
         const { getByRole } = setup({
             account: account,
             author: author,
         });
 
-        fireEvent.click(getByRole('button', { name: /Log out/i }));
+        await userEvent.click(getByRole('button', { name: /Log out/i }));
         expect(assignMock).toHaveBeenCalledWith('https://auth.library.uq.edu.au/logout?url=aHR0cDovL2xvY2FsaG9zdC8=');
     });
 

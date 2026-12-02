@@ -101,6 +101,7 @@ exports[`Component FixRecord should render fix record form 1`] = `
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -323,7 +324,7 @@ exports[`Component FixRecord should render fix record form 1`] = `
                     <div
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      aria-labelledby="fix-action-select"
+                      aria-labelledby="fix-action-label fix-action-select"
                       aria-required="true"
                       class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                       data-testid="fix-action-select"
@@ -583,6 +584,7 @@ exports[`Component FixRecord should render record citation, two actions in selec
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -805,7 +807,7 @@ exports[`Component FixRecord should render record citation, two actions in selec
                     <div
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      aria-labelledby="fix-action-select"
+                      aria-labelledby="fix-action-label fix-action-select"
                       aria-required="true"
                       class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                       data-testid="fix-action-select"
@@ -955,6 +957,7 @@ exports[`Component FixRecord should render unclaim form 1`] = `
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -1177,7 +1180,7 @@ exports[`Component FixRecord should render unclaim form 1`] = `
                     <div
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      aria-labelledby="fix-action-select"
+                      aria-labelledby="fix-action-label fix-action-select"
                       aria-required="true"
                       class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                       data-testid="fix-action-select"

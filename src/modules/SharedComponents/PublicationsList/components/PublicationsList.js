@@ -7,6 +7,8 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
+import InputLabel from '@mui/material/InputLabel';
+import { visuallyHidden } from '@mui/utils';
 
 import { PublicationCitation } from 'modules/SharedComponents/PublicationCitation';
 import { useRecordsSelector } from 'hooks';
@@ -97,14 +99,17 @@ export const PublicationsList = ({
                         sx={{ alignItems: 'center', margin: 0 }}
                         control={
                             <Checkbox
-                                inputProps={{
-                                    'data-testid': 'select-all-publications-input',
-                                    id: 'select-all-publications-input',
+                                slotProps={{
+                                    input: {
+                                        'data-testid': 'select-all-publications-input',
+                                        id: 'select-all-publications-input',
+                                    },
                                 }}
                                 onChange={handleSelectAll}
                                 name="select-all-publications"
                                 checked={allSelected}
                                 indeterminate={!allSelected && Object.keys(recordsSelected).length > 0}
+                                tabIndex={0}
                             />
                         }
                         label={
@@ -136,15 +141,22 @@ export const PublicationsList = ({
                 {publicationsList.map((publication, index) => (
                     <Grid container spacing={0} alignItems="flex-start" key={`publication-${index}`}>
                         <Grid size={{ xs: 2, sm: 1 }}>
+                            <InputLabel id={`select-publication-${index}-label`} sx={visuallyHidden}>
+                                {locale.components.publicationsList.selectPublicationText}
+                            </InputLabel>
                             <Checkbox
-                                inputProps={{
-                                    'data-analyticsid': `select-publication-${index}-input`,
-                                    'data-testid': `select-publication-${index}-input`,
-                                    id: `select-publication-${index}-input`,
+                                slotProps={{
+                                    input: {
+                                        'aria-labelledby': `select-publication-${index}-label`,
+                                        'data-analyticsid': `select-publication-${index}-input`,
+                                        'data-testid': `select-publication-${index}-input`,
+                                        id: `select-publication-${index}-input`,
+                                    },
                                 }}
                                 name={`select-publication-${index}-input`}
                                 onChange={handleChange(publication)}
                                 checked={recordsSelected.hasOwnProperty(publication.rek_pid)}
+                                tabIndex={0}
                             />
                         </Grid>
                         <Grid size={{ xs: 10, sm: 11 }}>{renderPublicationCitation(index, publication)}</Grid>

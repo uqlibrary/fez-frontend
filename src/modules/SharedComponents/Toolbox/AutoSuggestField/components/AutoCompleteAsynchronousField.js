@@ -4,6 +4,7 @@ import { throttle } from 'throttle-debounce';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import CircularProgress from '@mui/material/CircularProgress';
+import { visuallyHidden } from '@mui/utils';
 
 export const AutoCompleteAsynchronousField = React.forwardRef(
     (
@@ -165,7 +166,7 @@ export const AutoCompleteAsynchronousField = React.forwardRef(
                             placeholder={placeholder}
                             helperText={(error && errorText) || ''}
                             fullWidth
-                            label={!hideLabel && floatingLabelText}
+                            label={floatingLabelText}
                             value={inputValue}
                             onChange={handleSearchTextChange}
                             required={required}
@@ -187,6 +188,11 @@ export const AutoCompleteAsynchronousField = React.forwardRef(
                                     ),
                                 },
 
+                                inputLabel: {
+                                    ...params.InputLabelProps,
+                                    sx: { ...(hideLabel ? visuallyHidden : {}) },
+                                },
+
                                 htmlInput: {
                                     ...params.inputProps,
                                     'data-analyticsid': `${autoCompleteAsynchronousFieldId}-input`,
@@ -195,6 +201,7 @@ export const AutoCompleteAsynchronousField = React.forwardRef(
 
                                 formHelperText: {
                                     'data-testid': `${autoCompleteAsynchronousFieldId}-helper-text`,
+                                    'aria-live': 'polite',
                                 },
                             }}
                             inputRef={ref}

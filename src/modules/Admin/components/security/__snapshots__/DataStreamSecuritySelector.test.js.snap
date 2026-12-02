@@ -2,7 +2,7 @@
 
 exports[`DataStreamSecuritySelector component should hide derivative datastreams 1`] = `
 <DocumentFragment>
-  <h6
+  <h5
     class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
   />
   <div
@@ -57,7 +57,7 @@ exports[`DataStreamSecuritySelector component should hide derivative datastreams
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
-              aria-labelledby="dsi-security-policy-0-select"
+              aria-labelledby="dsi-security-policy-0-label dsi-security-policy-0-select"
               aria-required="true"
               class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
               data-testid="dsi-security-policy-0-select"
@@ -111,7 +111,7 @@ Compared values have no visual difference."
 
 exports[`DataStreamSecuritySelector component should render default view 1`] = `
 <DocumentFragment>
-  <h6
+  <h5
     class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
   />
   <div
@@ -166,7 +166,7 @@ exports[`DataStreamSecuritySelector component should render default view 1`] = `
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
-              aria-labelledby="dsi-security-policy-0-select"
+              aria-labelledby="dsi-security-policy-0-label dsi-security-policy-0-select"
               aria-required="true"
               class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
               data-testid="dsi-security-policy-0-select"
@@ -210,7 +210,7 @@ exports[`DataStreamSecuritySelector component should render default view 1`] = `
 
 exports[`DataStreamSecuritySelector component should show non-derivative datastreams 1`] = `
 <DocumentFragment>
-  <h6
+  <h5
     class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
   />
   <div
@@ -265,7 +265,7 @@ exports[`DataStreamSecuritySelector component should show non-derivative datastr
             <div
               aria-expanded="false"
               aria-haspopup="listbox"
-              aria-labelledby="dsi-security-policy-0-select"
+              aria-labelledby="dsi-security-policy-0-label dsi-security-policy-0-select"
               aria-required="true"
               class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
               data-testid="dsi-security-policy-0-select"

@@ -51,6 +51,7 @@ exports[`AdminContainer component should render default view 1`] = `
                     <input
                       class="PrivateSwitchBase-input MuiSwitch-input css-MuiSwitchBase-root"
                       role="switch"
+                      tabindex="0"
                       type="checkbox"
                       value="tabbed"
                     />
@@ -262,7 +263,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                     data-testid="rek-ismemberof-0"
                                     id="rek-ismemberof-0"
                                     role="button"
-                                    tabindex="-1"
+                                    tabindex="0"
                                   >
                                     <span
                                       class="MuiChip-label MuiChip-labelMedium css-MuiChip-label"
@@ -287,7 +288,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                     data-testid="rek-ismemberof-1"
                                     id="rek-ismemberof-1"
                                     role="button"
-                                    tabindex="-1"
+                                    tabindex="0"
                                   >
                                     <span
                                       class="MuiChip-label MuiChip-labelMedium css-MuiChip-label"
@@ -403,7 +404,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-herdc-code-select"
+                                  aria-labelledby="rek-herdc-code-label rek-herdc-code-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-herdc-code-select"
                                   id="rek-herdc-code-select"
@@ -462,7 +463,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-herdc-status-select"
+                                  aria-labelledby="rek-herdc-status-label rek-herdc-status-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-herdc-status-select"
                                   id="rek-herdc-status-select"
@@ -521,7 +522,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-institutional-status-select"
+                                  aria-labelledby="rek-institutional-status-label rek-institutional-status-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-institutional-status-select"
                                   id="rek-institutional-status-select"
@@ -575,7 +576,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-refereed-source-select"
+                                  aria-labelledby="rek-refereed-source-label rek-refereed-source-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-refereed-source-select"
                                   id="rek-refereed-source-select"
@@ -629,7 +630,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-content-indicator-select"
+                                  aria-labelledby="rek-content-indicator-label rek-content-indicator-select"
                                   class="MuiSelect-select MuiSelect-standard MuiSelect-multiple MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-content-indicator-select"
                                   id="rek-content-indicator-select"
@@ -688,7 +689,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-oa-status-select"
+                                  aria-labelledby="rek-oa-status-label rek-oa-status-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-oa-status-select"
                                   id="rek-oa-status-select"
@@ -742,7 +743,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-oa-status-type-select"
+                                  aria-labelledby="rek-oa-status-type-label rek-oa-status-type-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-oa-status-type-select"
                                   id="rek-oa-status-type-select"
@@ -801,7 +802,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-license-select"
+                                  aria-labelledby="rek-license-label rek-license-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-license-select"
                                   id="rek-license-select"
@@ -1394,7 +1395,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-language-select"
+                                  aria-labelledby="rek-language-label rek-language-select"
                                   class="MuiSelect-select MuiSelect-standard MuiSelect-multiple MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-language-select"
                                   id="rek-language-select"
@@ -1658,6 +1659,8 @@ exports[`AdminContainer component should render default view 1`] = `
                               />
                               <p
                                 class="MuiFormHelperText-root css-MuiFormHelperText-root"
+                                data-testid="rek-issn-helper-text"
+                                id="rek-issn-helper-text"
                               />
                             </div>
                           </div>
@@ -1929,11 +1932,11 @@ exports[`AdminContainer component should render default view 1`] = `
                                       >
                                         <input
                                           aria-invalid="false"
+                                          aria-label="Day"
                                           class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                                           data-analyticsid="rek-date-day-input"
                                           data-testid="rek-date-day-input"
                                           id="rek-date-day-input"
-                                          label="day"
                                           maxlength="2"
                                           name="day"
                                           placeholder="Day"
@@ -1946,13 +1949,19 @@ exports[`AdminContainer component should render default view 1`] = `
                                   <div
                                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
                                   >
+                                    <label
+                                      class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-MuiFormLabel-root-MuiInputLabel-root"
+                                      id="rek-date-month-label"
+                                    >
+                                      Month
+                                    </label>
                                     <div
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                     >
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="rek-date-month-select"
+                                        aria-labelledby="rek-date-month-label rek-date-month-select"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-analyticsid="rek-date-month-select"
                                         data-testid="rek-date-month-select"
@@ -1969,7 +1978,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                         data-analyticsid="rek-date-month-input"
                                         data-testid="rek-date-month-input"
                                         id="rek-date-month-input"
-                                        label="month"
                                         maxlength="2"
                                         name="month"
                                         placeholder="Month"
@@ -2000,11 +2008,11 @@ exports[`AdminContainer component should render default view 1`] = `
                                       >
                                         <input
                                           aria-invalid="false"
+                                          aria-label="Year"
                                           class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                                           data-analyticsid="rek-date-year-input"
                                           data-testid="rek-date-year-input"
                                           id="rek-date-year-input"
-                                          label="year"
                                           maxlength="4"
                                           name="year"
                                           placeholder="Year"
@@ -2854,6 +2862,8 @@ exports[`AdminContainer component should render default view 1`] = `
                               />
                               <p
                                 class="MuiFormHelperText-root css-MuiFormHelperText-root"
+                                data-testid="rek-keywords-helper-text"
+                                id="rek-keywords-helper-text"
                               />
                             </div>
                           </div>
@@ -3363,6 +3373,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   class="MuiTableContainer-root css-MuiTableContainer-root"
                                 >
                                   <table
+                                    aria-label="This work's authors"
                                     class="MuiTable-root MuiTable-stickyHeader css-MuiTable-root"
                                     style="--header-mrt_row_expand-size: 20; --col-mrt_row_expand-size: 20; --header-nameAsPublished-size: 250; --col-nameAsPublished-size: 250; --header-uqIdentifier-size: 150; --col-uqIdentifier-size: 150; --header-mrt_row_actions-size: 100; --col-mrt_row_actions-size: 100;"
                                   >
@@ -4120,6 +4131,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   class="MuiTableContainer-root css-MuiTableContainer-root"
                                 >
                                   <table
+                                    aria-label="This work's authors"
                                     class="MuiTable-root MuiTable-stickyHeader css-MuiTable-root"
                                     style="--header-mrt_row_expand-size: 20; --col-mrt_row_expand-size: 20; --header-nameAsPublished-size: 250; --col-nameAsPublished-size: 250; --header-uqIdentifier-size: 150; --col-uqIdentifier-size: 150; --header-mrt_row_actions-size: 100; --col-mrt_row_actions-size: 100;"
                                   >
@@ -6553,6 +6565,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   data-indeterminate="false"
                                   data-testid="attributionIncomplete-input"
                                   id="attributionIncomplete-input"
+                                  tabindex="0"
                                   type="checkbox"
                                 />
                                 <svg
@@ -6795,7 +6808,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="embargoed-oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -6921,7 +6933,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7047,7 +7058,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7173,7 +7183,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7299,7 +7308,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7425,7 +7433,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7551,7 +7558,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7677,7 +7683,6 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-testid="oa-icon"
                                       focusable="false"
                                       role="img"
-                                      tabindex="0"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -8463,7 +8468,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   aria-expanded="false"
                                   aria-haspopup="listbox"
-                                  aria-labelledby="rek-sensitive-handling-note-id-select"
+                                  aria-labelledby="rek-sensitive-handling-note-id-label rek-sensitive-handling-note-id-select"
                                   class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                   data-testid="rek-sensitive-handling-note-id-select"
                                   id="rek-sensitive-handling-note-id-select"
@@ -8563,6 +8568,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   data-indeterminate="false"
                                   data-testid="rek-copyright-input"
                                   id="rek-copyright-input"
+                                  tabindex="0"
                                   type="checkbox"
                                 />
                                 <svg
@@ -8673,12 +8679,12 @@ exports[`AdminContainer component should render default view 1`] = `
                               class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                               style="padding: 24px; background-color: rgba(0, 0, 0, 0.05);"
                             >
-                              <h6
+                              <h5
                                 class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                                 style="margin-top: -8px;"
                               >
                                 Inherited security policy details
-                              </h6>
+                              </h5>
                               <div
                                 class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-MuiGrid-root"
                                 style="margin-top: 8px;"
@@ -8686,20 +8692,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:3935
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     System Documentation and Instructions
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -8713,20 +8719,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:230658
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     UQ Library - Scholarly Communication and Digitisation Services
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -8755,6 +8761,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   data-indeterminate="false"
                                   data-testid="rek-security-inherited-input"
                                   id="rek-security-inherited-input"
+                                  tabindex="0"
                                   type="checkbox"
                                 />
                                 <svg
@@ -8826,12 +8833,12 @@ exports[`AdminContainer component should render default view 1`] = `
                               class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                               style="padding: 24px; background-color: rgba(0, 0, 0, 0.05);"
                             >
-                              <h6
+                              <h5
                                 class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                                 style="margin-top: -8px;"
                               >
                                 Inherited datastream security policy details
-                              </h6>
+                              </h5>
                               <div
                                 class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-MuiGrid-root"
                                 style="margin-top: 8px;"
@@ -8839,20 +8846,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:3935
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     System Documentation and Instructions
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -8866,20 +8873,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:230658
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     UQ Library - Scholarly Communication and Digitisation Services
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -8896,11 +8903,11 @@ exports[`AdminContainer component should render default view 1`] = `
                           <div
                             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                           >
-                            <h6
+                            <h5
                               class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                             >
                               Override datastream security policy details
-                            </h6>
+                            </h5>
                             <div
                               style="margin-top: 8px; padding: 16px;"
                             >
@@ -8954,7 +8961,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-0-select"
+                                        aria-labelledby="dsi-security-policy-0-label dsi-security-policy-0-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-0-select"
@@ -9038,7 +9045,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-1-select"
+                                        aria-labelledby="dsi-security-policy-1-label dsi-security-policy-1-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-1-select"
@@ -9122,7 +9129,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-2-select"
+                                        aria-labelledby="dsi-security-policy-2-label dsi-security-policy-2-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-2-select"
@@ -9206,7 +9213,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-3-select"
+                                        aria-labelledby="dsi-security-policy-3-label dsi-security-policy-3-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-3-select"
@@ -9290,7 +9297,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-4-select"
+                                        aria-labelledby="dsi-security-policy-4-label dsi-security-policy-4-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-4-select"
@@ -9374,7 +9381,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-5-select"
+                                        aria-labelledby="dsi-security-policy-5-label dsi-security-policy-5-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-5-select"
@@ -9458,7 +9465,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-6-select"
+                                        aria-labelledby="dsi-security-policy-6-label dsi-security-policy-6-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-6-select"
@@ -9542,7 +9549,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       <div
                                         aria-expanded="false"
                                         aria-haspopup="listbox"
-                                        aria-labelledby="dsi-security-policy-7-select"
+                                        aria-labelledby="dsi-security-policy-7-label dsi-security-policy-7-select"
                                         aria-required="true"
                                         class="MuiSelect-select MuiSelect-standard MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                                         data-testid="dsi-security-policy-7-select"

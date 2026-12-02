@@ -258,7 +258,7 @@ export const AuthorsListWithAffiliates = ({ contributorEditorId, disabled, list,
                                     onKeyPress={handleKeyPress}
                                     textFieldId={contributorEditorId}
                                     error={!!error}
-                                    errorText={validation.maxLength255Validator(value)}
+                                    errorText={validation.required(value) || validation.maxLength255Validator(value)}
                                     label={nameAsPublishedLabel}
                                     placeholder={nameAsPublishedHint}
                                     required
@@ -544,6 +544,7 @@ export const AuthorsListWithAffiliates = ({ contributorEditorId, disabled, list,
             },
         },
         muiTableProps: {
+            'aria-label': "This work's authors with affiliates",
             sx: {
                 borderCollapse: 'collapse',
             },
