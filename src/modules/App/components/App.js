@@ -8,6 +8,7 @@ import locale from 'locale/global';
 import { isFileUrl } from 'config/routes';
 import { redirectUserToLogin } from 'helpers/redirectUserToLogin';
 import { useQueryRedirector } from 'hooks/useQueryRedirector';
+import { useFocusPageOnNavigate } from 'hooks/useFocusPageOnNavigate';
 
 // application components
 import { AppLoader, ContentLoader, InlineLoader } from 'modules/SharedComponents/Toolbox/Loaders';
@@ -39,6 +40,29 @@ const StyledGrid = styled(Grid)({
     maxHeight: '100%',
     height: '100%',
 });
+// Skip link: the first thing in the tab order, hidden until it has keyboard focus (WCAG 2.4.1).
+const StyledSkipLink = styled('a')(({ theme }) => ({
+    position: 'absolute',
+    left: '-10000px',
+    top: 'auto',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    '&:focus': {
+        position: 'fixed',
+        left: '8px',
+        top: '8px',
+        width: 'auto',
+        height: 'auto',
+        zIndex: theme.zIndex.tooltip + 1,
+        padding: '8px 16px',
+        backgroundColor: theme.palette.common.white,
+        color: theme.palette.primary.main,
+        fontWeight: theme.typography.fontWeightMedium,
+        outline: `4px solid ${theme.palette.accent.main}`,
+    },
+}));
+
 const StyledGridCard = styled(Grid)(({ theme }) => ({
     maxWidth: '1200px',
     margin: '0 auto',
@@ -49,10 +73,12 @@ const StyledGridCard = styled(Grid)(({ theme }) => ({
     },
 }));
 
-const StyledAppTitle = styled(Typography, {
-    shouldForwardProp: prop => prop !== 'indentTitle',
-})(({ theme, indentTitle }) => ({
-    ...(indentTitle ? { textIndent: '282px' } : {}),
+// Width of "<title> : Celebrating 20 years" at the title font size, from the title length (the suffix varies
+// per environment). Measured in Montserrat at 24px: ~11.1em for the tagline plus up to ~0.65em per title
+// character; it slightly overestimates, so the tagline hides rather than clips.
+const taglineMinWidthEm = (11.1 + 0.65 * locale.global.title.trim().length).toFixed(2);
+
+const StyledAppTitle = styled(Typography)(({ theme }) => ({
     // Keep the semantic h1 (and its Montserrat), but size the banner title for the header rather than
     // the document h1 scale (DS h1 = 40px would overflow). DS $font-size-xxl (24px), fixed across widths.
     fontSize: '1.5rem',
@@ -66,6 +92,15 @@ const StyledAppTitle = styled(Typography, {
         textDecoration: 'none',
         '&:hover': {
             textDecoration: 'underline',
+        },
+    },
+    // Size the title against its own cell rather than the viewport: the docked drawer and the search box
+    // both eat into the space, so a viewport breakpoint can't tell when the tagline fits (zoom left it
+    // clipped behind the search box). Hide the tagline when the cell is narrower than the full title.
+    containerType: 'inline-size',
+    [`@container (max-width: ${taglineMinWidthEm}em)`]: {
+        '& .appTitleTagline': {
+            display: 'none',
         },
     },
 }));
@@ -84,6 +119,7 @@ const AppClass = ({
 }) => {
     const navigate = useNavigate();
     const location = useLocation();
+    useFocusPageOnNavigate(location.pathname, 'content-container');
 
     const hadLoggedInUser = useRef(false);
     const [sessionExpiredConfirmationBox, setSessionExpiredConfirmationBox] = useState(null);
@@ -260,7 +296,6 @@ const AppClass = ({
         isHdrStudent: isHdrStudent,
     });
     const titleOffset = docked && !isThesisSubmissionPage ? 284 : 0;
-    const isIndex = location.pathname === '/';
     const isAdminPage =
         location.pathname?.startsWith('/admin') ||
         location.pathname?.startsWith('/batch-import') ||
@@ -287,9 +322,20 @@ const AppClass = ({
         return null;
     };
 
+    const skipToMainContent = event => {
+        event.preventDefault();
+        document.getElementById('content-container')?.focus();
+    };
+
     return (
         <StyledGrid container sx={{ width: '100%' }}>
+            <StyledSkipLink href="#content-container" id="skip-to-main-content" onClick={skipToMainContent}>
+                {locale.global.skipNav.title}
+            </StyledSkipLink>
             <Meta routesConfig={routesConfig} />
+            {/* UQ Design System header is a solid $purple-500 (#51247a), applied here via color="primary"
+                (-> primary.main). The DS deprecated the purple->magenta gradient for the header - the
+                gradient is commented out in the DS header component and now applies only to the hero. */}
             <AppBar className="AppBar" color="primary" position="fixed">
                 <Toolbar sx={{ height: '70px' }}>
                     <Grid
@@ -334,14 +380,14 @@ const AppClass = ({
                         >
                             <Grid container spacing={2} alignItems="center" justifyContent="flex-start" wrap={'nowrap'}>
                                 {!docked && !menuDrawerOpen && (
-                                    <Grid sx={{ display: { xs: 'none', sm: 'block' } }}>
+                                    <Grid sx={{ display: { xs: 'none', sm: 'block' }, flexShrink: 0 }}>
                                         <div id="logo" className="smallLogo" style={{ height: 66, width: 60 }}>
                                             {locale.global.logo.label}
                                         </div>
                                     </Grid>
                                 )}
-                                <Grid size="auto" style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                    <StyledAppTitle variant="h1" component={'h1'} noWrap indentTitle={docked}>
+                                <Grid size="grow" style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                    <StyledAppTitle variant="h1" component={'h1'} noWrap>
                                         {locale.global.appTitle}
                                     </StyledAppTitle>
                                 </Grid>
@@ -350,13 +396,7 @@ const AppClass = ({
                         {/* Search */}
                         {!isThesisSubmissionPage && !isSearchPage && (
                             <Grid size={{ xs: 2, sm: 4 }}>
-                                <SearchComponent
-                                    autoFocus={isIndex}
-                                    isMobile={isMobile}
-                                    isInHeader
-                                    showPrefixIcon
-                                    showMobileSearchButton
-                                />
+                                <SearchComponent isMobile={isMobile} isInHeader showPrefixIcon showMobileSearchButton />
                             </Grid>
                         )}
                         <Grid>
@@ -395,13 +435,18 @@ const AppClass = ({
                     onToggleDrawer={toggleDrawer}
                     isMobile={isMobile}
                     locale={{
-                        skipNavAriaLabel: locale.global.skipNav.ariaLabel,
-                        skipNavTitle: locale.global.skipNav.title,
                         closeMenuLabel: locale.global.mainNavButton.closeMenuLabel,
+                        navAriaLabel: locale.global.mainNavButton.navAriaLabel,
+                        opensInNewWindow: locale.global.opensInNewWindow,
                     }}
                 />
             )}
-            <div className="content-container" id="content-container" style={containerStyle}>
+            <main
+                className="content-container"
+                id="content-container"
+                style={{ ...containerStyle, outline: 'none' }}
+                tabIndex={-1}
+            >
                 <ScrollTop show containerId="content-container" />
 
                 <div id="espace-alerts-area" role="region" aria-label="eSpace alerts" style={{ paddingBottom: 24 }}>
@@ -422,7 +467,7 @@ const AppClass = ({
                         style={{ marginBottom: 12 }}
                     >
                         <StyledGridCard item>
-                            <Alert {...userStatusAlert} />
+                            <Alert {...userStatusAlert} announce="off" />
                         </StyledGridCard>
                     </Grid>
                 )}
@@ -448,7 +493,7 @@ const AppClass = ({
                         </React.Suspense>
                     </AccountContext.Provider>
                 )}
-            </div>
+            </main>
             <HelpDrawer />
             <OfflineSnackbar />
         </StyledGrid>

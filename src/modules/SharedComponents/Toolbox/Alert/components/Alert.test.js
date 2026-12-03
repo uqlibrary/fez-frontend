@@ -26,7 +26,7 @@ describe('Alert', () => {
         const { container, getByText, getByTestId } = setup();
         expect(getByText(/Title*/)).toBeInTheDocument();
         expect(getByText('Message')).toBeInTheDocument();
-        expect(getByTestId('WarningIcon')).toBeInTheDocument();
+        expect(getByTestId('WarningAmberIcon')).toBeInTheDocument();
         expect(container).toMatchSnapshot();
     });
 
@@ -39,7 +39,7 @@ describe('Alert', () => {
 
         expect(getByText(/This is an error title*/)).toBeInTheDocument();
         expect(getByText('This is an error message')).toBeInTheDocument();
-        expect(getByTestId('ErrorIcon')).toBeInTheDocument();
+        expect(getByTestId('HighlightOffIcon')).toBeInTheDocument();
         expect(container).toMatchSnapshot();
     });
     it('should render error type of alert by default', () => {
@@ -51,7 +51,7 @@ describe('Alert', () => {
 
         expect(getByText(/This is an error title*/)).toBeInTheDocument();
         expect(getByText('This is an error message')).toBeInTheDocument();
-        expect(getByTestId('ErrorIcon')).toBeInTheDocument();
+        expect(getByTestId('HighlightOffIcon')).toBeInTheDocument();
         expect(container).toMatchSnapshot();
     });
 
@@ -92,7 +92,7 @@ describe('Alert', () => {
 
         expect(getByText(/This is an info title*/)).toBeInTheDocument();
         expect(getByText('This is an info message')).toBeInTheDocument();
-        expect(getByTestId('InfoIcon')).toBeInTheDocument();
+        expect(getByTestId('InfoOutlinedIcon')).toBeInTheDocument();
         expect(container).toMatchSnapshot();
     });
 
@@ -159,7 +159,7 @@ describe('Alert', () => {
 
         expect(getByText(/This is an error title*/)).toBeInTheDocument();
         expect(getByText('This is an error message')).toBeInTheDocument();
-        expect(getByTestId('ErrorIcon')).toBeInTheDocument();
+        expect(getByTestId('HighlightOffIcon')).toBeInTheDocument();
         expect(getByTestId('action-button')).toBeInTheDocument();
 
         fireEvent.click(getByTestId('action-button'));
@@ -217,5 +217,100 @@ describe('Alert', () => {
         fireEvent.click(getByText(/Click me/));
         expect(actionFn).toHaveBeenCalledTimes(0);
         expect(container).toMatchSnapshot();
+    });
+
+    describe('live region announcements', () => {
+        it.each(['error', 'error_outline', 'warning', 'success', 'done'])('should use role="alert" for %s type', type => {
+            const { getByRole, queryByRole } = setup({ type });
+            expect(getByRole('alert')).toBeInTheDocument();
+            expect(queryByRole('status')).not.toBeInTheDocument();
+        });
+
+        it.each(['info', 'info_outline', 'help', 'help_outline'])(
+            'should use role="status" for %s type',
+            type => {
+                const { getByRole, queryByRole } = setup({ type });
+                expect(getByRole('status')).toBeInTheDocument();
+                expect(queryByRole('alert')).not.toBeInTheDocument();
+            },
+        );
+
+        it('should use role="alert" for a custom alert with an assertive customType', () => {
+            const { getByRole } = setup({ type: 'custom', customIcon: 'test', customType: 'error' });
+            expect(getByRole('alert')).toBeInTheDocument();
+        });
+
+        it('should use role="status" for a custom alert with a non-assertive customType', () => {
+            const { getByRole } = setup({ type: 'custom', customIcon: 'test', customType: 'info' });
+            expect(getByRole('status')).toBeInTheDocument();
+        });
+
+        it('should ignore customType when no customIcon is provided', () => {
+            const { getByRole } = setup({ type: 'info', customType: 'error' });
+            expect(getByRole('status')).toBeInTheDocument();
+        });
+
+        it('should not set a role or aria-live on the outer container', () => {
+            const { getByTestId } = setup();
+            const outer = getByTestId('alert');
+            expect(outer).not.toHaveAttribute('role');
+            expect(outer).not.toHaveAttribute('aria-live');
+        });
+
+        it('should only include the title and message in the live region', () => {
+            const { getByRole, queryByTestId } = setup({ type: 'error' });
+            const liveRegion = getByRole('alert');
+            expect(liveRegion).toHaveTextContent('Title');
+            expect(liveRegion).toHaveTextContent('Message');
+            expect(liveRegion).not.toHaveTextContent('button');
+            expect(liveRegion).not.toContainElement(queryByTestId('action-button'));
+            expect(liveRegion).not.toContainElement(queryByTestId('dismiss'));
+        });
+
+        it('should not render a title element when no title is provided', () => {
+            const { getByRole } = setup({ title: undefined });
+            expect(getByRole('alert').querySelector('b')).not.toBeInTheDocument();
+        });
+
+        it.each(['error', 'warning', 'info', 'done'])(
+            'should not render any live region when announce is "off" for %s type',
+            type => {
+                const { queryByRole, getByText } = setup({ type, announce: 'off' });
+                expect(queryByRole('alert')).not.toBeInTheDocument();
+                expect(queryByRole('status')).not.toBeInTheDocument();
+                expect(getByText('Message')).toBeInTheDocument();
+                expect(getByText(/Title/)).toBeInTheDocument();
+            },
+        );
+
+        it.each(['error', 'warning', 'info', 'info_outline', 'help', 'done', 'success'])(
+            'should use role="alert" when announce is "assertive" for %s type',
+            type => {
+                const { getByRole, queryByRole } = setup({ type, announce: 'assertive' });
+                expect(getByRole('alert')).toBeInTheDocument();
+                expect(queryByRole('status')).not.toBeInTheDocument();
+            },
+        );
+
+        it('should use role="alert" when announce is "assertive" for a custom alert', () => {
+            const { getByRole } = setup({
+                type: 'custom',
+                customIcon: 'test',
+                customType: 'info',
+                announce: 'assertive',
+            });
+            expect(getByRole('alert')).toBeInTheDocument();
+        });
+
+        it('should choose the role from the type by default and when announce is "auto"', () => {
+            const { getByRole, rerender } = setup({ type: 'error' });
+            expect(getByRole('alert')).toBeInTheDocument();
+
+            rerender(<Alert message="Message" type="error" announce="auto" />);
+            expect(getByRole('alert')).toBeInTheDocument();
+
+            rerender(<Alert message="Message" type="info" announce="auto" />);
+            expect(getByRole('status')).toBeInTheDocument();
+        });
     });
 });

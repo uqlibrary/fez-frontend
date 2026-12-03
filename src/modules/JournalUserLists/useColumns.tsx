@@ -105,6 +105,7 @@ export const useColumns = ({
                 minWidth: 250,
                 flex: 1,
                 cellClassName: 'cell-styled',
+                rowHeader: true,
             },
             {
                 field: 'is_public',
@@ -114,7 +115,12 @@ export const useColumns = ({
                 headerAlign: 'center',
                 align: 'center',
                 renderCell: (props: GridRenderCellParams) => (
-                    <span data-testid={`fjl-is-public-${props.id}`}>{(props.value && <Done />) || '-'}</span>
+                    <span data-testid={`fjl-is-public-${props.id}`}>
+                        {(props.value && (
+                            <Done role="img" aria-label={`${props.row.label} is shareable`} aria-hidden="false" />
+                        )) ||
+                            '-'}
+                    </span>
                 ),
                 renderEditCell: (props: GridRenderEditCellParams) => (
                     <Switch

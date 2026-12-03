@@ -82,8 +82,10 @@ export const SimpleSearchComponent = ({
         // Perform search
         onSearch();
 
-        // Blur the input so the mobile keyboard is deactivated
-        event && event.target && event.target.blur();
+        // Blur the input so the mobile keyboard is deactivated. Not in the header: that search opens the results
+        // page, which moves focus to its heading. Blurring here would drop focus to the document while it still
+        // has the previous page's title, and NVDA would announce that stale title.
+        !isInHeader && event && event.target && event.target.blur();
     };
 
     const _handleSubmit = event => {
@@ -94,7 +96,12 @@ export const SimpleSearchComponent = ({
     const ariaLabel = { 'aria-label': txt.ariaInputLabel };
     return (
         <React.Fragment>
-            <form style={{ margin: 8 }} onSubmit={_handleSubmit}>
+            <form
+                style={{ margin: 8 }}
+                onSubmit={_handleSubmit}
+                role="search"
+                aria-label={isInHeader ? txt.siteSearchAriaLabel : txt.pageSearchAriaLabel}
+            >
                 {isInHeader ? (
                     <React.Fragment>
                         {/* DESKTOP in header */}
@@ -116,9 +123,13 @@ export const SimpleSearchComponent = ({
                             className={classes.inHeader}
                         >
                             {showPrefixIcon && (
-                                <Grid size="auto" sx={{ padding: '4px' }}>
+                                <Grid size="auto" sx={{ padding: '4px', display: 'flex', alignItems: 'center' }}>
                                     <Search
-                                        sx={theme => ({ fill: theme.palette.secondary.main, opacity: 0.66 })}
+                                        sx={theme => ({
+                                            display: 'flex',
+                                            fill: theme.palette.secondary.main,
+                                            opacity: 0.66,
+                                        })}
                                         className={classes.searchIconPrefix}
                                     />
                                 </Grid>
@@ -127,7 +138,7 @@ export const SimpleSearchComponent = ({
                                 <TextField
                                     textFieldId="simple-search"
                                     type="search"
-                                    autoComplete={'search'}
+                                    autoComplete={'on'}
                                     fullWidth
                                     autoFocus={autoFocus}
                                     label={''}
@@ -188,7 +199,11 @@ export const SimpleSearchComponent = ({
                                     >
                                         {showMobileSearchButton && (
                                             <Grid>
-                                                <IconButton onClick={_handleToggleMobile} size="large">
+                                                <IconButton
+                                                    onClick={_handleToggleMobile}
+                                                    size="large"
+                                                    aria-label={txt.mobileSearchCloseButtonAriaLabel}
+                                                >
                                                     <Close
                                                         sx={theme => ({
                                                             fill: theme.palette.secondary.main,
@@ -232,6 +247,7 @@ export const SimpleSearchComponent = ({
                                         {showMobileSearchButton && (
                                             <Grid>
                                                 <IconButton
+                                                    aria-label={txt.mobileSearchButtonAriaLabel}
                                                     onClick={_handleSearch}
                                                     disabled={state.searchTerm.trim().length === 0}
                                                     size="large"

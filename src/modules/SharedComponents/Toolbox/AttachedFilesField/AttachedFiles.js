@@ -375,12 +375,19 @@ export const AttachedFiles = ({
                         allowDismiss
                         type="info"
                         message={getSensitiveHandlingNote(record)}
+                        announce="off"
                     />
                 )}
                 {isFireFox && /* istanbul ignore next */ hasVideo && (
-                    /* istanbul ignore next */ <Alert allowDismiss {...viewRecordLocale.viewRecord.fireFoxAlert} />
+                    /* istanbul ignore next */ <Alert
+                        allowDismiss
+                        {...viewRecordLocale.viewRecord.fireFoxAlert}
+                        announce="off"
+                    />
                 )}
-                {isAdminEditing && <Alert type="warning" message={locale.renamingFilesInstructions.text} />}
+                {isAdminEditing && (
+                    <Alert type="warning" message={locale.renamingFilesInstructions.text} announce="off" />
+                )}
                 <Box sx={{ padding: 1 }}>
                     <Grid
                         container
@@ -567,12 +574,9 @@ export const AttachedFiles = ({
                                                 sx={{ marginLeft: 1, flexGrow: 1 }}
                                             >
                                                 {(openAccessConfig.openAccessFiles.includes(openAccessStatusId) ||
-                                                    !!item.securityPolicyStatus.isEmbargoed) && (
+                                                    !!item.embargoDate) && (
                                                     <FileUploadEmbargoDate
-                                                        value={
-                                                            item.openAccessStatus.embargoDate ??
-                                                            item.securityPolicyStatus.embargoDate
-                                                        }
+                                                        value={item.embargoDate}
                                                         onChange={onEmbargoDateChange(item.id)}
                                                         onKeyUp={onEmbargoDateKeyUp}
                                                         disabled={disabled}
@@ -590,7 +594,13 @@ export const AttachedFiles = ({
                                                             data-analyticsid={`delete-file-${index}`}
                                                             onClick={onFileDelete(item.fileName)}
                                                             disabled={disabled}
-                                                            sx={{ padding: '12px' }}
+                                                            sx={{
+                                                                padding: '12px',
+                                                                '&.Mui-focusVisible': {
+                                                                    outlineOffset: '-4px !important',
+                                                                },
+                                                            }}
+                                                            aria-label={deleteHint}
                                                         >
                                                             <Delete />
                                                         </IconButton>
@@ -651,11 +661,11 @@ export const AttachedFiles = ({
                                     >
                                         <Grid size={6} />
                                         <Grid size={6}>
-                                            <Typography sx={{ color: mui1theme.palette.warning.main }}>
+                                            <Typography sx={{ color: mui1theme.palette.warning.contrastText }}>
                                                 <WarningIcon
                                                     fontSize={'small'}
                                                     sx={{
-                                                        color: mui1theme.palette.warning.main,
+                                                        color: mui1theme.palette.warning.contrastText,
                                                         marginRight: '10px',
                                                         marginBottom: '-4px',
                                                     }}
@@ -681,6 +691,7 @@ export const AttachedFiles = ({
                                 title={errorTitle}
                                 message={fileNameErrorMessage || embargoDateErrorMessage}
                                 type={fileNameErrorMessage ? 'error' : 'warning'}
+                                announce="off"
                             />
                         </Grid>
                     )

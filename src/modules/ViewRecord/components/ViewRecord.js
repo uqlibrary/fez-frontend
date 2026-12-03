@@ -293,12 +293,7 @@ export const ViewRecord = () => {
                                     )}
                                 </Grid>
                                 <Grid sx={{ display: 'flex', alignItems: 'center' }}>
-                                    <SocialShare
-                                        publication={recordToView}
-                                        services={['email', 'print']}
-                                        spaceBetween={4}
-                                        round
-                                    />
+                                    <SocialShare publication={recordToView} services={['email', 'print']} round />
                                 </Grid>
                             </Grid>
                         </Grid>
@@ -311,7 +306,7 @@ export const ViewRecord = () => {
                 )}
                 {isDeleted && (
                     <Grid style={{ marginBottom: 24 }} size={12}>
-                        <Alert {...txt.deletedAlert} message={txt.deletedAlert.message(recordToView)} />
+                        <Alert {...txt.deletedAlert} message={txt.deletedAlert.message(recordToView)} announce="off" />
                     </Grid>
                 )}
                 {!!version && !!recordToView?.rek_version && (
@@ -320,13 +315,14 @@ export const ViewRecord = () => {
                             {...{
                                 ...txt.version.alert.version,
                                 message: txt.version.alert.version.message(recordToView, isDeletedVersion),
+                                announce: 'off',
                             }}
                         />
                         <br />
-                        <Alert {...txt.version.alert.warning} />
+                        <Alert {...txt.version.alert.warning} announce="off" />
                     </Grid>
                 )}
-                {/* eslint-disable-next-line camelcase */}
+                {}
                 {!!recordToView.fez_record_search_key_advisory_statement?.rek_advisory_statement && (
                     <Grid size={12} style={{ marginBottom: 24 }}>
                         <Alert

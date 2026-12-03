@@ -81,13 +81,21 @@ const AdminDashboard = () => {
             )}
             {!!adminDashboardConfigData && (
                 <>
-                    <Tabs value={activeTab} onChange={handleChange} aria-label="admin dashboard tabbed interface">
+                    <Tabs
+                        value={activeTab}
+                        onChange={handleChange}
+                        aria-label="admin dashboard tabbed interface"
+                        variant="scrollable"
+                        scrollButtons="auto"
+                        allowScrollButtonsMobile
+                    >
                         {tabConfig.map(tab => {
                             return (
                                 <Tab
                                     key={tab.title}
                                     label={tab.title}
                                     sx={{ minHeight: 'auto' }}
+                                    tabIndex={0}
                                     {...a11yProps(tab.id)}
                                     {...tabProps.find(_tab => _tab.id === tab.id)?.render(adminDashboardTodayData)}
                                 />

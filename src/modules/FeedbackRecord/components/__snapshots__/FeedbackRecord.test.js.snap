@@ -117,6 +117,7 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -567,11 +568,11 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you identify as an Aboriginal and / or Torres Strait Islander person?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -783,11 +784,11 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you have a kinship connection to this item?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -903,12 +904,12 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Are you the Indigenous Cultural Intellectual Property (ICIP) rightsholders for the item?
                       <button
-                        aria-label="Click for more information"
+                        aria-label="Indigenous Cultural and Intellectual Property (ICIP) - Click for more information"
                         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
                         data-analyticsid="help-icon"
                         data-mui-internal-clone-element="true"
@@ -919,21 +920,18 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                         type="button"
                       >
                         <svg
+                          aria-hidden="true"
                           class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-MuiSvgIcon-root"
                           data-testid="HelpOutlineIcon"
                           focusable="false"
-                          role="img"
                           viewBox="0 0 24 24"
                         >
                           <path
                             d="M11 18h2v-2h-2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4"
                           />
-                          <title>
-                            Click for more information
-                          </title>
                         </svg>
                       </button>
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -1255,11 +1253,11 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you have more information on this item?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-MuiFormControl-root-MuiTextField-root"
                       data-testid="community-info"
@@ -1313,11 +1311,11 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Have you identified any people, language and/or place in this item?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-MuiFormControl-root-MuiTextField-root"
                       data-testid="related-people"
@@ -1400,11 +1398,11 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       UQ Library is grateful for your assistance in caring for our collections
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -1600,34 +1598,41 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                       <svg
                         aria-hidden="true"
                         class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium icon css-MuiSvgIcon-root"
-                        data-testid="WarningIcon"
+                        data-testid="WarningAmberIcon"
                         focusable="false"
                         id="warning-icon"
                         viewBox="0 0 24 24"
                       >
                         <path
-                          d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"
+                          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22z"
+                        />
+                        <path
+                          d="M13 16h-2v2h2zm0-6h-2v5h2z"
                         />
                       </svg>
                     </div>
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <b>
-                        Validation - 
-                      </b>
                       <span
-                        data-testid="alert-message"
+                        role="alert"
                       >
-                        <span>
-                          Form cannot be submitted until all fields are valid. Please review all input fields.
-                          <ul>
-                            <li
-                              data-testid="validation-warning-0"
-                            >
-                              Please provide required information.
-                            </li>
-                          </ul>
+                        <b>
+                          Validation - 
+                        </b>
+                        <span
+                          data-testid="alert-message"
+                        >
+                          <span>
+                            Form cannot be submitted until all fields are valid. Please review all input fields.
+                            <ul>
+                              <li
+                                data-testid="validation-warning-0"
+                              >
+                                Please provide required information.
+                              </li>
+                            </ul>
+                          </span>
                         </span>
                       </span>
                     </div>
@@ -1848,6 +1853,7 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -2293,11 +2299,11 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you identify as an Aboriginal and / or Torres Strait Islander person?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -2509,11 +2515,11 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you have a kinship connection to this item?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -2629,12 +2635,12 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Are you the Indigenous Cultural Intellectual Property (ICIP) rightsholders for the item?
                       <button
-                        aria-label="Click for more information"
+                        aria-label="Indigenous Cultural and Intellectual Property (ICIP) - Click for more information"
                         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
                         data-analyticsid="help-icon"
                         data-mui-internal-clone-element="true"
@@ -2645,21 +2651,18 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                         type="button"
                       >
                         <svg
+                          aria-hidden="true"
                           class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-MuiSvgIcon-root"
                           data-testid="HelpOutlineIcon"
                           focusable="false"
-                          role="img"
                           viewBox="0 0 24 24"
                         >
                           <path
                             d="M11 18h2v-2h-2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4"
                           />
-                          <title>
-                            Click for more information
-                          </title>
                         </svg>
                       </button>
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -2961,11 +2964,11 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       UQ Library is grateful for your assistance in caring for our collections
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -3161,34 +3164,41 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                       <svg
                         aria-hidden="true"
                         class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium icon css-MuiSvgIcon-root"
-                        data-testid="WarningIcon"
+                        data-testid="WarningAmberIcon"
                         focusable="false"
                         id="warning-icon"
                         viewBox="0 0 24 24"
                       >
                         <path
-                          d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"
+                          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22z"
+                        />
+                        <path
+                          d="M13 16h-2v2h2zm0-6h-2v5h2z"
                         />
                       </svg>
                     </div>
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <b>
-                        Validation - 
-                      </b>
                       <span
-                        data-testid="alert-message"
+                        role="alert"
                       >
-                        <span>
-                          Form cannot be submitted until all fields are valid. Please review all input fields.
-                          <ul>
-                            <li
-                              data-testid="validation-warning-0"
-                            >
-                              Please provide required information.
-                            </li>
-                          </ul>
+                        <b>
+                          Validation - 
+                        </b>
+                        <span
+                          data-testid="alert-message"
+                        >
+                          <span>
+                            Form cannot be submitted until all fields are valid. Please review all input fields.
+                            <ul>
+                              <li
+                                data-testid="validation-warning-0"
+                              >
+                                Please provide required information.
+                              </li>
+                            </ul>
+                          </span>
                         </span>
                       </span>
                     </div>
@@ -3354,6 +3364,7 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -3804,11 +3815,11 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you identify as an Aboriginal and / or Torres Strait Islander person?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -4020,11 +4031,11 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you have a kinship connection to this item?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -4140,12 +4151,12 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Are you the Indigenous Cultural Intellectual Property (ICIP) rightsholders for the item?
                       <button
-                        aria-label="Click for more information"
+                        aria-label="Indigenous Cultural and Intellectual Property (ICIP) - Click for more information"
                         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
                         data-analyticsid="help-icon"
                         data-mui-internal-clone-element="true"
@@ -4156,21 +4167,18 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                         type="button"
                       >
                         <svg
+                          aria-hidden="true"
                           class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-MuiSvgIcon-root"
                           data-testid="HelpOutlineIcon"
                           focusable="false"
-                          role="img"
                           viewBox="0 0 24 24"
                         >
                           <path
                             d="M11 18h2v-2h-2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4"
                           />
-                          <title>
-                            Click for more information
-                          </title>
                         </svg>
                       </button>
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -4486,11 +4494,11 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                 data-testid="standard-card-content"
                 id="standard-card-content"
               >
-                <h6
+                <h4
                   class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                 >
                   Would you like to share a story or provide more context about this item?
-                </h6>
+                </h4>
                 <div
                   class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-MuiFormControl-root-MuiTextField-root"
                   data-testid="story"
@@ -4563,11 +4571,11 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       UQ Library is grateful for your assistance in caring for our collections
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -4763,34 +4771,41 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                       <svg
                         aria-hidden="true"
                         class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium icon css-MuiSvgIcon-root"
-                        data-testid="WarningIcon"
+                        data-testid="WarningAmberIcon"
                         focusable="false"
                         id="warning-icon"
                         viewBox="0 0 24 24"
                       >
                         <path
-                          d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"
+                          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22z"
+                        />
+                        <path
+                          d="M13 16h-2v2h2zm0-6h-2v5h2z"
                         />
                       </svg>
                     </div>
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <b>
-                        Validation - 
-                      </b>
                       <span
-                        data-testid="alert-message"
+                        role="alert"
                       >
-                        <span>
-                          Form cannot be submitted until all fields are valid. Please review all input fields.
-                          <ul>
-                            <li
-                              data-testid="validation-warning-0"
-                            >
-                              Please provide required information.
-                            </li>
-                          </ul>
+                        <b>
+                          Validation - 
+                        </b>
+                        <span
+                          data-testid="alert-message"
+                        >
+                          <span>
+                            Form cannot be submitted until all fields are valid. Please review all input fields.
+                            <ul>
+                              <li
+                                data-testid="validation-warning-0"
+                              >
+                                Please provide required information.
+                              </li>
+                            </ul>
+                          </span>
                         </span>
                       </span>
                     </div>
@@ -4956,6 +4971,7 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                               <a
                                 data-discover="true"
                                 href="/view/UQ:41878"
+                                tabindex="0"
                               >
                                 Roles of heterogeneous nuclear ribonucleoproteins A/B in cell growth
                               </a>
@@ -5406,11 +5422,11 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you identify as an Aboriginal and / or Torres Strait Islander person?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -5622,11 +5638,11 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Do you have a kinship connection to this item?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -5742,12 +5758,12 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Are you the Indigenous Cultural Intellectual Property (ICIP) rightsholders for the item?
                       <button
-                        aria-label="Click for more information"
+                        aria-label="Indigenous Cultural and Intellectual Property (ICIP) - Click for more information"
                         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
                         data-analyticsid="help-icon"
                         data-mui-internal-clone-element="true"
@@ -5758,21 +5774,18 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                         type="button"
                       >
                         <svg
+                          aria-hidden="true"
                           class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-MuiSvgIcon-root"
                           data-testid="HelpOutlineIcon"
                           focusable="false"
-                          role="img"
                           viewBox="0 0 24 24"
                         >
                           <path
                             d="M11 18h2v-2h-2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4"
                           />
-                          <title>
-                            Click for more information
-                          </title>
                         </svg>
                       </button>
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -6094,11 +6107,11 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Does the item contain cultural information that is secret/sacred or sensitive?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -6319,11 +6332,11 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       Does the item need to be managed with special care?
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -6610,11 +6623,11 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                   >
-                    <h6
+                    <h4
                       class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                     >
                       UQ Library is grateful for your assistance in caring for our collections
-                    </h6>
+                    </h4>
                     <div
                       class="MuiFormControl-root css-MuiFormControl-root"
                       style="width: 100%;"
@@ -6810,34 +6823,41 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                       <svg
                         aria-hidden="true"
                         class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium icon css-MuiSvgIcon-root"
-                        data-testid="WarningIcon"
+                        data-testid="WarningAmberIcon"
                         focusable="false"
                         id="warning-icon"
                         viewBox="0 0 24 24"
                       >
                         <path
-                          d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"
+                          d="M12 5.99 19.53 19H4.47zM12 2 1 21h22z"
+                        />
+                        <path
+                          d="M13 16h-2v2h2zm0-6h-2v5h2z"
                         />
                       </svg>
                     </div>
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <b>
-                        Validation - 
-                      </b>
                       <span
-                        data-testid="alert-message"
+                        role="alert"
                       >
-                        <span>
-                          Form cannot be submitted until all fields are valid. Please review all input fields.
-                          <ul>
-                            <li
-                              data-testid="validation-warning-0"
-                            >
-                              Please provide required information.
-                            </li>
-                          </ul>
+                        <b>
+                          Validation - 
+                        </b>
+                        <span
+                          data-testid="alert-message"
+                        >
+                          <span>
+                            Form cannot be submitted until all fields are valid. Please review all input fields.
+                            <ul>
+                              <li
+                                data-testid="validation-warning-0"
+                              >
+                                Please provide required information.
+                              </li>
+                            </ul>
+                          </span>
                         </span>
                       </span>
                     </div>

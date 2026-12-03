@@ -51,6 +51,7 @@ exports[`AdminContainer component should render default view 1`] = `
                     <input
                       class="PrivateSwitchBase-input MuiSwitch-input css-MuiSwitchBase-root"
                       role="switch"
+                      tabindex="0"
                       type="checkbox"
                       value="tabbed"
                     />
@@ -77,18 +78,15 @@ exports[`AdminContainer component should render default view 1`] = `
                   type="button"
                 >
                   <svg
+                    aria-hidden="true"
                     class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                     data-testid="KeyboardIcon"
                     focusable="false"
-                    role="img"
                     viewBox="0 0 24 24"
                   >
                     <path
                       d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m-9 3h2v2h-2zm0 3h2v2h-2zM8 8h2v2H8zm0 3h2v2H8zm-1 2H5v-2h2zm0-3H5V8h2zm9 7H8v-2h8zm0-4h-2v-2h2zm0-3h-2V8h2zm3 3h-2v-2h2zm0-3h-2V8h2z"
                     />
-                    <title>
-                      Learn about keyboard shortcuts
-                    </title>
                   </svg>
                 </button>
               </div>
@@ -265,7 +263,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                     data-testid="rek-ismemberof-0"
                                     id="rek-ismemberof-0"
                                     role="button"
-                                    tabindex="-1"
+                                    tabindex="0"
                                   >
                                     <span
                                       class="MuiChip-label MuiChip-labelMedium css-MuiChip-label"
@@ -290,7 +288,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                     data-testid="rek-ismemberof-1"
                                     id="rek-ismemberof-1"
                                     role="button"
-                                    tabindex="-1"
+                                    tabindex="0"
                                   >
                                     <span
                                       class="MuiChip-label MuiChip-labelMedium css-MuiChip-label"
@@ -3336,6 +3334,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-mui-internal-clone-element="true"
                                     >
                                       <button
+                                        aria-label="Add author"
                                         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                         data-testid="rek-author-add-author"
                                         id="rek-author-add-author"
@@ -3370,6 +3369,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   class="MuiTableContainer-root css-MuiTableContainer-root"
                                 >
                                   <table
+                                    aria-label="This work's authors"
                                     class="MuiTable-root MuiTable-stickyHeader css-MuiTable-root"
                                     style="--header-mrt_row_expand-size: 20; --col-mrt_row_expand-size: 20; --header-nameAsPublished-size: 250; --col-nameAsPublished-size: 250; --header-uqIdentifier-size: 150; --col-uqIdentifier-size: 150; --header-externalIdentifier-size: 175; --col-externalIdentifier-size: 175; --header-externalIdentifierType-size: 150; --col-externalIdentifierType-size: 150; --header-mrt_row_actions-size: 100; --col-mrt_row_actions-size: 100;"
                                   >
@@ -3814,7 +3814,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root Mui-disabled MuiIconButton-root Mui-disabled MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root Mui-disabled MuiIconButton-root Mui-disabled MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-0-move-up"
                                                 disabled=""
                                                 id="rek-author-list-row-0-move-up"
@@ -3840,7 +3840,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-0-move-down"
                                                 id="rek-author-list-row-0-move-down"
                                                 tabindex="0"
@@ -3865,7 +3865,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-0-edit"
                                                 id="rek-author-list-row-0-edit"
                                                 tabindex="0"
@@ -3890,7 +3890,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-0-delete"
                                                 id="rek-author-list-row-0-delete"
                                                 tabindex="0"
@@ -4048,7 +4048,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-1-move-up"
                                                 id="rek-author-list-row-1-move-up"
                                                 tabindex="0"
@@ -4073,7 +4073,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root Mui-disabled MuiIconButton-root Mui-disabled MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root Mui-disabled MuiIconButton-root Mui-disabled MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-1-move-down"
                                                 disabled=""
                                                 id="rek-author-list-row-1-move-down"
@@ -4099,7 +4099,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-1-edit"
                                                 id="rek-author-list-row-1-edit"
                                                 tabindex="0"
@@ -4124,7 +4124,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                               data-mui-internal-clone-element="true"
                                             >
                                               <button
-                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                                                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                                 data-testid="rek-author-list-row-1-delete"
                                                 id="rek-author-list-row-1-delete"
                                                 tabindex="0"
@@ -4287,6 +4287,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                       data-mui-internal-clone-element="true"
                                     >
                                       <button
+                                        aria-label="Add editor"
                                         class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                                         data-testid="rek-contributor-add-editor"
                                         id="rek-contributor-add-editor"
@@ -4321,6 +4322,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   class="MuiTableContainer-root css-MuiTableContainer-root"
                                 >
                                   <table
+                                    aria-label="This work's authors"
                                     class="MuiTable-root MuiTable-stickyHeader css-MuiTable-root"
                                     style="--header-mrt_row_expand-size: 20; --col-mrt_row_expand-size: 20; --header-nameAsPublished-size: 250; --col-nameAsPublished-size: 250; --header-uqIdentifier-size: 150; --col-uqIdentifier-size: 150; --header-externalIdentifier-size: 175; --col-externalIdentifier-size: 175; --header-externalIdentifierType-size: 150; --col-externalIdentifierType-size: 150; --header-mrt_row_actions-size: 100; --col-mrt_row_actions-size: 100;"
                                   >
@@ -6872,6 +6874,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   data-indeterminate="false"
                                   data-testid="attributionIncomplete-input"
                                   id="attributionIncomplete-input"
+                                  tabindex="0"
                                   type="checkbox"
                                 />
                                 <svg
@@ -7107,12 +7110,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Other - Open access after 2099-01-01"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="embargoed-oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7231,12 +7235,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7355,12 +7360,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7479,12 +7485,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7603,12 +7610,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7727,12 +7735,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7851,12 +7860,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -7975,12 +7985,13 @@ exports[`AdminContainer component should render default view 1`] = `
                                     class="MuiBox-root css"
                                   >
                                     <svg
-                                      aria-hidden="true"
+                                      aria-hidden="false"
                                       aria-label="Open Access - Other - Free to read"
                                       class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
                                       data-mui-internal-clone-element="true"
                                       data-testid="oa-icon"
                                       focusable="false"
+                                      role="img"
                                       viewBox="0 0 24 24"
                                     >
                                       <path
@@ -8866,6 +8877,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   data-indeterminate="false"
                                   data-testid="rek-copyright-input"
                                   id="rek-copyright-input"
+                                  tabindex="0"
                                   type="checkbox"
                                 />
                                 <svg
@@ -8976,12 +8988,12 @@ exports[`AdminContainer component should render default view 1`] = `
                               class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                               style="padding: 24px; background-color: rgba(0, 0, 0, 0.05);"
                             >
-                              <h6
+                              <h5
                                 class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                                 style="margin-top: -8px;"
                               >
                                 Inherited security policy details
-                              </h6>
+                              </h5>
                               <div
                                 class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-MuiGrid-root"
                                 style="margin-top: 8px;"
@@ -8989,20 +9001,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:3935
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     System Documentation and Instructions
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -9016,20 +9028,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:230658
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     UQ Library - Scholarly Communication and Digitisation Services
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -9058,6 +9070,7 @@ exports[`AdminContainer component should render default view 1`] = `
                                   data-indeterminate="false"
                                   data-testid="rek-security-inherited-input"
                                   id="rek-security-inherited-input"
+                                  tabindex="0"
                                   type="checkbox"
                                 />
                                 <svg
@@ -9129,12 +9142,12 @@ exports[`AdminContainer component should render default view 1`] = `
                               class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                               style="padding: 24px; background-color: rgba(0, 0, 0, 0.05);"
                             >
-                              <h6
+                              <h5
                                 class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                                 style="margin-top: -8px;"
                               >
                                 Inherited datastream security policy details
-                              </h6>
+                              </h5>
                               <div
                                 class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row MuiGrid-spacing-xs-1 css-MuiGrid-root"
                                 style="margin-top: 8px;"
@@ -9142,20 +9155,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:3935
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     System Documentation and Instructions
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -9169,20 +9182,20 @@ exports[`AdminContainer component should render default view 1`] = `
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-2 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle1 css-MuiTypography-root"
                                   >
                                     UQ:230658
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-7 css-MuiGrid-root"
                                 >
-                                  <h6
+                                  <div
                                     class="MuiTypography-root MuiTypography-subtitle2 css-MuiTypography-root"
                                   >
                                     UQ Library - Scholarly Communication and Digitisation Services
-                                  </h6>
+                                  </div>
                                 </div>
                                 <div
                                   class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 MuiGrid-grid-sm-3 css-MuiGrid-root"
@@ -9199,11 +9212,11 @@ exports[`AdminContainer component should render default view 1`] = `
                           <div
                             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-12 css-MuiGrid-root"
                           >
-                            <h6
+                            <h5
                               class="MuiTypography-root MuiTypography-h6 css-MuiTypography-root"
                             >
                               Override datastream security policy details
-                            </h6>
+                            </h5>
                             <div
                               style="margin-top: 8px; padding: 16px;"
                             >

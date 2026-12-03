@@ -133,6 +133,13 @@ export default {
                         noconfig: 'No config available',
                     },
                     updating: 'Updating...',
+                    dataGridAriaLabel: 'System alerts awaiting resolution',
+                    selectRowLabel: (title, selected) => `${selected ? 'Unselect' : 'Select'} alert: ${title}`,
+                    viewDetailsLabel: {
+                        unassigned: 'Unassigned - click to view details and assign',
+                        assigned: name => `Alert is assigned to ${name} - click to view details`,
+                        unknown: 'An unknown user is assigned to this alert - click to view details',
+                    },
                     columns: {
                         createdDate: 'Created',
                         topic: 'Topic',
@@ -159,6 +166,7 @@ export default {
                 },
                 reports: {
                     tabLabel: 'REPORTS',
+                    ariaLabel: 'Reports matching your criteria',
                     exportTitle: 'Export-only reports',
                     displayTitle: 'Display reports',
                     loading: {
@@ -335,8 +343,8 @@ export default {
                 scopusCountLabel: 'Scopus citation count is [count]',
                 googleCountLabel: 'Citation counts in Google Scholar',
                 altmetricCountLabel: 'Altmetric score is [count]',
-                openAccessLabel: 'Open Access - [oa_status] - Free to read (embargo date might apply)',
-                openAccessLockedLabel: 'Open Access - [oa_status] - Embargoed until [embargo_date]',
+                openAccessLabel: 'This work is Open Access - [oa_status] - Free to read (embargo date might apply)',
+                openAccessLockedLabel: 'This work is Open Access - [oa_status] - Embargoed until [embargo_date]',
                 altmetric: {
                     externalUrl: 'https://queensland.altmetric.com/details/[id]',
                     title: 'Altmetric',
@@ -2242,6 +2250,10 @@ export default {
             pageButtonAriaLabel: 'Click to select page [pageNumber] of [totalPages] result pages',
             firstLastSeparator: '...',
         },
+        // Name of the results region on list pages (My works, Claim possible works and others)
+        resultsList: {
+            ariaLabel: 'Results',
+        },
         sorting: {
             pageSize: 'Works per page',
             sortLabel: 'Sort results by',
@@ -2408,14 +2420,17 @@ export default {
         },
         searchComponent: {
             searchBoxPlaceholder: 'Search eSpace',
+            siteSearchAriaLabel: 'Site search',
+            pageSearchAriaLabel: 'Search eSpace',
             searchBoxHint: 'Enter your search query to search all fields in eSpace',
             ariaInputLabel: 'Enter your search query to search eSpace and then press Enter',
             searchButtonHint: 'Search eSpace',
-            mobileSearchButtonAriaLabel: 'Click to search eSpace',
+            mobileSearchButtonAriaLabel: 'Search eSpace',
+            mobileSearchCloseButtonAriaLabel: 'Close search',
             advancedSearchButtonText: 'Advanced search',
-            advancedSearchButtonAriaLabel: 'Click to switch to Advanced search',
+            advancedSearchButtonAriaLabel: 'Switch to Advanced search',
             searchButtonText: 'Search',
-            searchButtonAriaLabel: 'Click to search eSpace',
+            searchButtonAriaLabel: 'Search eSpace',
             simpleSearchToggle: 'Simple search',
             advancedSearch: {
                 title: 'Advanced search',
@@ -2424,8 +2439,8 @@ export default {
                     show: 'Show advanced search',
                     hide: 'Hide advanced search',
                 },
-                selectAria: 'Click to select a field to search from the list - [current_selection] currently selected',
-                deleteAria: 'Click to delete this search row',
+                selectAria: 'Select a field to search from the list - [current_selection] currently selected',
+                deleteAria: 'Delete this search row',
                 fieldTypes: {
                     0: {
                         order: 0, // order of appearance in adv search field list
@@ -3570,6 +3585,7 @@ export default {
             label: 'Audience size',
         },
         bulkUpdatesList: {
+            ariaLabel: 'Background tasks processed over the last 7 days',
             tableTitle: '',
             noRowLabel: 'No records to display',
             columns: {
@@ -3604,6 +3620,7 @@ export default {
         },
         favouriteSearchList: {
             tableTitle: '',
+            ariaLabel: 'Table containing your favourite journal searches',
             noRowsLabel: 'No records to display',
             deleteConfirmLabel: 'Are you sure you want to delete this row?',
             columns: {
@@ -4423,6 +4440,9 @@ export default {
                     },
                 },
                 tooltip: {
+                    show: 'Show child vocabularies',
+                    hide: 'Hide child vocabularies',
+                    edit: 'Edit this vocabulary',
                     hidden: 'This vocabulary is hidden',
                     readonly: 'This vocabulary and children are read-only',
                 },
@@ -4520,6 +4540,7 @@ export default {
             },
         },
         journalUserLists: {
+            ariaLabel: 'Your lists containing favourite journals',
             grid: {
                 noRowsLabel: 'No lists to display',
                 columns: {
@@ -4563,6 +4584,7 @@ export default {
             },
         },
         searchJournals: {
+            resultsAriaLabel: 'Journal search results',
             snackbar: {
                 message: 'Search results updated',
             },
@@ -4838,6 +4860,7 @@ export default {
             },
             journalSearchInterface: {
                 title: 'Journal search',
+                searchAriaLabel: 'Journal search',
                 intro: (
                     <React.Fragment>
                         <p>Search UQ's curated master journal list to inform your strategic publishing decisions:</p>

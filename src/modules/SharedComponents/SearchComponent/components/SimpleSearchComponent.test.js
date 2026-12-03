@@ -1,6 +1,6 @@
 import React from 'react';
 import { SimpleSearchComponent } from './SimpleSearchComponent';
-import { rtlRender, fireEvent, createEvent } from 'test-utils';
+import { rtlRender, fireEvent, createEvent, act } from 'test-utils';
 
 jest.mock('config/general', () => ({
     ...jest.requireActual('config/general'),
@@ -22,6 +22,14 @@ describe('SimpleSearchComponent', () => {
         expect(container).toMatchSnapshot();
     });
 
+    it('should be a search landmark named for where it is shown', () => {
+        const { getByRole, unmount } = setup({ isInHeader: true });
+        expect(getByRole('search', { name: 'Site search' })).toBeInTheDocument();
+        unmount();
+
+        expect(setup().getByRole('search', { name: 'Search eSpace' })).toBeInTheDocument();
+    });
+
     it('should render mobile view', () => {
         const { container, getByRole } = setup({
             showMobileSearchButton: true,
@@ -30,7 +38,7 @@ describe('SimpleSearchComponent', () => {
                 mobileHeader: 'mobileHeaderTest',
             },
         });
-        fireEvent.click(getByRole('button', { name: 'Click to search eSpace' }));
+        fireEvent.click(getByRole('button', { name: 'Search eSpace' }));
         expect(container.querySelector('.mobileHeaderTest')).toBeInTheDocument();
     });
 
@@ -90,6 +98,22 @@ describe('SimpleSearchComponent', () => {
         expect(searchFn).toHaveBeenCalled();
     });
 
+    it('should blur the search field after a search, except in the header', () => {
+        const pressEnter = props => {
+            const { getByTestId, unmount } = setup({ searchText: 'cats', onSearch: jest.fn(), ...props });
+            const input = getByTestId('simple-search-input');
+            act(() => input.focus());
+            fireEvent.keyDown(input, { key: 'Enter', code: 13 });
+            const stillFocused = document.activeElement === input;
+            unmount();
+            return stillFocused;
+        };
+
+        // The header search opens the results page, which moves focus to its heading
+        expect(pressEnter({ isInHeader: true })).toBe(true);
+        expect(pressEnter()).toBe(false);
+    });
+
     it('should render with default onSearch callback', () => {
         const { container, getByTestId } = setup({
             searchText: 'new search value',
@@ -104,7 +128,7 @@ describe('SimpleSearchComponent', () => {
             searchText: ' ',
             onSearch: searchFn,
         });
-        fireEvent.click(getByRole('button', { name: 'Click to search eSpace' }));
+        fireEvent.click(getByRole('button', { name: 'Search eSpace' }));
         expect(searchFn).not.toHaveBeenCalled();
     });
 
@@ -114,7 +138,7 @@ describe('SimpleSearchComponent', () => {
             showAdvancedSearchButton: true,
             onToggleSearchMode: testToggleFn,
         });
-        fireEvent.click(getByRole('button', { name: 'Click to switch to Advanced search' }));
+        fireEvent.click(getByRole('button', { name: 'Switch to Advanced search' }));
         expect(testToggleFn).toHaveBeenCalled();
     });
 
@@ -122,7 +146,7 @@ describe('SimpleSearchComponent', () => {
         const { container, getByRole } = setup({
             showAdvancedSearchButton: true,
         });
-        fireEvent.click(getByRole('button', { name: 'Click to switch to Advanced search' }));
+        fireEvent.click(getByRole('button', { name: 'Switch to Advanced search' }));
         expect(container).toBeInTheDocument();
     });
 
@@ -131,7 +155,7 @@ describe('SimpleSearchComponent', () => {
             showMobileSearchButton: true,
             isInHeader: true,
         });
-        fireEvent.click(getByRole('button', { name: 'Click to search eSpace' }));
+        fireEvent.click(getByRole('button', { name: 'Search eSpace' }));
         fireEvent.click(getByTestId('CloseIcon'));
         expect(getByTestId('SearchIcon')).toBeInTheDocument();
     });

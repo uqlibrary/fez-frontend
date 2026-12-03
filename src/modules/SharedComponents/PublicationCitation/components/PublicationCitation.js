@@ -193,7 +193,7 @@ const renderCopyCitationTextButton = pid => {
         <Tooltip title={isEnabled ? 'Copy citation text' : 'Feature unavailable'}>
             <span>
                 <IconButton
-                    aria-label={isEnabled ? `Copy ${pid}'s citation text` : 'Unavailable feature'}
+                    aria-label={`Copy citation text`}
                     onClick={handleCopy(pid)}
                     id={`publication-citation-copy-button-${pid}`}
                     data-analyticsid={`publication-citation-copy-button-${pid}`}
@@ -203,8 +203,9 @@ const renderCopyCitationTextButton = pid => {
                 >
                     <Copy
                         color={isEnabled ? 'secondary' : 'disabled'}
-                        style={{ width: 14, marginLeft: 6, marginTop: -6 }}
+                        style={{ marginLeft: 6, marginTop: -6 }}
                         sx={{ display: { xs: 'none', sm: 'inline' } }}
+                        fontSize="medium"
                     />
                 </IconButton>
             </span>
@@ -292,7 +293,9 @@ export const PublicationCitation = ({
 
     const renderTitle = () => {
         return publication.rek_pid && !hideLinks ? (
-            <Link to={pathConfig.records.view(publication.rek_pid)}>{parseHtmlToJSX(publication.rek_title)}</Link>
+            <Link to={pathConfig.records.view(publication.rek_pid)} tabIndex={0}>
+                {parseHtmlToJSX(publication.rek_title)}
+            </Link>
         ) : (
             parseHtmlToJSX(publication.rek_title)
         );
@@ -460,12 +463,19 @@ export const PublicationCitation = ({
                                             {showSourceCountIcon && (
                                                 <Grid>
                                                     <span className={`fez-icon ${recordValue.source} xxxlarge`} />
-                                                    <Typography variant="h6">{recordValue.count}</Typography>
+                                                    <Typography variant="h6" component="div">
+                                                        {recordValue.count}
+                                                    </Typography>
                                                 </Grid>
                                             )}
                                             {!showSourceCountIcon && !hideCountTotal && (
                                                 <Grid>
-                                                    <Typography variant="h6" color="inherit" className="count">
+                                                    <Typography
+                                                        variant="h6"
+                                                        component="div"
+                                                        color="inherit"
+                                                        className="count"
+                                                    >
                                                         {Math.round(recordValue.count)}
                                                     </Typography>
                                                 </Grid>
@@ -474,6 +484,7 @@ export const PublicationCitation = ({
                                                 <Grid>
                                                     <Typography
                                                         variant="h6"
+                                                        component="div"
                                                         color="inherit"
                                                         className="difference"
                                                         title={

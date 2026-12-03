@@ -58,7 +58,6 @@ const StyledTabs = styled(Tabs)(({ theme }) => ({
 export const getQueryStringValue = (location, varName, initialValue) => {
     const queryStringObject = queryString.parse(
         location && ((location.hash && location.hash.replace('?', '&').replace('#', '?')) || location.search),
-        { ignoreQueryPrefix: true },
     );
     return (queryStringObject && queryStringObject[varName]) || initialValue;
 };
@@ -215,6 +214,7 @@ export const AdminInterface = ({
                         <Alert
                             message={txt.current.notSupportedMessage.replace('[pubType]', selectedPublicationType)}
                             type="info"
+                            announce="off"
                         />
                     </Grid>
                 </Grid>
@@ -419,12 +419,12 @@ export const AdminInterface = ({
                             style={{ marginBottom: 12 }}
                         >
                             <Grid size={12}>
-                                <Alert message={txt.current.retractedMessage} type="warning" />
+                                <Alert message={txt.current.retractedMessage} type="warning" announce="off" />
                             </Grid>
                         </Grid>
                     )}
                     {/* Admin lock alert */}
-                    {!!locked && <LockedAlert />}
+                    {!!locked && <LockedAlert size="medium" />}
                     <Grid container spacing={1} sx={{ width: '100%' }}>
                         <Grid size={12}>
                             <Grid container spacing={1} style={{ marginBottom: 8, marginTop: 4 }}>

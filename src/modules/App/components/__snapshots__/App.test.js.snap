@@ -5,6 +5,13 @@ exports[`Application component Should display mobile correctly 1`] = `
   <div
     class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-MuiGrid-root"
   >
+    <a
+      class="css"
+      href="#content-container"
+      id="skip-to-main-content"
+    >
+      Skip to main content
+    </a>
     <header
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed AppBar mui-fixed css-MuiPaper-root-MuiAppBar-root"
       style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
@@ -23,8 +30,8 @@ exports[`Application component Should display mobile correctly 1`] = `
               class="MuiGrid-root MuiGrid-container MuiGrid-wrap-xs-nowrap MuiGrid-direction-xs-row MuiGrid-spacing-xs-2 css-MuiGrid-root"
             >
               <div
-                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-auto css-MuiGrid-root"
-                style="overflow: hidden; text-overflow: ellipsis;"
+                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
+                style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"
               >
                 <h1
                   class="MuiTypography-root MuiTypography-h1 MuiTypography-noWrap css-MuiTypography-root"
@@ -35,18 +42,24 @@ exports[`Application component Should display mobile correctly 1`] = `
                     style="color: rgb(255, 255, 255);"
                     title="Click to return to the eSpace home page"
                   >
-                    UQ eSpace 
+                    UQ eSpace
                   </a>
-                  <a
-                    class="appTitle"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    rel="noopener noreferrer"
+                  <span
+                    class="appTitleTagline"
                     style="color: rgb(255, 255, 255);"
-                    target="_blank"
-                    title="Click to view the blog post"
                   >
-                    : Celebrating 20 years
-                  </a>
+                     : 
+                    <a
+                      class="appTitle"
+                      href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                      rel="noopener noreferrer"
+                      style="color: rgb(255, 255, 255);"
+                      target="_blank"
+                      title="Click to view the blog post"
+                    >
+                      Celebrating 20 years
+                    </a>
+                  </span>
                 </h1>
               </div>
             </div>
@@ -55,6 +68,8 @@ exports[`Application component Should display mobile correctly 1`] = `
             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-2 MuiGrid-grid-sm-4 css-MuiGrid-root"
           >
             <form
+              aria-label="Site search"
+              role="search"
               style="margin: 8px;"
             >
               <div
@@ -88,7 +103,7 @@ exports[`Application component Should display mobile correctly 1`] = `
                       <input
                         aria-invalid="false"
                         aria-label=""
-                        autocomplete="search"
+                        autocomplete="on"
                         class="MuiInputBase-input MuiInput-input MuiInputBase-inputTypeSearch css-MuiInputBase-input-MuiInput-input"
                         data-analyticsid="simple-search-input"
                         data-testid="simple-search-input"
@@ -106,7 +121,7 @@ exports[`Application component Should display mobile correctly 1`] = `
                 class="MuiBox-root css"
               >
                 <button
-                  aria-label="Click to search eSpace"
+                  aria-label="Search eSpace"
                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge css-MuiButtonBase-root-MuiIconButton-root"
                   data-mui-internal-clone-element="true"
                   tabindex="0"
@@ -167,7 +182,8 @@ exports[`Application component Should display mobile correctly 1`] = `
         style="--Paper-shadow: none;"
       >
         <nav
-          class="MuiList-root MuiList-padding css-MuiList-root"
+          aria-label="Main menu"
+          class="MuiBox-root css"
           id="mainMenu"
           tabindex="-1"
         >
@@ -201,7 +217,7 @@ exports[`Application component Should display mobile correctly 1`] = `
             >
               <button
                 aria-label="Close menu"
-                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-MuiButtonBase-root-MuiIconButton-root"
+                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-MuiButtonBase-root-MuiIconButton-root"
                 tabindex="0"
                 type="button"
               >
@@ -219,182 +235,165 @@ exports[`Application component Should display mobile correctly 1`] = `
               </button>
             </div>
           </div>
-          <div
-            aria-label="Click to skip, or tab to progress to the navigation"
-            class="css"
-            id="skipNav"
-            tabindex="1"
+          <ul
+            class="MuiList-root MuiList-padding css-MuiList-root"
           >
-            <button
-              class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary skipNavButton css-MuiButtonBase-root-MuiButton-root"
-              tabindex="-1"
-              type="button"
-            >
-              Skip Navigation
-            </button>
-          </div>
-          <li
-            class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
-          >
-            <div
-              class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
-              id="menu-item-0"
-              role="button"
-              tabindex="0"
+            <li
+              class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
             >
               <div
-                class="MuiListItemText-root css-MuiListItemText-root"
-                id="menu-itemText-0"
+                class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
+                id="menu-item-0"
+                role="button"
+                tabindex="0"
               >
-                <span
-                  class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
+                <div
+                  class="MuiListItemText-root css-MuiListItemText-root"
+                  id="menu-itemText-0"
                 >
-                  Home
-                </span>
-              </div>
-            </div>
-          </li>
-          <li
-            class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
-          >
-            <div
-              class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
-              id="menu-item-1"
-              role="button"
-              tabindex="0"
-            >
-              <div
-                class="MuiListItemText-root css-MuiListItemText-root"
-                id="menu-itemText-1"
-              >
-                <span
-                  class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
-                >
-                  Search eSpace
-                </span>
-                <p
-                  class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary css-MuiTypography-root"
-                />
-              </div>
-            </div>
-          </li>
-          <li
-            class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
-          >
-            <div
-              class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
-              id="menu-item-2"
-              role="button"
-              tabindex="0"
-            >
-              <div
-                class="MuiListItemText-root css-MuiListItemText-root"
-                id="menu-itemText-2"
-              >
-                <span
-                  class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
-                >
-                  Browse
-                </span>
-              </div>
-            </div>
-          </li>
-          <li
-            class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
-          >
-            <div
-              class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
-              id="menu-item-3"
-              role="button"
-              tabindex="0"
-            >
-              <div
-                class="MuiListItemText-root css-MuiListItemText-root"
-                id="menu-itemText-3"
-              >
-                <span
-                  class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
-                >
-                  Help
-                </span>
-              </div>
-            </div>
-          </li>
-          <li
-            class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
-          >
-            <div
-              class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
-              id="menu-item-4"
-              role="button"
-              tabindex="0"
-            >
-              <div
-                class="MuiListItemText-root css-MuiListItemText-root"
-                id="menu-itemText-4"
-              >
-                <span
-                  class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
-                >
-                  About
-                </span>
-                <p
-                  class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary css-MuiTypography-root"
-                />
-              </div>
-            </div>
-          </li>
-          <li
-            class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
-          >
-            <div
-              class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
-              id="menu-item-5"
-              role="button"
-              tabindex="0"
-            >
-              <div
-                class="MuiListItemText-root css-MuiListItemText-root"
-                id="menu-itemText-5"
-              >
-                <span
-                  class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
-                >
-                  <a
-                    class="noHover css"
-                    data-analyticsid="5-copyright-information-link"
-                    data-testid="5-copyright-information-link"
-                    id="5-copyright-information-link"
-                    rel="noopener noreferrer"
-                    tabindex="0"
-                    target="_blank"
-                    title="Copyright Information"
+                  <span
+                    class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
-                      data-testid="OpenInNewIcon"
-                      focusable="false"
-                      id="5-copyright-information-link-new-window-icon"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
-                      />
-                    </svg>
-                    Copyright Information
-                  </a>
-                </span>
+                    Home
+                  </span>
+                </div>
               </div>
-            </div>
-          </li>
+            </li>
+            <li
+              class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
+            >
+              <div
+                class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
+                id="menu-item-1"
+                role="button"
+                tabindex="0"
+              >
+                <div
+                  class="MuiListItemText-root css-MuiListItemText-root"
+                  id="menu-itemText-1"
+                >
+                  <span
+                    class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
+                  >
+                    Search eSpace
+                  </span>
+                  <p
+                    class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary css-MuiTypography-root"
+                  />
+                </div>
+              </div>
+            </li>
+            <li
+              class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
+            >
+              <div
+                class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
+                id="menu-item-2"
+                role="button"
+                tabindex="0"
+              >
+                <div
+                  class="MuiListItemText-root css-MuiListItemText-root"
+                  id="menu-itemText-2"
+                >
+                  <span
+                    class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
+                  >
+                    Browse
+                  </span>
+                </div>
+              </div>
+            </li>
+            <li
+              class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
+            >
+              <div
+                class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
+                id="menu-item-3"
+                role="button"
+                tabindex="0"
+              >
+                <div
+                  class="MuiListItemText-root css-MuiListItemText-root"
+                  id="menu-itemText-3"
+                >
+                  <span
+                    class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
+                  >
+                    Help
+                  </span>
+                </div>
+              </div>
+            </li>
+            <li
+              class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
+            >
+              <div
+                class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
+                id="menu-item-4"
+                role="button"
+                tabindex="0"
+              >
+                <div
+                  class="MuiListItemText-root css-MuiListItemText-root"
+                  id="menu-itemText-4"
+                >
+                  <span
+                    class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
+                  >
+                    About
+                  </span>
+                  <p
+                    class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary css-MuiTypography-root"
+                  />
+                </div>
+              </div>
+            </li>
+            <li
+              class="MuiListItem-root MuiListItem-gutters MuiListItem-padding css-MuiListItem-root"
+            >
+              <div
+                class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters menu-item-container css-MuiButtonBase-root-MuiListItemButton-root"
+                id="menu-item-5"
+                role="button"
+                tabindex="0"
+              >
+                <div
+                  class="MuiListItemText-root css-MuiListItemText-root"
+                  id="menu-itemText-5"
+                >
+                  <span
+                    class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-MuiTypography-root"
+                  >
+                    <span
+                      class="MuiBox-root css"
+                      id="5-copyright-information-link"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-MuiSvgIcon-root"
+                        data-testid="OpenInNewIcon"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+                        />
+                      </svg>
+                      Copyright Information
+                      <span
+                        class="MuiBox-root css"
+                      >
+                         (opens in a new window)
+                      </span>
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </li>
+          </ul>
         </nav>
-        <div
-          data-testid="after-menu-drawer"
-          id="afterMenuDrawer"
-          tabindex="-1"
-        />
-        <div
+        <footer
           class="MuiBox-root css"
         >
           CRICOS Provider No: 
@@ -411,13 +410,14 @@ exports[`Application component Should display mobile correctly 1`] = `
           >
             00025B
           </a>
-        </div>
+        </footer>
       </div>
     </div>
-    <div
+    <main
       class="content-container"
       id="content-container"
-      style="padding-left: 260px;"
+      style="outline: none; padding-left: 260px;"
+      tabindex="-1"
     >
       <button
         aria-label="Scroll to top of page"
@@ -496,13 +496,15 @@ exports[`Application component Should display mobile correctly 1`] = `
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                   >
-                    <b>
-                      You are not logged in - 
-                    </b>
-                    <span
-                      data-testid="alert-message"
-                    >
-                      Login to UQ eSpace for full search results and more services.
+                    <span>
+                      <b>
+                        You are not logged in - 
+                      </b>
+                      <span
+                        data-testid="alert-message"
+                      >
+                        Login to UQ eSpace for full search results and more services.
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -768,7 +770,7 @@ exports[`Application component Should display mobile correctly 1`] = `
                         class="css"
                       >
                         <img
-                          alt="Open to Collaborate"
+                          alt=""
                           class="css"
                           src="https://assets.library.uq.edu.au/local-contexts/ci_notice_open_to_collaborate.png"
                         />
@@ -788,7 +790,7 @@ exports[`Application component Should display mobile correctly 1`] = `
           </div>
         </div>
       </div>
-    </div>
+    </main>
     <div
       class="offlineSnackbar"
     />
@@ -807,6 +809,13 @@ exports[`Application component should render alert if user is not fez author 1`]
   <div
     class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-MuiGrid-root"
   >
+    <a
+      class="css"
+      href="#content-container"
+      id="skip-to-main-content"
+    >
+      Skip to main content
+    </a>
     <header
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed AppBar mui-fixed css-MuiPaper-root-MuiAppBar-root"
       style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
@@ -863,8 +872,8 @@ exports[`Application component should render alert if user is not fez author 1`]
                 </div>
               </div>
               <div
-                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-auto css-MuiGrid-root"
-                style="overflow: hidden; text-overflow: ellipsis;"
+                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
+                style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"
               >
                 <h1
                   class="MuiTypography-root MuiTypography-h1 MuiTypography-noWrap css-MuiTypography-root"
@@ -875,18 +884,24 @@ exports[`Application component should render alert if user is not fez author 1`]
                     style="color: rgb(255, 255, 255);"
                     title="Click to return to the eSpace home page"
                   >
-                    UQ eSpace 
+                    UQ eSpace
                   </a>
-                  <a
-                    class="appTitle"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    rel="noopener noreferrer"
+                  <span
+                    class="appTitleTagline"
                     style="color: rgb(255, 255, 255);"
-                    target="_blank"
-                    title="Click to view the blog post"
                   >
-                    : Celebrating 20 years
-                  </a>
+                     : 
+                    <a
+                      class="appTitle"
+                      href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                      rel="noopener noreferrer"
+                      style="color: rgb(255, 255, 255);"
+                      target="_blank"
+                      title="Click to view the blog post"
+                    >
+                      Celebrating 20 years
+                    </a>
+                  </span>
                 </h1>
               </div>
             </div>
@@ -895,6 +910,8 @@ exports[`Application component should render alert if user is not fez author 1`]
             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-2 MuiGrid-grid-sm-4 css-MuiGrid-root"
           >
             <form
+              aria-label="Site search"
+              role="search"
               style="margin: 8px;"
             >
               <div
@@ -928,7 +945,7 @@ exports[`Application component should render alert if user is not fez author 1`]
                       <input
                         aria-invalid="false"
                         aria-label=""
-                        autocomplete="search"
+                        autocomplete="on"
                         class="MuiInputBase-input MuiInput-input MuiInputBase-inputTypeSearch css-MuiInputBase-input-MuiInput-input"
                         data-analyticsid="simple-search-input"
                         data-testid="simple-search-input"
@@ -946,7 +963,7 @@ exports[`Application component should render alert if user is not fez author 1`]
                 class="MuiBox-root css"
               >
                 <button
-                  aria-label="Click to search eSpace"
+                  aria-label="Search eSpace"
                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge css-MuiButtonBase-root-MuiIconButton-root"
                   data-mui-internal-clone-element="true"
                   tabindex="0"
@@ -998,9 +1015,11 @@ exports[`Application component should render alert if user is not fez author 1`]
         </div>
       </div>
     </header>
-    <div
+    <main
       class="content-container"
       id="content-container"
+      style="outline: none;"
+      tabindex="-1"
     >
       <button
         aria-label="Scroll to top of page"
@@ -1079,20 +1098,22 @@ exports[`Application component should render alert if user is not fez author 1`]
                   <div
                     class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                   >
-                    <b>
-                      You are not registered in UQ eSpace as an author - 
-                    </b>
-                    <span
-                      data-testid="alert-message"
-                    >
-                      Please
-                       
-                      <a
-                        href="https://guides.library.uq.edu.au/research-and-teaching-staff/uqespace-publications-datasets/contact-us"
-                        target="_blank"
+                    <span>
+                      <b>
+                        You are not registered in UQ eSpace as an author - 
+                      </b>
+                      <span
+                        data-testid="alert-message"
                       >
-                        contact the UQ eSpace team.
-                      </a>
+                        Please
+                         
+                        <a
+                          href="https://guides.library.uq.edu.au/research-and-teaching-staff/uqespace-publications-datasets/contact-us"
+                          target="_blank"
+                        >
+                          contact the UQ eSpace team.
+                        </a>
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -1344,7 +1365,7 @@ exports[`Application component should render alert if user is not fez author 1`]
                         class="css"
                       >
                         <img
-                          alt="Open to Collaborate"
+                          alt=""
                           class="css"
                           src="https://assets.library.uq.edu.au/local-contexts/ci_notice_open_to_collaborate.png"
                         />
@@ -1364,7 +1385,7 @@ exports[`Application component should render alert if user is not fez author 1`]
           </div>
         </div>
       </div>
-    </div>
+    </main>
     <div
       class="offlineSnackbar"
     />
@@ -1377,6 +1398,13 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
   <div
     class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-MuiGrid-root"
   >
+    <a
+      class="css"
+      href="#content-container"
+      id="skip-to-main-content"
+    >
+      Skip to main content
+    </a>
     <header
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed AppBar mui-fixed css-MuiPaper-root-MuiAppBar-root"
       style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
@@ -1433,8 +1461,8 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
                 </div>
               </div>
               <div
-                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-auto css-MuiGrid-root"
-                style="overflow: hidden; text-overflow: ellipsis;"
+                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
+                style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"
               >
                 <h1
                   class="MuiTypography-root MuiTypography-h1 MuiTypography-noWrap css-MuiTypography-root"
@@ -1445,18 +1473,24 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
                     style="color: rgb(255, 255, 255);"
                     title="Click to return to the eSpace home page"
                   >
-                    UQ eSpace 
+                    UQ eSpace
                   </a>
-                  <a
-                    class="appTitle"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    rel="noopener noreferrer"
+                  <span
+                    class="appTitleTagline"
                     style="color: rgb(255, 255, 255);"
-                    target="_blank"
-                    title="Click to view the blog post"
                   >
-                    : Celebrating 20 years
-                  </a>
+                     : 
+                    <a
+                      class="appTitle"
+                      href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                      rel="noopener noreferrer"
+                      style="color: rgb(255, 255, 255);"
+                      target="_blank"
+                      title="Click to view the blog post"
+                    >
+                      Celebrating 20 years
+                    </a>
+                  </span>
                 </h1>
               </div>
             </div>
@@ -1465,6 +1499,8 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-2 MuiGrid-grid-sm-4 css-MuiGrid-root"
           >
             <form
+              aria-label="Site search"
+              role="search"
               style="margin: 8px;"
             >
               <div
@@ -1493,12 +1529,12 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
                     data-testid="simple-search"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth Mui-focused MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
+                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                     >
                       <input
                         aria-invalid="false"
                         aria-label=""
-                        autocomplete="search"
+                        autocomplete="on"
                         class="MuiInputBase-input MuiInput-input MuiInputBase-inputTypeSearch css-MuiInputBase-input-MuiInput-input"
                         data-analyticsid="simple-search-input"
                         data-testid="simple-search-input"
@@ -1516,7 +1552,7 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
                 class="MuiBox-root css"
               >
                 <button
-                  aria-label="Click to search eSpace"
+                  aria-label="Search eSpace"
                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge css-MuiButtonBase-root-MuiIconButton-root"
                   data-mui-internal-clone-element="true"
                   tabindex="0"
@@ -1568,9 +1604,11 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
         </div>
       </div>
     </header>
-    <div
+    <main
       class="content-container"
       id="content-container"
+      style="outline: none;"
+      tabindex="-1"
     >
       <button
         aria-label="Scroll to top of page"
@@ -1850,7 +1888,7 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
                         class="css"
                       >
                         <img
-                          alt="Open to Collaborate"
+                          alt=""
                           class="css"
                           src="https://assets.library.uq.edu.au/local-contexts/ci_notice_open_to_collaborate.png"
                         />
@@ -1870,7 +1908,7 @@ exports[`Application component should render app for HDR with ORCID ID 1`] = `
           </div>
         </div>
       </div>
-    </div>
+    </main>
     <div
       class="offlineSnackbar"
     />
@@ -1883,6 +1921,13 @@ exports[`Application component should render app for account with fez author wit
   <div
     class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-MuiGrid-root"
   >
+    <a
+      class="css"
+      href="#content-container"
+      id="skip-to-main-content"
+    >
+      Skip to main content
+    </a>
     <header
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed AppBar mui-fixed css-MuiPaper-root-MuiAppBar-root"
       style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
@@ -1939,8 +1984,8 @@ exports[`Application component should render app for account with fez author wit
                 </div>
               </div>
               <div
-                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-auto css-MuiGrid-root"
-                style="overflow: hidden; text-overflow: ellipsis;"
+                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
+                style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"
               >
                 <h1
                   class="MuiTypography-root MuiTypography-h1 MuiTypography-noWrap css-MuiTypography-root"
@@ -1951,18 +1996,24 @@ exports[`Application component should render app for account with fez author wit
                     style="color: rgb(255, 255, 255);"
                     title="Click to return to the eSpace home page"
                   >
-                    UQ eSpace 
+                    UQ eSpace
                   </a>
-                  <a
-                    class="appTitle"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    rel="noopener noreferrer"
+                  <span
+                    class="appTitleTagline"
                     style="color: rgb(255, 255, 255);"
-                    target="_blank"
-                    title="Click to view the blog post"
                   >
-                    : Celebrating 20 years
-                  </a>
+                     : 
+                    <a
+                      class="appTitle"
+                      href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                      rel="noopener noreferrer"
+                      style="color: rgb(255, 255, 255);"
+                      target="_blank"
+                      title="Click to view the blog post"
+                    >
+                      Celebrating 20 years
+                    </a>
+                  </span>
                 </h1>
               </div>
             </div>
@@ -1971,6 +2022,8 @@ exports[`Application component should render app for account with fez author wit
             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-2 MuiGrid-grid-sm-4 css-MuiGrid-root"
           >
             <form
+              aria-label="Site search"
+              role="search"
               style="margin: 8px;"
             >
               <div
@@ -1999,12 +2052,12 @@ exports[`Application component should render app for account with fez author wit
                     data-testid="simple-search"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth Mui-focused MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
+                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                     >
                       <input
                         aria-invalid="false"
                         aria-label=""
-                        autocomplete="search"
+                        autocomplete="on"
                         class="MuiInputBase-input MuiInput-input MuiInputBase-inputTypeSearch css-MuiInputBase-input-MuiInput-input"
                         data-analyticsid="simple-search-input"
                         data-testid="simple-search-input"
@@ -2022,7 +2075,7 @@ exports[`Application component should render app for account with fez author wit
                 class="MuiBox-root css"
               >
                 <button
-                  aria-label="Click to search eSpace"
+                  aria-label="Search eSpace"
                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge css-MuiButtonBase-root-MuiIconButton-root"
                   data-mui-internal-clone-element="true"
                   tabindex="0"
@@ -2074,9 +2127,11 @@ exports[`Application component should render app for account with fez author wit
         </div>
       </div>
     </header>
-    <div
+    <main
       class="content-container"
       id="content-container"
+      style="outline: none;"
+      tabindex="-1"
     >
       <button
         aria-label="Scroll to top of page"
@@ -2356,7 +2411,7 @@ exports[`Application component should render app for account with fez author wit
                         class="css"
                       >
                         <img
-                          alt="Open to Collaborate"
+                          alt=""
                           class="css"
                           src="https://assets.library.uq.edu.au/local-contexts/ci_notice_open_to_collaborate.png"
                         />
@@ -2376,7 +2431,7 @@ exports[`Application component should render app for account with fez author wit
           </div>
         </div>
       </div>
-    </div>
+    </main>
     <div
       class="offlineSnackbar"
     />
@@ -2389,6 +2444,13 @@ exports[`Application component should render application with routing for the us
   <div
     class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-MuiGrid-root"
   >
+    <a
+      class="css"
+      href="#content-container"
+      id="skip-to-main-content"
+    >
+      Skip to main content
+    </a>
     <header
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed AppBar mui-fixed css-MuiPaper-root-MuiAppBar-root"
       style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
@@ -2445,8 +2507,8 @@ exports[`Application component should render application with routing for the us
                 </div>
               </div>
               <div
-                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-auto css-MuiGrid-root"
-                style="overflow: hidden; text-overflow: ellipsis;"
+                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
+                style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"
               >
                 <h1
                   class="MuiTypography-root MuiTypography-h1 MuiTypography-noWrap css-MuiTypography-root"
@@ -2457,18 +2519,24 @@ exports[`Application component should render application with routing for the us
                     style="color: rgb(255, 255, 255);"
                     title="Click to return to the eSpace home page"
                   >
-                    UQ eSpace 
+                    UQ eSpace
                   </a>
-                  <a
-                    class="appTitle"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    rel="noopener noreferrer"
+                  <span
+                    class="appTitleTagline"
                     style="color: rgb(255, 255, 255);"
-                    target="_blank"
-                    title="Click to view the blog post"
                   >
-                    : Celebrating 20 years
-                  </a>
+                     : 
+                    <a
+                      class="appTitle"
+                      href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                      rel="noopener noreferrer"
+                      style="color: rgb(255, 255, 255);"
+                      target="_blank"
+                      title="Click to view the blog post"
+                    >
+                      Celebrating 20 years
+                    </a>
+                  </span>
                 </h1>
               </div>
             </div>
@@ -2477,6 +2545,8 @@ exports[`Application component should render application with routing for the us
             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-2 MuiGrid-grid-sm-4 css-MuiGrid-root"
           >
             <form
+              aria-label="Site search"
+              role="search"
               style="margin: 8px;"
             >
               <div
@@ -2505,12 +2575,12 @@ exports[`Application component should render application with routing for the us
                     data-testid="simple-search"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth Mui-focused MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
+                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                     >
                       <input
                         aria-invalid="false"
                         aria-label=""
-                        autocomplete="search"
+                        autocomplete="on"
                         class="MuiInputBase-input MuiInput-input MuiInputBase-inputTypeSearch css-MuiInputBase-input-MuiInput-input"
                         data-analyticsid="simple-search-input"
                         data-testid="simple-search-input"
@@ -2528,7 +2598,7 @@ exports[`Application component should render application with routing for the us
                 class="MuiBox-root css"
               >
                 <button
-                  aria-label="Click to search eSpace"
+                  aria-label="Search eSpace"
                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge css-MuiButtonBase-root-MuiIconButton-root"
                   data-mui-internal-clone-element="true"
                   tabindex="0"
@@ -2580,9 +2650,11 @@ exports[`Application component should render application with routing for the us
         </div>
       </div>
     </header>
-    <div
+    <main
       class="content-container"
       id="content-container"
+      style="outline: none;"
+      tabindex="-1"
     >
       <button
         aria-label="Scroll to top of page"
@@ -2669,7 +2741,7 @@ exports[`Application component should render application with routing for the us
           />
         </div>
       </div>
-    </div>
+    </main>
     <div
       class="offlineSnackbar"
     />
@@ -2682,6 +2754,13 @@ exports[`Application component should render for anon user 1`] = `
   <div
     class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-MuiGrid-root"
   >
+    <a
+      class="css"
+      href="#content-container"
+      id="skip-to-main-content"
+    >
+      Skip to main content
+    </a>
     <header
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed AppBar mui-fixed css-MuiPaper-root-MuiAppBar-root"
       style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
@@ -2738,8 +2817,8 @@ exports[`Application component should render for anon user 1`] = `
                 </div>
               </div>
               <div
-                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-auto css-MuiGrid-root"
-                style="overflow: hidden; text-overflow: ellipsis;"
+                class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
+                style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"
               >
                 <h1
                   class="MuiTypography-root MuiTypography-h1 MuiTypography-noWrap css-MuiTypography-root"
@@ -2750,18 +2829,24 @@ exports[`Application component should render for anon user 1`] = `
                     style="color: rgb(255, 255, 255);"
                     title="Click to return to the eSpace home page"
                   >
-                    UQ eSpace 
+                    UQ eSpace
                   </a>
-                  <a
-                    class="appTitle"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    rel="noopener noreferrer"
+                  <span
+                    class="appTitleTagline"
                     style="color: rgb(255, 255, 255);"
-                    target="_blank"
-                    title="Click to view the blog post"
                   >
-                    : Celebrating 20 years
-                  </a>
+                     : 
+                    <a
+                      class="appTitle"
+                      href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                      rel="noopener noreferrer"
+                      style="color: rgb(255, 255, 255);"
+                      target="_blank"
+                      title="Click to view the blog post"
+                    >
+                      Celebrating 20 years
+                    </a>
+                  </span>
                 </h1>
               </div>
             </div>
@@ -2770,6 +2855,8 @@ exports[`Application component should render for anon user 1`] = `
             class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-2 MuiGrid-grid-sm-4 css-MuiGrid-root"
           >
             <form
+              aria-label="Site search"
+              role="search"
               style="margin: 8px;"
             >
               <div
@@ -2798,12 +2885,12 @@ exports[`Application component should render for anon user 1`] = `
                     data-testid="simple-search"
                   >
                     <div
-                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth Mui-focused MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
+                      class="MuiInputBase-root MuiInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                     >
                       <input
                         aria-invalid="false"
                         aria-label=""
-                        autocomplete="search"
+                        autocomplete="on"
                         class="MuiInputBase-input MuiInput-input MuiInputBase-inputTypeSearch css-MuiInputBase-input-MuiInput-input"
                         data-analyticsid="simple-search-input"
                         data-testid="simple-search-input"
@@ -2821,7 +2908,7 @@ exports[`Application component should render for anon user 1`] = `
                 class="MuiBox-root css"
               >
                 <button
-                  aria-label="Click to search eSpace"
+                  aria-label="Search eSpace"
                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge css-MuiButtonBase-root-MuiIconButton-root"
                   data-mui-internal-clone-element="true"
                   tabindex="0"
@@ -2873,9 +2960,11 @@ exports[`Application component should render for anon user 1`] = `
         </div>
       </div>
     </header>
-    <div
+    <main
       class="content-container"
       id="content-container"
+      style="outline: none;"
+      tabindex="-1"
     >
       <button
         aria-label="Scroll to top of page"
@@ -3155,7 +3244,7 @@ exports[`Application component should render for anon user 1`] = `
                         class="css"
                       >
                         <img
-                          alt="Open to Collaborate"
+                          alt=""
                           class="css"
                           src="https://assets.library.uq.edu.au/local-contexts/ci_notice_open_to_collaborate.png"
                         />
@@ -3175,7 +3264,7 @@ exports[`Application component should render for anon user 1`] = `
           </div>
         </div>
       </div>
-    </div>
+    </main>
     <div
       class="offlineSnackbar"
     />

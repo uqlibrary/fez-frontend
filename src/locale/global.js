@@ -35,18 +35,21 @@ export default {
                     title="Click to return to the eSpace home page"
                     style={{ color: '#FFFFFF' }}
                 >
-                    UQ eSpace {process.env.TITLE_SUFFIX || ''}
+                    UQ eSpace{process.env.TITLE_SUFFIX ? ` ${process.env.TITLE_SUFFIX}` : ''}
                 </LocaleLink>
-                <a
-                    className="appTitle"
-                    title="Click to view the blog post"
-                    href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
-                    style={{ color: '#FFFFFF' }}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    : Celebrating 20 years
-                </a>
+                <span className="appTitleTagline" style={{ color: '#FFFFFF' }}>
+                    {' : '}
+                    <a
+                        className="appTitle"
+                        title="Click to view the blog post"
+                        href="https://web.library.uq.edu.au/stories/celebrating-20-years-uq-espace"
+                        style={{ color: '#FFFFFF' }}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Celebrating 20 years
+                    </a>
+                </span>
             </>
         ),
         logo: {
@@ -61,6 +64,7 @@ export default {
             tooltip: 'Main navigation',
             aria: 'Click to open the main navigation',
             closeMenuLabel: 'Close menu',
+            navAriaLabel: 'Main menu',
         },
         authentication: {
             signInText: 'Log in',
@@ -69,9 +73,9 @@ export default {
             ariaOut: 'Click to log out of eSpace',
         },
         skipNav: {
-            title: 'Skip Navigation',
-            ariaLabel: 'Click to skip, or tab to progress to the navigation',
+            title: 'Skip to main content',
         },
+        opensInNewWindow: '(opens in a new window)',
         loginAlert: {
             title: 'You are not logged in',
             message: 'Login to UQ eSpace for full search results and more services.',
@@ -244,8 +248,8 @@ export default {
         },
         audioPlayer: {
             controls: {
-                playAudio: 'Click to play audio file [fileName]',
-                pauseAudio: 'Click to pause audio file [fileName]',
+                playAudio: 'Play audio file [fileName]',
+                pauseAudio: 'Pause audio file [fileName]',
             },
         },
         sessionExpiredConfirmation: {

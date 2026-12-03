@@ -30,6 +30,14 @@ const classes = {
     },
 };
 
+// The hindex API can return a number or a numeric string, e.g. {"hindex_incites":"1"}.
+// Show it rounded to a whole number, or the N/A text when it's missing, not a number, or rounds to 0.
+export const formatHindex = (value, notAvailable) => {
+    const number = Number(value);
+    const rounded = Number.isFinite(number) ? number.toFixed(0) : '0';
+    return Number(rounded) > 0 ? rounded : notAvailable;
+};
+
 export const PublicationStats = ({ publicationsStats, showHindexHelpLink = false }) => {
     const txt = locale.components.publicationStats;
     const pubStats = publicationsStats;
@@ -99,11 +107,11 @@ export const PublicationStats = ({ publicationsStats, showHindexHelpLink = false
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={txt.hindexHelpAriaLabel}
-                                    size="small"
+                                    size="medium"
                                     data-testid="hindex-help-link"
                                     sx={{ p: 0 }}
                                 >
-                                    <HelpIcon fontSize="small" color="primary" />
+                                    <HelpIcon fontSize="medium" color="primary" />
                                 </IconButton>
                             </Tooltip>
                         </Box>
@@ -113,22 +121,12 @@ export const PublicationStats = ({ publicationsStats, showHindexHelpLink = false
                 </Grid>
                 <Grid size={3} style={{ textAlign: 'center' }}>
                     <Typography variant={'body2'}>
-                        {!pubStats.thomson_citation_count_i.hindex ||
-                        pubStats.thomson_citation_count_i.hindex === '' ||
-                        pubStats.thomson_citation_count_i.hindex.toFixed(0) === '0' ||
-                        pubStats.thomson_citation_count_i.hindex === '0'
-                            ? txt.publicationStatsNA
-                            : pubStats.thomson_citation_count_i.hindex.toFixed(0)}
+                        {formatHindex(pubStats.thomson_citation_count_i.hindex, txt.publicationStatsNA)}
                     </Typography>
                 </Grid>
                 <Grid size={3} style={{ textAlign: 'right' }}>
                     <Typography variant={'body2'}>
-                        {!pubStats.scopus_citation_count_i.hindex ||
-                        pubStats.scopus_citation_count_i.hindex === '' ||
-                        pubStats.scopus_citation_count_i.hindex.toFixed(0) === '0' ||
-                        pubStats.scopus_citation_count_i.hindex === '0'
-                            ? txt.publicationStatsNA
-                            : pubStats.scopus_citation_count_i.hindex.toFixed(0)}
+                        {formatHindex(pubStats.scopus_citation_count_i.hindex, txt.publicationStatsNA)}
                     </Typography>
                 </Grid>
             </Grid>
