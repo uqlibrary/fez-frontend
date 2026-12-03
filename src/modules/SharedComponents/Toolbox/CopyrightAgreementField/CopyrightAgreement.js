@@ -14,6 +14,7 @@ export const CopyrightAgreement = ({
     const _handleChange = event => {
         onChange(event.target.checked ? 'on' : 'off');
     };
+    const error = !isCopyrightAgreementAccepted;
 
     return (
         <FormControlLabel
@@ -25,10 +26,11 @@ export const CopyrightAgreement = ({
                         'data-analyticsid': `${copyrightAgreementFieldId}-input`,
                         'data-testid': `${copyrightAgreementFieldId}-input`,
                         id: `${copyrightAgreementFieldId}-input`,
+                        'aria-invalid': error,
                     }}
                     checked={isCopyrightAgreementAccepted}
                     onChange={_handleChange}
-                    sx={{ color: 'status.danger', '&.Mui-checked': { color: 'primary.main' } }}
+                    sx={{ color: error ? 'error.main' : undefined }}
                     tabIndex={0}
                 />
             }
@@ -38,7 +40,7 @@ export const CopyrightAgreement = ({
                     fontSize={16}
                     fontWeight={300}
                     lineHeight={'24px'}
-                    color={!isCopyrightAgreementAccepted ? 'error' : 'secondary'}
+                    color={error ? 'error' : 'secondary'}
                     component="div"
                     id={`${copyrightAgreementFieldId}-label`}
                     data-testid={`${copyrightAgreementFieldId}-label`}

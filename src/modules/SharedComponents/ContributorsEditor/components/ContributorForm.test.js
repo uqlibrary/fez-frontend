@@ -43,6 +43,24 @@ describe('Component ContributorForm', () => {
         expect(getByTestId('rek-contributor-add').disabled).toBeTruthy();
     });
 
+    it('links the name input to both its helper text and the editor error', () => {
+        const { getByTestId } = setup({ required: true, errorDescriptionId: 'editor-error' });
+        const input = getByTestId('rek-contributor-input');
+
+        expect(input).toHaveAttribute('aria-describedby', 'editor-error');
+        fireEvent.change(input, { target: { value: '1'.repeat(256) } });
+        expect(getByTestId('rek-contributor-helper-text')).toBeInTheDocument();
+        expect(input).toHaveAttribute('aria-describedby', 'rek-contributor-helper-text editor-error');
+    });
+
+    it('preserves the read-only input when linking an editor error', () => {
+        const { getByTestId } = setup({ hideNamesPopoverForm: false, errorDescriptionId: 'editor-error' });
+        const input = getByTestId('rek-contributor-input');
+
+        expect(input).toHaveAttribute('readonly');
+        expect(input).toHaveAttribute('aria-describedby', 'editor-error');
+    });
+
     it('should validate new contributor maxlength correctly', () => {
         const { getByTestId } = setup();
 

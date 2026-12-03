@@ -516,6 +516,7 @@ exports[`BookChapterForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -577,6 +578,7 @@ exports[`BookChapterForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -1678,6 +1680,7 @@ exports[`BookChapterForm component with 4 input fields for NTRO 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -1747,6 +1750,7 @@ exports[`BookChapterForm component with 4 input fields for NTRO 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -1859,6 +1863,7 @@ exports[`BookChapterForm component with 4 input fields for NTRO 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -3897,6 +3902,7 @@ exports[`BookChapterForm component with 5 input fields for NTRO with musical com
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -3966,6 +3972,7 @@ exports[`BookChapterForm component with 5 input fields for NTRO with musical com
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -4078,6 +4085,7 @@ exports[`BookChapterForm component with 5 input fields for NTRO with musical com
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -6202,6 +6210,7 @@ exports[`BookChapterForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -6264,6 +6273,7 @@ exports[`BookChapterForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -7382,6 +7392,7 @@ exports[`BookChapterForm shows an error when end page is less than start page 1`
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -7443,6 +7454,7 @@ exports[`BookChapterForm shows an error when end page is less than start page 1`
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

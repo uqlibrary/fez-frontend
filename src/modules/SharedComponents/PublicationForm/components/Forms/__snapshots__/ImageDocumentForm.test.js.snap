@@ -413,6 +413,7 @@ exports[`ImageDocumentForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="creators-error"
                           aria-invalid="true"
                           aria-label="Creator's name as published"
                           autocomplete="off"
@@ -474,6 +475,7 @@ exports[`ImageDocumentForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="creators-error"
+              id="creators-error"
             >
               <span>
                 Please 
@@ -1028,6 +1030,7 @@ exports[`ImageDocumentForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="creators-error"
                           aria-invalid="true"
                           aria-label="Creator's name as published"
                           autocomplete="off"
@@ -1090,6 +1093,7 @@ exports[`ImageDocumentForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="creators-error"
+              id="creators-error"
             >
               <span>
                 Please 

@@ -496,6 +496,7 @@ exports[`AudioDocumentForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="creators-error"
                           aria-invalid="true"
                           aria-label="Creator's name as published"
                           autocomplete="off"
@@ -557,6 +558,7 @@ exports[`AudioDocumentForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="creators-error"
+              id="creators-error"
             >
               <span>
                 Please 
@@ -686,6 +688,7 @@ exports[`AudioDocumentForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="contributors-error"
                           aria-invalid="true"
                           aria-label="Contributor's name as published"
                           autocomplete="off"
@@ -747,6 +750,7 @@ exports[`AudioDocumentForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="contributors-error"
+              id="contributors-error"
             >
               <span>
                 Please 
@@ -1372,6 +1376,7 @@ exports[`AudioDocumentForm component should render contributor assignment 1`] = 
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="creators-error"
                           aria-invalid="true"
                           aria-label="Creator's name as published"
                           autocomplete="off"
@@ -1433,6 +1438,7 @@ exports[`AudioDocumentForm component should render contributor assignment 1`] = 
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="creators-error"
+              id="creators-error"
             >
               <span>
                 Please 
@@ -1556,6 +1562,7 @@ exports[`AudioDocumentForm component should render contributor assignment 1`] = 
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="contributors-error"
                           aria-invalid="true"
                           aria-label="Contributor's name as published"
                           autocomplete="off"
@@ -1617,6 +1624,7 @@ exports[`AudioDocumentForm component should render contributor assignment 1`] = 
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="contributors-error"
+              id="contributors-error"
             >
               <span>
                 Please 
@@ -2256,6 +2264,7 @@ exports[`AudioDocumentForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="creators-error"
                           aria-invalid="true"
                           aria-label="Creator's name as published"
                           autocomplete="off"
@@ -2318,6 +2327,7 @@ exports[`AudioDocumentForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="creators-error"
+              id="creators-error"
             >
               <span>
                 Please 
@@ -2447,6 +2457,7 @@ exports[`AudioDocumentForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="contributors-error"
                           aria-invalid="true"
                           aria-label="Contributor's name as published"
                           autocomplete="off"
@@ -2509,6 +2520,7 @@ exports[`AudioDocumentForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="contributors-error"
+              id="contributors-error"
             >
               <span>
                 Please 

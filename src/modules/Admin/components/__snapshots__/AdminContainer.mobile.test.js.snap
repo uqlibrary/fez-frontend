@@ -8562,6 +8562,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                 class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
                               >
                                 <input
+                                  aria-invalid="false"
                                   checked=""
                                   class="PrivateSwitchBase-input css-MuiSwitchBase-root"
                                   data-analyticsid="rek-copyright-input"

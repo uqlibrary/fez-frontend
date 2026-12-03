@@ -675,9 +675,7 @@ exports[`Component FixRecord for non-compliant Open Access should render fix rec
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -1511,9 +1509,7 @@ exports[`Component FixRecord for non-compliant Open Access should render record 
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>

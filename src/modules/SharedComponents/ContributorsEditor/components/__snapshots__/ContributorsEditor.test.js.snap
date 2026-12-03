@@ -8935,6 +8935,7 @@ exports[`ContributorsEditor should render error as html 1`] = `
                 class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
               >
                 <input
+                  aria-describedby="test-error"
                   aria-invalid="false"
                   aria-label="Contributor's name as published"
                   autocomplete="off"
@@ -8977,6 +8978,7 @@ exports[`ContributorsEditor should render error as html 1`] = `
     <span
       class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
       data-testid="test-error"
+      id="test-error"
     >
       <span>
         test
@@ -9030,6 +9032,7 @@ exports[`ContributorsEditor should render error as one child 1`] = `
                 class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
               >
                 <input
+                  aria-describedby="test-error"
                   aria-invalid="false"
                   aria-label="Contributor's name as published"
                   autocomplete="off"
@@ -9072,6 +9075,7 @@ exports[`ContributorsEditor should render error as one child 1`] = `
     <span
       class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
       data-testid="test-error"
+      id="test-error"
     >
       test
     </span>
@@ -9123,6 +9127,7 @@ exports[`ContributorsEditor should show given validation error 1`] = `
                 class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
               >
                 <input
+                  aria-describedby="test-error"
                   aria-invalid="false"
                   aria-label="Contributor's name as published"
                   autocomplete="off"
@@ -9165,6 +9170,7 @@ exports[`ContributorsEditor should show given validation error 1`] = `
     <span
       class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
       data-testid="test-error"
+      id="test-error"
     >
       This is a test error
     </span>

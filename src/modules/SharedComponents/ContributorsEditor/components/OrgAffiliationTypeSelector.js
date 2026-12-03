@@ -18,6 +18,7 @@ export default function OrgAffilicationTypeSelector({
         ],
     },
     error = false,
+    errorDescriptionId,
     disabled,
 }) {
     return (
@@ -36,6 +37,7 @@ export default function OrgAffilicationTypeSelector({
                 SelectDisplayProps={{
                     id: 'org-affiliation-select',
                     'data-testid': 'org-affiliation-select',
+                    'aria-describedby': errorDescriptionId,
                 }}
                 MenuProps={{
                     id: 'org-affiliation-options',
@@ -62,6 +64,7 @@ OrgAffilicationTypeSelector.propTypes = {
     locale: PropTypes.object,
     required: PropTypes.bool,
     error: PropTypes.bool,
+    errorDescriptionId: PropTypes.string,
     disabled: PropTypes.bool,
     helperText: PropTypes.any,
 };
