@@ -18,7 +18,7 @@ function triggerBrowserUpdate() {
 
 function configureBu() {
     buConfig = {
-        required: { e: -2, i: 12, f: -2, o: -2, s: -1, c: -2, samsung: 7.0, vivaldi: 1.2 },
+        required: { e: -1, i: 12, f: -1, s: -1, c: -1 },
         insecure: true,
         style: 'top',
         shift_page_down: false,
