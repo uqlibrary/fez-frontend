@@ -358,7 +358,7 @@ export const getRoutesConfig = ({
                   },
               ]
             : []),
-        ...(account && account.canMasquerade && authorDetails && isAdmin(authorDetails)
+        ...(authorDetails && isAdmin(authorDetails) && (account.canMasquerade || isSuperAdmin(authorDetails))
             ? [
                   {
                       path: pathConfig.admin.dashboard,
