@@ -79,10 +79,13 @@ module.exports = {
                 use: {
                     loader: 'babel-loader',
                     options: {
-                        presets: ['@babel/preset-env', '@babel/preset-react', '@babel/preset-typescript'],
+                        presets: [
+                            ['@babel/preset-env', { useBuiltIns: 'usage', corejs: 3 }],
+                            '@babel/preset-react',
+                            '@babel/preset-typescript',
+                        ],
                         plugins: [
                             '@babel/plugin-proposal-export-default-from',
-                            ['@babel/plugin-transform-spread', { loose: true }],
                             enableFastRefresh && 'react-refresh/babel',
                             'babel-plugin-istanbul',
                         ].filter(Boolean),
