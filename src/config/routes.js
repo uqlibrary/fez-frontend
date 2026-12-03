@@ -358,7 +358,7 @@ export const getRoutesConfig = ({
                   },
               ]
             : []),
-        ...(authorDetails && isAdmin(authorDetails) && (account.canMasquerade || isSuperAdmin(authorDetails))
+        ...((isAdmin(authorDetails) && account?.canMasquerade) || isSuperAdmin(authorDetails)
             ? [
                   {
                       path: pathConfig.admin.dashboard,
@@ -622,7 +622,7 @@ export const getMenuConfig = (
 
     return [
         ...homePage,
-        ...(account && account.canMasquerade && authorDetails && isAdmin(authorDetails)
+        ...((isAdmin(authorDetails) && account?.canMasquerade) || isSuperAdmin(authorDetails)
             ? [
                   {
                       linkTo: pathConfig.admin.dashboard,
