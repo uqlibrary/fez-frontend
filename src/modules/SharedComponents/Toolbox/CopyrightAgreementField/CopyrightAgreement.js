@@ -22,11 +22,13 @@ export const CopyrightAgreement = ({
             disabled={disabled}
             control={
                 <Checkbox
-                    inputProps={{
-                        'data-analyticsid': `${copyrightAgreementFieldId}-input`,
-                        'data-testid': `${copyrightAgreementFieldId}-input`,
-                        id: `${copyrightAgreementFieldId}-input`,
-                        'aria-invalid': error,
+                    slotProps={{
+                        input: {
+                            'data-analyticsid': `${copyrightAgreementFieldId}-input`,
+                            'data-testid': `${copyrightAgreementFieldId}-input`,
+                            id: `${copyrightAgreementFieldId}-input`,
+                            'aria-invalid': error,
+                        },
                     }}
                     checked={isCopyrightAgreementAccepted}
                     onChange={_handleChange}
