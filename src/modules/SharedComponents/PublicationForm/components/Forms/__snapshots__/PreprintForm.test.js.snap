@@ -389,6 +389,7 @@ exports[`PreprintForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -450,6 +451,7 @@ exports[`PreprintForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -979,6 +981,7 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -1041,6 +1044,7 @@ exports[`PreprintForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

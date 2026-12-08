@@ -617,6 +617,7 @@ exports[`ResearchReportForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -678,6 +679,7 @@ exports[`ResearchReportForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -1076,8 +1078,12 @@ exports[`ResearchReportForm component with 5 input fields for NTRO 1`] = `
           data-testid="commissioned-research-report-field"
         >
           <input
+            aria-invalid="false"
             class="PrivateSwitchBase-input css-MuiSwitchBase-root"
+            data-analyticsid="commissioned-research-report-field-input"
             data-indeterminate="false"
+            data-testid="commissioned-research-report-field-input"
+            id="commissioned-research-report-field-input"
             name="commissionedResearchReport"
             type="checkbox"
           />
@@ -1096,6 +1102,7 @@ exports[`ResearchReportForm component with 5 input fields for NTRO 1`] = `
         <p
           class="MuiTypography-root MuiTypography-body1 css-MuiTypography-root"
           data-testid="commissioned-research-report-field-label"
+          id="commissioned-research-report-field-label"
         >
           This report was commissioned by an external client/organisation. (If the report was not commissioned externally, please submit this work as a Research Report - Other or Citation only).
         </p>
@@ -1641,6 +1648,7 @@ exports[`ResearchReportForm component with 5 input fields for NTRO 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -1710,6 +1718,7 @@ exports[`ResearchReportForm component with 5 input fields for NTRO 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -1822,6 +1831,7 @@ exports[`ResearchReportForm component with 5 input fields for NTRO 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -3770,6 +3780,7 @@ exports[`ResearchReportForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -3832,6 +3843,7 @@ exports[`ResearchReportForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

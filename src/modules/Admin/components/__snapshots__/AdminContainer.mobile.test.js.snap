@@ -8562,6 +8562,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                 class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
                               >
                                 <input
+                                  aria-invalid="false"
                                   checked=""
                                   class="PrivateSwitchBase-input css-MuiSwitchBase-root"
                                   data-analyticsid="rek-copyright-input"
@@ -8955,7 +8956,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9039,7 +9040,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9123,7 +9124,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9207,7 +9208,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9291,7 +9292,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9375,7 +9376,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9459,7 +9460,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div
@@ -9543,7 +9544,7 @@ exports[`Mobile AdminContainer component should render mobile view 1`] = `
                                       class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-formControl MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                                       required=""
                                       validation="function required(value) {
-  return value ? undefined : _validationErrors["default"].validationErrors.required;
+  return value ? undefined : _validationErrors.default.validationErrors.required;
 }"
                                     >
                                       <div

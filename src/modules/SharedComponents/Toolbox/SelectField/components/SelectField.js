@@ -54,7 +54,7 @@ const SelectFieldWrapper = forwardRef((props, ref) => {
                         'data-testid': `${props.selectFieldId}-options`,
                     }}
                     {...filteredProps}
-                    {...(!!helperText && { 'aria-describedby': helperTextId })}
+                    {...(!!helperText && { 'aria-describedby': helperTextId, error })}
                     autoWidth
                 />
                 {helperText && (

@@ -532,6 +532,7 @@ exports[`ConferenceProceedingsForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="editors-error"
                           aria-invalid="true"
                           aria-label="Editor's name as published"
                           autocomplete="off"
@@ -577,6 +578,7 @@ exports[`ConferenceProceedingsForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="editors-error"
+              id="editors-error"
             >
               <span>
                 Please 
@@ -1458,6 +1460,7 @@ exports[`ConferenceProceedingsForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="editors-error"
                           aria-invalid="true"
                           aria-label="Editor's name as published"
                           autocomplete="off"
@@ -1504,6 +1507,7 @@ exports[`ConferenceProceedingsForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="editors-error"
+              id="editors-error"
             >
               <span>
                 Please 

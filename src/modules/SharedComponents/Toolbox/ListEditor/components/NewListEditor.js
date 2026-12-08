@@ -32,7 +32,6 @@ export const NewListEditor = ({
     transform = (list, searchKey) =>
         list.map((listItem, index) => ({ [searchKey.value]: listItem, [searchKey.order]: index + 1 })),
 }) => {
-    console.log(listEditorId);
     const [mode, setMode] = React.useState('add');
     const [indexToUpdate, setIndexToUpdate] = React.useState(null);
     const [itemToUpdate, setItemToUpdate] = React.useState(null);

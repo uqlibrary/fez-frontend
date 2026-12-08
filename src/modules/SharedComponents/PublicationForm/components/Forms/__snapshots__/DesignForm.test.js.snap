@@ -683,6 +683,7 @@ exports[`DesignForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -744,6 +745,7 @@ exports[`DesignForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -1587,6 +1589,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -1656,6 +1659,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -1768,6 +1772,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -3647,6 +3652,7 @@ exports[`DesignForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -3709,6 +3715,7 @@ exports[`DesignForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -4555,6 +4562,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -4624,6 +4632,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -4736,6 +4745,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

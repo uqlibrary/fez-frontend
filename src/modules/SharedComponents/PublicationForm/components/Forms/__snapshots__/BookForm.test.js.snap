@@ -502,6 +502,7 @@ exports[`BookForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="rek-author-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -563,6 +564,7 @@ exports[`BookForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="rek-author-error"
+              id="rek-author-error"
             >
               <span>
                 Please 
@@ -2210,6 +2212,7 @@ exports[`BookForm component with 4 input fields for NTRO 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="rek-author-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -2279,6 +2282,7 @@ exports[`BookForm component with 4 input fields for NTRO 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="rek-author-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -2391,6 +2395,7 @@ exports[`BookForm component with 4 input fields for NTRO 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="rek-author-error"
+              id="rek-author-error"
             >
               <span>
                 Please 
@@ -4267,6 +4272,7 @@ exports[`BookForm component with 5 input fields for NTRO with musical compositio
                         required=""
                       >
                         <div
+                          aria-describedby="rek-author-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -4336,6 +4342,7 @@ exports[`BookForm component with 5 input fields for NTRO with musical compositio
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="rek-author-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -4448,6 +4455,7 @@ exports[`BookForm component with 5 input fields for NTRO with musical compositio
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="rek-author-error"
+              id="rek-author-error"
             >
               <span>
                 Please 
@@ -6445,6 +6453,7 @@ exports[`BookForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="rek-author-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -6507,6 +6516,7 @@ exports[`BookForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="rek-author-error"
+              id="rek-author-error"
             >
               <span>
                 Please 

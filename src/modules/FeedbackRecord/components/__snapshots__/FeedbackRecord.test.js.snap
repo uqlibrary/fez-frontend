@@ -1588,9 +1588,7 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -3128,9 +3126,7 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -4709,9 +4705,7 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -6729,9 +6723,7 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
