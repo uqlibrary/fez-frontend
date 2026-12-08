@@ -395,7 +395,7 @@ export class ContributorsEditor extends PureComponent {
         ));
     };
 
-    renderContributorForm = (editProps = {}, errorDescriptionId) => {
+    renderContributorForm = (editProps, errorDescriptionId) => {
         const { contributorIndexSelectedToEdit } = this.state;
         const contributor = this.state.contributors[contributorIndexSelectedToEdit];
         const formProps = {
