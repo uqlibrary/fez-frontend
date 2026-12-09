@@ -397,7 +397,7 @@ export class ContributorsEditor extends PureComponent {
         ));
     };
 
-    renderContributorForm = (editProps = {}) => {
+    renderContributorForm = (editProps, errorDescriptionId) => {
         const { contributorIndexSelectedToEdit } = this.state;
         const contributor = this.state.contributors[contributorIndexSelectedToEdit];
         const formProps = {
@@ -420,6 +420,7 @@ export class ContributorsEditor extends PureComponent {
                 onSubmit={this.addContributor}
                 contributorFormId={this.props.contributorEditorId}
                 {...formProps}
+                errorDescriptionId={errorDescriptionId}
             />
         );
     };
@@ -525,6 +526,7 @@ export class ContributorsEditor extends PureComponent {
                 return child.type ? React.cloneElement(child, { key: index }) : child;
             });
         }
+        const errorDescriptionId = error ? `${contributorEditorId}-error` : undefined;
 
         if (isAdmin) {
             return this.props.shouldHandleAffiliations ? (
@@ -564,7 +566,7 @@ export class ContributorsEditor extends PureComponent {
                             <Alert title={this.props.locale.errorTitle} message={errorMessage} type="warning" />
                         </Grid>
                     )}
-                    {!editMode && <Grid size={12}>{this.renderContributorForm()}</Grid>}
+                    {!editMode && <Grid size={12}>{this.renderContributorForm({}, errorDescriptionId)}</Grid>}
                 </Grid>
                 {contributors.length > 0 && (
                     <Grid container spacing={1}>
@@ -607,17 +609,25 @@ export class ContributorsEditor extends PureComponent {
                             </List>
                             {editMode && contributorIndexSelectedToEdit !== null && (
                                 <div style={{ marginTop: 24 }}>
-                                    {this.renderContributorForm({
-                                        disableNameAsPublished: true,
-                                        enableUqIdentifierOnAffiliationChange: false,
-                                    })}
+                                    {this.renderContributorForm(
+                                        {
+                                            disableNameAsPublished: true,
+                                            enableUqIdentifierOnAffiliationChange: false,
+                                        },
+                                        errorDescriptionId,
+                                    )}
                                 </div>
                             )}
                         </Grid>
                     </Grid>
                 )}
                 {error && (
-                    <Typography color="error" variant="caption" data-testid={`${contributorEditorId}-error`}>
+                    <Typography
+                        color="error"
+                        variant="caption"
+                        id={errorDescriptionId}
+                        data-testid={`${contributorEditorId}-error`}
+                    >
                         {error}
                     </Typography>
                 )}

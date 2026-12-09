@@ -872,6 +872,7 @@ exports[`FilesSection component should render default view for Files on a Data C
                   class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
                 >
                   <input
+                    aria-invalid="true"
                     class="PrivateSwitchBase-input css-MuiSwitchBase-root"
                     data-analyticsid="rek-copyright-input"
                     data-indeterminate="false"
@@ -1800,6 +1801,7 @@ exports[`FilesSection component should render default view for Files on a public
                   class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
                 >
                   <input
+                    aria-invalid="true"
                     class="PrivateSwitchBase-input css-MuiSwitchBase-root"
                     data-analyticsid="rek-copyright-input"
                     data-indeterminate="false"

@@ -320,6 +320,7 @@ exports[`DesignForm component 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-project-start-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -335,7 +336,9 @@ exports[`DesignForm component 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-project-start-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -455,6 +458,7 @@ exports[`DesignForm component 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-end-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -470,7 +474,9 @@ exports[`DesignForm component 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-end-date-date-helper-text"
                       >
                         Invalid date
                       </p>
@@ -677,6 +683,7 @@ exports[`DesignForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -738,6 +745,7 @@ exports[`DesignForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -1227,6 +1235,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-project-start-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -1242,7 +1251,9 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-project-start-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -1362,6 +1373,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-end-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -1377,7 +1389,9 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-end-date-date-helper-text"
                       >
                         Invalid date
                       </p>
@@ -1575,6 +1589,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -1644,6 +1659,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -1756,6 +1772,7 @@ exports[`DesignForm component with 6 input fields for NTRO 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -3266,6 +3283,7 @@ exports[`DesignForm component with all fields disabled 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-project-start-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input Mui-disabled css-MuiInputBase-input-MuiInput-input"
@@ -3282,7 +3300,9 @@ exports[`DesignForm component with all fields disabled 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-project-start-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -3404,6 +3424,7 @@ exports[`DesignForm component with all fields disabled 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-end-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input Mui-disabled css-MuiInputBase-input-MuiInput-input"
@@ -3420,7 +3441,9 @@ exports[`DesignForm component with all fields disabled 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-end-date-date-helper-text"
                       >
                         Invalid date
                       </p>
@@ -3629,6 +3652,7 @@ exports[`DesignForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -3691,6 +3715,7 @@ exports[`DesignForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -4183,6 +4208,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-project-start-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -4198,7 +4224,9 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-project-start-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -4318,6 +4346,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-end-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -4333,7 +4362,9 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-end-date-date-helper-text"
                       >
                         Invalid date
                       </p>
@@ -4531,6 +4562,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -4600,6 +4632,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Designer's name as published"
                           autocomplete="off"
@@ -4712,6 +4745,7 @@ exports[`DesignForm should show architectural content correctly 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

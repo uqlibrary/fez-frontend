@@ -250,6 +250,7 @@ exports[`CreativeWorkForm component 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -265,7 +266,9 @@ exports[`CreativeWorkForm component 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -472,6 +475,7 @@ exports[`CreativeWorkForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -584,6 +588,7 @@ exports[`CreativeWorkForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -1006,6 +1011,7 @@ exports[`CreativeWorkForm component with all fields disabled 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input Mui-disabled css-MuiInputBase-input-MuiInput-input"
@@ -1022,7 +1028,9 @@ exports[`CreativeWorkForm component with all fields disabled 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -1231,6 +1239,7 @@ exports[`CreativeWorkForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -1346,6 +1355,7 @@ exports[`CreativeWorkForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -1767,6 +1777,7 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -1782,7 +1793,9 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -1902,6 +1915,7 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-end-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -1917,7 +1931,9 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-end-date-date-helper-text"
                       >
                         Invalid date
                       </p>
@@ -2115,6 +2131,7 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -2184,6 +2201,7 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -2296,6 +2314,7 @@ exports[`CreativeWorkForm should show content for a random (other) NTRO type cor
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -3764,6 +3783,7 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -3779,7 +3799,9 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -3899,6 +3921,7 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-end-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -3914,7 +3937,9 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-end-date-date-helper-text"
                       >
                         Invalid date
                       </p>
@@ -4112,6 +4137,7 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
                         required=""
                       >
                         <div
+                          aria-describedby="authors-error"
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
@@ -4181,6 +4207,7 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="false"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -4293,6 +4320,7 @@ exports[`CreativeWorkForm should show exhibition content correctly 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

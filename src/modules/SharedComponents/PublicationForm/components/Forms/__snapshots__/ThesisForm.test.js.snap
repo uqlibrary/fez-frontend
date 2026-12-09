@@ -385,6 +385,7 @@ exports[`ThesisForm component 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
@@ -400,7 +401,9 @@ exports[`ThesisForm component 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -613,6 +616,7 @@ exports[`ThesisForm component 1`] = `
                             class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                           >
                             <input
+                              aria-describedby="authors-error"
                               aria-invalid="true"
                               aria-label="Author's name as published"
                               autocomplete="off"
@@ -674,6 +678,7 @@ exports[`ThesisForm component 1`] = `
                 <span
                   class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
                   data-testid="authors-error"
+                  id="authors-error"
                 >
                   <span>
                     Please 
@@ -773,6 +778,7 @@ exports[`ThesisForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="supervisors-error"
                           aria-invalid="true"
                           aria-label="Supervisor's name as published"
                           autocomplete="off"
@@ -834,6 +840,7 @@ exports[`ThesisForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="supervisors-error"
+              id="supervisors-error"
             >
               <span>
                 Please 
@@ -1532,6 +1539,7 @@ exports[`ThesisForm component with all fields disabled 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
                             aria-label="Day"
                             class="MuiInputBase-input MuiInput-input Mui-disabled css-MuiInputBase-input-MuiInput-input"
@@ -1548,7 +1556,9 @@ exports[`ThesisForm component with all fields disabled 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -1763,6 +1773,7 @@ exports[`ThesisForm component with all fields disabled 1`] = `
                             class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                           >
                             <input
+                              aria-describedby="authors-error"
                               aria-invalid="true"
                               aria-label="Author's name as published"
                               autocomplete="off"
@@ -1825,6 +1836,7 @@ exports[`ThesisForm component with all fields disabled 1`] = `
                 <span
                   class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
                   data-testid="authors-error"
+                  id="authors-error"
                 >
                   <span>
                     Please 
@@ -1924,6 +1936,7 @@ exports[`ThesisForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="supervisors-error"
                           aria-invalid="true"
                           aria-label="Supervisor's name as published"
                           autocomplete="off"
@@ -1986,6 +1999,7 @@ exports[`ThesisForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="supervisors-error"
+              id="supervisors-error"
             >
               <span>
                 Please 

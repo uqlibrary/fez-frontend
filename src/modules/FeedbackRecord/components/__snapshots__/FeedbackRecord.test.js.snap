@@ -468,6 +468,7 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="last-name-helper-text"
                         id="last-name-helper-text"
@@ -518,6 +519,7 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="contact-detail-helper-text"
                         id="contact-detail-helper-text"
@@ -1586,9 +1588,7 @@ exports[`Component FeedbackRecord should render feedback fields 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -2171,6 +2171,7 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="last-name-helper-text"
                         id="last-name-helper-text"
@@ -2221,6 +2222,7 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="contact-detail-helper-text"
                         id="contact-detail-helper-text"
@@ -3124,9 +3126,7 @@ exports[`Component FeedbackRecord should render record citation, general fields 
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -3659,6 +3659,7 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="last-name-helper-text"
                         id="last-name-helper-text"
@@ -3709,6 +3710,7 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="contact-detail-helper-text"
                         id="contact-detail-helper-text"
@@ -4703,9 +4705,7 @@ exports[`Component FeedbackRecord should render story fields 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>
@@ -5238,6 +5238,7 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="last-name-helper-text"
                         id="last-name-helper-text"
@@ -5288,6 +5289,7 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                         />
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error MuiFormHelperText-sizeMedium Mui-required css-MuiFormHelperText-root"
                         data-testid="contact-detail-helper-text"
                         id="contact-detail-helper-text"
@@ -6721,9 +6723,7 @@ exports[`Component FeedbackRecord should render takedown fields 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow alert-text css-MuiGrid-root"
                     >
-                      <span
-                        role="alert"
-                      >
+                      <span>
                         <b>
                           Validation - 
                         </b>

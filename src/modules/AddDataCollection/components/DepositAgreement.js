@@ -14,7 +14,7 @@ const DepositAgreement = ({
     const _handleChange = event => {
         onChange(event.target.checked ? 'on' : 'off');
     };
-
+    const error = !isDepositAgreementAccepted;
     return (
         <FormControlLabel
             sx={{ alignItems: 'flex-start', margin: 0 }}
@@ -25,16 +25,17 @@ const DepositAgreement = ({
                         'data-analyticsid': `${depositAgreementFieldId}-input`,
                         'data-testid': `${depositAgreementFieldId}-input`,
                         id: `${depositAgreementFieldId}-input`,
+                        'aria-invalid': error,
                     }}
                     checked={isDepositAgreementAccepted}
                     onChange={_handleChange}
-                    sx={{ color: 'status.danger', '& .Mui-checked': { color: 'primary.main' } }}
+                    sx={{ color: error ? 'error.main' : undefined }}
                 />
             }
             label={
                 <Typography
                     sx={{ textAlign: 'justify', fontSize: 16, fontWeight: 300, lineHeight: '24px' }}
-                    color={!isDepositAgreementAccepted ? 'error' : 'secondary'}
+                    color={error ? 'error' : 'secondary'}
                     component="div"
                     id={`${depositAgreementFieldId}-label`}
                     data-testid={`${depositAgreementFieldId}-label`}
