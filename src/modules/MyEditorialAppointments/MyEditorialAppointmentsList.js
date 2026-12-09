@@ -146,7 +146,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
 
                         handleValidation(row, 'eap_journal_name', row._valuesCache[column.id]);
                     };
-
+                    console.log(1, errors, error);
                     return (
                         <React.Fragment>
                             <JournalIdField
@@ -159,6 +159,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
                                 }
                                 onChange={handleChange}
                                 error={!!error}
+                                errorText={error}
                                 label={journalNameLabel}
                                 placeholder={journalNameHint}
                                 required
@@ -238,7 +239,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
 
                         handleValidation(row, 'eap_role_name', row._valuesCache.eap_role_name);
                     };
-
+                    console.log(2, errors, error, errorRoleName);
                     return (
                         <React.Fragment>
                             <RoleField
@@ -255,6 +256,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
                                 required
                                 autoComplete="off"
                                 error={!!error}
+                                errorText={error}
                                 value={
                                     !!state.eap_role_cvo_id
                                         ? {
@@ -270,6 +272,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
                                     onChange={handleRoleNameChangeForOther}
                                     textFieldId="eap-role-name"
                                     error={!!errorRoleName}
+                                    errorText={errorRoleName}
                                     label={otherRoleLabel}
                                     placeholder={otherRoleHint}
                                     required
@@ -340,6 +343,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
                                                 'aria-label': startYearLabel,
                                                 'aria-labelledby': 'eap-start-year-label',
                                                 readOnly: false,
+                                                ...(!!error ? { 'aria-describedby': 'eap-end-year-helper-text' } : {}),
                                             },
                                             id: 'eap-start-year',
                                             variant: 'standard',
@@ -445,7 +449,7 @@ export const MyEditorialAppointmentsList = ({ disabled, handleRowAdd, handleRowD
                                             id: 'eap-end-year',
                                             variant: 'standard',
                                             required: true,
-                                            helperText: !!currentValue && !!error ? error : '',
+                                            helperText: !!error ? error : '',
                                             label: endYearLabel,
                                             InputLabelProps: {
                                                 id: 'eap-end-year-label',

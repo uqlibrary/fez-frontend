@@ -33,12 +33,13 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
             >
               <input
+                aria-describedby="test-date-helper-text"
                 aria-invalid="true"
+                aria-label="Day"
                 class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                 data-analyticsid="test-day-input"
                 data-testid="test-day-input"
                 id="test-day-input"
-                label="day"
                 maxlength="2"
                 name="day"
                 placeholder="Day"
@@ -48,7 +49,9 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
             </div>
           </div>
           <p
+            aria-live="polite"
             class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+            id="test-date-helper-text"
           >
             Invalid date
           </p>
@@ -56,6 +59,12 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
         <div
           class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
         >
+          <label
+            class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-MuiFormLabel-root-MuiInputLabel-root"
+            id="test-month-label"
+          >
+            Month
+          </label>
           <div
             class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
           >
@@ -63,7 +72,7 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               aria-expanded="false"
               aria-haspopup="listbox"
               aria-invalid="true"
-              aria-labelledby="test-month-select"
+              aria-labelledby="test-month-label test-month-select"
               class="MuiSelect-select MuiSelect-standard Mui-error MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
               data-analyticsid="test-month-select"
               data-testid="test-month-select"
@@ -80,7 +89,6 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               data-analyticsid="test-month-input"
               data-testid="test-month-input"
               id="test-month-input"
-              label="month"
               maxlength="2"
               name="month"
               placeholder="Month"
@@ -111,11 +119,11 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
             >
               <input
                 aria-invalid="true"
+                aria-label="Year"
                 class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                 data-analyticsid="test-year-input"
                 data-testid="test-year-input"
                 id="test-year-input"
-                label="year"
                 maxlength="4"
                 name="year"
                 placeholder="Year"
@@ -164,12 +172,13 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
             >
               <input
+                aria-describedby="test-date-helper-text"
                 aria-invalid="true"
+                aria-label="Day"
                 class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                 data-analyticsid="test-day-input"
                 data-testid="test-day-input"
                 id="test-day-input"
-                label="day"
                 maxlength="2"
                 name="day"
                 placeholder="Day"
@@ -179,7 +188,9 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
             </div>
           </div>
           <p
+            aria-live="polite"
             class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+            id="test-date-helper-text"
           >
             Invalid date
           </p>
@@ -187,6 +198,12 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
         <div
           class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
         >
+          <label
+            class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-MuiFormLabel-root-MuiInputLabel-root"
+            id="test-month-label"
+          >
+            Month
+          </label>
           <div
             class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
           >
@@ -194,7 +211,7 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               aria-expanded="false"
               aria-haspopup="listbox"
               aria-invalid="true"
-              aria-labelledby="test-month-select"
+              aria-labelledby="test-month-label test-month-select"
               class="MuiSelect-select MuiSelect-standard Mui-error MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
               data-analyticsid="test-month-select"
               data-testid="test-month-select"
@@ -211,7 +228,6 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               data-analyticsid="test-month-input"
               data-testid="test-month-input"
               id="test-month-input"
-              label="month"
               maxlength="2"
               name="month"
               placeholder="Month"
@@ -242,11 +258,11 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
             >
               <input
                 aria-invalid="true"
+                aria-label="Year"
                 class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                 data-analyticsid="test-year-input"
                 data-testid="test-year-input"
                 id="test-year-input"
-                label="year"
                 maxlength="4"
                 name="year"
                 placeholder="Year"
@@ -295,12 +311,13 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
             >
               <input
+                aria-describedby="test-date-helper-text"
                 aria-invalid="true"
+                aria-label="Day"
                 class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                 data-analyticsid="test-day-input"
                 data-testid="test-day-input"
                 id="test-day-input"
-                label="day"
                 maxlength="2"
                 name="day"
                 placeholder="Day"
@@ -310,7 +327,9 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
             </div>
           </div>
           <p
+            aria-live="polite"
             class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+            id="test-date-helper-text"
           >
             Invalid date
           </p>
@@ -318,6 +337,12 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
         <div
           class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
         >
+          <label
+            class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-MuiFormLabel-root-MuiInputLabel-root"
+            id="test-month-label"
+          >
+            Month
+          </label>
           <div
             class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
           >
@@ -325,7 +350,7 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               aria-expanded="false"
               aria-haspopup="listbox"
               aria-invalid="true"
-              aria-labelledby="test-month-select"
+              aria-labelledby="test-month-label test-month-select"
               class="MuiSelect-select MuiSelect-standard Mui-error MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
               data-analyticsid="test-month-select"
               data-testid="test-month-select"
@@ -342,7 +367,6 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
               data-analyticsid="test-month-input"
               data-testid="test-month-input"
               id="test-month-input"
-              label="month"
               maxlength="2"
               name="month"
               placeholder="Month"
@@ -373,11 +397,11 @@ exports[`Field PartialDateField snapshots tests renders PartialDateField compone
             >
               <input
                 aria-invalid="true"
+                aria-label="Year"
                 class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                 data-analyticsid="test-year-input"
                 data-testid="test-year-input"
                 id="test-year-input"
-                label="year"
                 maxlength="4"
                 name="year"
                 placeholder="Year"

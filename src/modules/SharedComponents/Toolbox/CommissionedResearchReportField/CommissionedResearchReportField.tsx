@@ -16,28 +16,49 @@ const CommissionedResearchReportField = ({
     disabled,
     validate,
     name = 'commissionedResearchReport',
-}: CommissionedResearchReportFieldProps) => (
-    <Field
-        name={name}
-        control={control}
-        disabled={disabled}
-        validate={validate}
-        data-testid="commissioned-research-report-field"
-        component={({ disabled, value, state, ...props }: DecoratedField) => (
-            <FormControlLabel
-                disabled={disabled}
-                control={<Checkbox {...props} checked={!!value} />}
-                label={
-                    <Typography
-                        color={(!!state?.error && 'error') || 'secondary'}
-                        data-testid={`commissioned-research-report-field-${(state?.error && 'error') || 'label'}`}
-                    >
-                        {locale.label}
-                    </Typography>
-                }
-            />
-        )}
-    />
-);
+}: CommissionedResearchReportFieldProps) => {
+    const id = 'commissioned-research-report-field';
+    const inputDataAttributes = {
+        'data-analyticsid': `${id}-input`,
+        'data-testid': `${id}-input`,
+    };
+    return (
+        <Field
+            name={name}
+            control={control}
+            disabled={disabled}
+            validate={validate}
+            data-testid="commissioned-research-report-field"
+            component={({ disabled, value, state, ...props }: DecoratedField) => (
+                <FormControlLabel
+                    disabled={disabled}
+                    control={
+                        <Checkbox
+                            {...props}
+                            checked={!!value}
+                            slotProps={{
+                                input: {
+                                    ...inputDataAttributes,
+                                    id: `${id}-input`,
+                                    'aria-invalid': !!state?.error,
+                                },
+                            }}
+                            sx={{ color: state?.error ? 'error.main' : undefined }}
+                        />
+                    }
+                    label={
+                        <Typography
+                            color={(!!state?.error && 'error') || 'secondary'}
+                            data-testid={`${id}-${(state?.error && 'error') || 'label'}`}
+                            id={`${id}-label`}
+                        >
+                            {locale.label}
+                        </Typography>
+                    }
+                />
+            )}
+        />
+    );
+};
 
 export default CommissionedResearchReportField;

@@ -164,12 +164,13 @@ exports[`PreprintForm component 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
+                            aria-label="Day"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                             data-analyticsid="rek-date-day-input"
                             data-testid="rek-date-day-input"
                             id="rek-date-day-input"
-                            label="day"
                             maxlength="2"
                             name="day"
                             placeholder="Day"
@@ -179,7 +180,9 @@ exports[`PreprintForm component 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -187,6 +190,12 @@ exports[`PreprintForm component 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
                     >
+                      <label
+                        class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-MuiFormLabel-root-MuiInputLabel-root"
+                        id="rek-date-month-label"
+                      >
+                        Month
+                      </label>
                       <div
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                       >
@@ -194,7 +203,7 @@ exports[`PreprintForm component 1`] = `
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
-                          aria-labelledby="rek-date-month-select"
+                          aria-labelledby="rek-date-month-label rek-date-month-select"
                           class="MuiSelect-select MuiSelect-standard Mui-error MuiInputBase-input MuiInput-input css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                           data-analyticsid="rek-date-month-select"
                           data-testid="rek-date-month-select"
@@ -211,7 +220,6 @@ exports[`PreprintForm component 1`] = `
                           data-analyticsid="rek-date-month-input"
                           data-testid="rek-date-month-input"
                           id="rek-date-month-input"
-                          label="month"
                           maxlength="2"
                           name="month"
                           placeholder="Month"
@@ -242,11 +250,11 @@ exports[`PreprintForm component 1`] = `
                         >
                           <input
                             aria-invalid="true"
+                            aria-label="Year"
                             class="MuiInputBase-input MuiInput-input css-MuiInputBase-input-MuiInput-input"
                             data-analyticsid="rek-date-year-input"
                             data-testid="rek-date-year-input"
                             id="rek-date-year-input"
-                            label="year"
                             maxlength="4"
                             name="year"
                             placeholder="Year"
@@ -381,6 +389,7 @@ exports[`PreprintForm component 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -442,6 +451,7 @@ exports[`PreprintForm component 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 
@@ -743,13 +753,14 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                           class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                         >
                           <input
+                            aria-describedby="rek-date-date-helper-text"
                             aria-invalid="true"
+                            aria-label="Day"
                             class="MuiInputBase-input MuiInput-input Mui-disabled css-MuiInputBase-input-MuiInput-input"
                             data-analyticsid="rek-date-day-input"
                             data-testid="rek-date-day-input"
                             disabled=""
                             id="rek-date-day-input"
-                            label="day"
                             maxlength="2"
                             name="day"
                             placeholder="Day"
@@ -759,7 +770,9 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                         </div>
                       </div>
                       <p
+                        aria-live="polite"
                         class="MuiFormHelperText-root Mui-error css-MuiFormHelperText-root"
+                        id="rek-date-date-helper-text"
                       >
                         Year required
                       </p>
@@ -767,6 +780,12 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                     <div
                       class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-grow css-MuiGrid-root"
                     >
+                      <label
+                        class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-MuiFormLabel-root-MuiInputLabel-root"
+                        id="rek-date-month-label"
+                      >
+                        Month
+                      </label>
                       <div
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiSelect-root css-MuiInputBase-root-MuiInput-root-MuiSelect-root"
                       >
@@ -775,7 +794,7 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                           aria-expanded="false"
                           aria-haspopup="listbox"
                           aria-invalid="true"
-                          aria-labelledby="rek-date-month-select"
+                          aria-labelledby="rek-date-month-label rek-date-month-select"
                           class="MuiSelect-select MuiSelect-standard Mui-disabled Mui-error MuiInputBase-input MuiInput-input Mui-disabled css-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiInput-input"
                           data-analyticsid="rek-date-month-select"
                           data-testid="rek-date-month-select"
@@ -792,7 +811,6 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                           data-testid="rek-date-month-input"
                           disabled=""
                           id="rek-date-month-input"
-                          label="month"
                           maxlength="2"
                           name="month"
                           placeholder="Month"
@@ -823,12 +841,12 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                         >
                           <input
                             aria-invalid="true"
+                            aria-label="Year"
                             class="MuiInputBase-input MuiInput-input Mui-disabled css-MuiInputBase-input-MuiInput-input"
                             data-analyticsid="rek-date-year-input"
                             data-testid="rek-date-year-input"
                             disabled=""
                             id="rek-date-year-input"
-                            label="year"
                             maxlength="4"
                             name="year"
                             placeholder="Year"
@@ -963,6 +981,7 @@ exports[`PreprintForm component with all fields disabled 1`] = `
                         class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary Mui-disabled Mui-error MuiInputBase-fullWidth MuiInputBase-formControl css-MuiInputBase-root-MuiInput-root"
                       >
                         <input
+                          aria-describedby="authors-error"
                           aria-invalid="true"
                           aria-label="Author's name as published"
                           autocomplete="off"
@@ -1025,6 +1044,7 @@ exports[`PreprintForm component with all fields disabled 1`] = `
             <span
               class="MuiTypography-root MuiTypography-caption css-MuiTypography-root"
               data-testid="authors-error"
+              id="authors-error"
             >
               <span>
                 Please 

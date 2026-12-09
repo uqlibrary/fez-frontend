@@ -43,6 +43,52 @@ describe('Component ContributorForm', () => {
         expect(getByTestId('rek-contributor-add').disabled).toBeTruthy();
     });
 
+    it('links the name input to both its helper text and the editor error', () => {
+        const { getByTestId } = setup({ required: true, errorDescriptionId: 'editor-error' });
+        const input = getByTestId('rek-contributor-input');
+
+        expect(input).toHaveAttribute('aria-describedby', 'editor-error');
+        fireEvent.change(input, { target: { value: '1'.repeat(256) } });
+        expect(getByTestId('rek-contributor-helper-text')).toBeInTheDocument();
+        expect(input).toHaveAttribute('aria-describedby', 'rek-contributor-helper-text editor-error');
+    });
+
+    it.each([
+        [
+            'the locale field id',
+            { nameAsPublishedFieldId: 'authors-name-as-published-field' },
+            'authors-name-as-published-field',
+        ],
+        ['the default field id', {}, 'name-as-published'],
+    ])(
+        'falls back to %s for the helper text link when contributorFormId is not set',
+        (_, localeOverrides, expectedId) => {
+            const { getByRole } = setup({
+                required: true,
+                contributorFormId: undefined,
+                errorDescriptionId: 'editor-error',
+                locale: {
+                    descriptionStep1: 'Step 1 description',
+                    addButton: 'Add author',
+                    nameAsPublishedLabel: 'Please enter author name',
+                    ...localeOverrides,
+                },
+            });
+            const input = getByRole('textbox');
+
+            fireEvent.change(input, { target: { value: '1'.repeat(256) } });
+            expect(input).toHaveAttribute('aria-describedby', `${expectedId}-helper-text editor-error`);
+        },
+    );
+
+    it('preserves the read-only input when linking an editor error', () => {
+        const { getByTestId } = setup({ hideNamesPopoverForm: false, errorDescriptionId: 'editor-error' });
+        const input = getByTestId('rek-contributor-input');
+
+        expect(input).toHaveAttribute('readonly');
+        expect(input).toHaveAttribute('aria-describedby', 'editor-error');
+    });
+
     it('should validate new contributor maxlength correctly', () => {
         const { getByTestId } = setup();
 

@@ -389,7 +389,7 @@ export const getErrorAlertProps = ({
                     </ul>
                 </span>
             );
-            alertProps = { ...alertLocale.validationAlert, message: message };
+            alertProps = { ...alertLocale.validationAlert, announce: 'off', message: message };
         }
     }
     return alertProps;
