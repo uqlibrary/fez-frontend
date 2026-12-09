@@ -173,7 +173,12 @@ export const NewListEditor = ({
                     {...((locale && locale.header) || {})}
                 />
             )}
-            <div id={`${listEditorId}-list`} data-testid={`${listEditorId}-list`} {...scrollStyle}>
+            <div
+                id={`${listEditorId}-list`}
+                data-testid={`${listEditorId}-list`}
+                {...(!!errorText ? { 'aria-describedby': `${listEditorId}-helper-text` } : {})}
+                {...scrollStyle}
+            >
                 {itemsList.map((item, index) => (
                     <ListRow
                         key={JSON.stringify(item) + index}
@@ -194,7 +199,12 @@ export const NewListEditor = ({
                     />
                 ))}
             </div>
-            <FormHelperText error={error} children={errorText} />
+            <FormHelperText
+                error={error}
+                children={errorText}
+                id={`${listEditorId}-helper-text`}
+                data-testid={`${listEditorId}-helper-text`}
+            />
         </div>
     );
 };

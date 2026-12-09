@@ -21,6 +21,42 @@ function setup(testProps = {}, renderMethod = render) {
 }
 
 describe('ContributorsEditor', () => {
+    it('links the name and affiliation inputs to the editor error only while it is displayed', () => {
+        const { getByTestId, queryByTestId, rerender } = setup({
+            isNtro: true,
+            state: { error: 'Contributors are required' },
+        });
+        const input = getByTestId('test-input');
+        const affiliation = getByTestId('org-affiliation-select');
+
+        expect(getByTestId('test-error')).toHaveAttribute('id', 'test-error');
+        expect(input).toHaveAttribute('aria-describedby', 'test-error');
+        expect(affiliation).toHaveAttribute('aria-describedby', 'test-error');
+
+        rerender(
+            <WithReduxStore>
+                <ContributorsEditor
+                    author={{ aut_id: 1 }}
+                    contributorEditorId="test"
+                    locale={locale.components.contributors.field}
+                    hideNamesPopoverForm
+                    isNtro
+                    state={{}}
+                />
+            </WithReduxStore>,
+        );
+        expect(queryByTestId('test-error')).not.toBeInTheDocument();
+        expect(input).not.toHaveAttribute('aria-describedby');
+        expect(affiliation).not.toHaveAttribute('aria-describedby');
+    });
+
+    it('links a locally generated editor error to the read-only name input', () => {
+        const { getByTestId } = setup({ required: true, hideNamesPopoverForm: false });
+
+        expect(getByTestId('test-error')).toHaveAttribute('id', 'test-error');
+        expect(getByTestId('test-input')).toHaveAttribute('aria-describedby', 'test-error');
+    });
+
     it('renders full component with a defined className', () => {
         const { container } = setup({ className: 'requiredField' });
         expect(container).toMatchSnapshot();

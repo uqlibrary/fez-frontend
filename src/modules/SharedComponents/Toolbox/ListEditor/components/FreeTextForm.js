@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
+import FormHelperText from '@mui/material/FormHelperText';
 import Button from '@mui/material/Button';
 import { isValidKeyword } from 'config/validation';
 import { indexOf } from 'lodash';
@@ -35,6 +35,7 @@ export const FreeTextForm = ({
 }) => {
     const [item, setItem] = useState(itemSelectedToEdit || '');
     const [itemSubmitted, setItemSubmitted] = useState(false);
+    const helperTextId = `${listEditorId}-helper-text`;
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const onItemChange = useCallback(...onItemChangeCallback(setItem, normalize));
@@ -71,6 +72,7 @@ export const FreeTextForm = ({
 
     const { inputFieldLabel, inputFieldHint, remindToAddText, addButtonLabel, editButtonLabel } = locale;
     const inputLengthText = isValid(item);
+    const hasHelperText = remindToAdd && remindToAddText && item.length !== 0 && !isValid(item);
     return (
         <Grid
             container
@@ -99,19 +101,18 @@ export const FreeTextForm = ({
                             ref: textField,
                             'data-analyticsid': `${listEditorId}-input`,
                             'data-testid': `${listEditorId}-input`,
+
+                            ...(hasHelperText ? { 'aria-describedby': helperTextId } : {}),
+                        },
+                        formHelperText: {
+                            'aria-live': 'polite',
                         },
                     }}
                 />
-                {remindToAdd && remindToAddText && item.length !== 0 && !isValid(item) && (
-                    <Typography
-                        variant="caption"
-                        sx={{
-                            mt: '8px',
-                            color: '#f06f0d',
-                        }}
-                    >
+                {hasHelperText && (
+                    <FormHelperText error id={helperTextId} data-testid={helperTextId} aria-live="polite">
                         {remindToAddText}
-                    </Typography>
+                    </FormHelperText>
                 )}
             </Grid>
             <Grid size={{ xs: 12, sm: 2 }}>

@@ -8,6 +8,7 @@ import { DATA_COLLECTION_CREATOR_ROLES } from 'config/general';
 export const RoleField = props => {
     return (
         <AutoCompleteSelectField
+            errorText={null}
             {...props}
             autoCompleteSelectFieldId={
                 !!props.autoCompleteSelectFieldId ? props.autoCompleteSelectFieldId : 'rek-author-role'
@@ -15,7 +16,6 @@ export const RoleField = props => {
             itemsList={!!props.itemsList ? props.itemsList : DATA_COLLECTION_CREATOR_ROLES}
             allowFreeText={props.allowFreeText || false}
             clearOnSelect={props.clearInput}
-            errorText={null}
             error={props.error}
             getOptionLabel={item => (!!item && String(item.text)) || ''}
             defaultValue={(!!props.value && props.value) || null}

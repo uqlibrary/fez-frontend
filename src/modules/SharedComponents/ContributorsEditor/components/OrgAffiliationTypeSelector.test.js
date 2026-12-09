@@ -21,6 +21,18 @@ function setup(testProps = {}) {
 }
 
 describe('OrgAffiliationTypeSelector tests ', () => {
+    it('links the select control to the supplied error description', () => {
+        const { getByRole } = setup({ errorDescriptionId: 'contributor-error' });
+
+        expect(getByRole('combobox')).toHaveAttribute('aria-describedby', 'contributor-error');
+    });
+
+    it.each([null, undefined])('omits the error description when its ID is %s', errorDescriptionId => {
+        const { getByRole } = setup({ errorDescriptionId });
+
+        expect(getByRole('combobox')).not.toHaveAttribute('aria-describedby');
+    });
+
     it('should render component with default values', () => {
         const { container } = setup();
         expect(container).toMatchSnapshot();

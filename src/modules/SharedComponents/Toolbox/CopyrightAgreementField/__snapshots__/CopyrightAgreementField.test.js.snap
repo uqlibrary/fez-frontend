@@ -9,6 +9,7 @@ exports[`Component CopyrightAgreement should render default view 1`] = `
       class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeMedium css-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
     >
       <input
+        aria-invalid="true"
         class="PrivateSwitchBase-input css-MuiSwitchBase-root"
         data-analyticsid="test-input"
         data-indeterminate="false"

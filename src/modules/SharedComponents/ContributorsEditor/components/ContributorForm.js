@@ -38,6 +38,7 @@ export const ContributorForm = ({
     disabled,
     disableNameAsPublished = false,
     displayCancel = false,
+    errorDescriptionId,
     isContributorAssigned,
     isNtro,
     locale = {
@@ -226,9 +227,29 @@ export const ContributorForm = ({
     const openNamesForm = event => namesFormRef.current.open(event, contributor?.nameAsPublished);
 
     const renderNameField = props => {
+        const nameHasError =
+            !isContributorAssigned &&
+            (isNtro ? contributor.affiliation !== '' : !!required) &&
+            !isValid(contributor.nameAsPublished);
+        const nameErrorText = nameHasError ? validation.maxLength255Validator(contributor.nameAsPublished) : undefined;
+        const inputProps = errorDescriptionId
+            ? {
+                  ...props?.inputProps,
+                  'aria-describedby': [
+                      props?.inputProps?.['aria-describedby'],
+                      nameErrorText &&
+                          `${contributorFormId ?? (locale.nameAsPublishedFieldId || 'name-as-published')}-helper-text`,
+                      errorDescriptionId,
+                  ]
+                      .filter(Boolean)
+                      .join(' '),
+              }
+            : props?.inputProps;
+
         return (
             <TextField
                 {...props}
+                inputProps={inputProps}
                 fullWidth
                 id={locale.nameAsPublishedFieldId || 'name-as-published'}
                 textFieldId={contributorFormId}
@@ -240,18 +261,8 @@ export const ContributorForm = ({
                 disabled={disabled || disableNameAsPublished || (!canEdit && isNtro && contributor.affiliation === '')}
                 required={required}
                 autoComplete="off"
-                error={
-                    !isContributorAssigned &&
-                    (isNtro ? contributor.affiliation !== '' : !!required) &&
-                    !isValid(contributor.nameAsPublished)
-                }
-                errorText={
-                    !isContributorAssigned &&
-                    (isNtro ? contributor.affiliation !== '' : !!required) &&
-                    !isValid(contributor.nameAsPublished)
-                        ? validation.maxLength255Validator(contributor.nameAsPublished)
-                        : undefined
-                }
+                error={nameHasError}
+                errorText={nameErrorText}
             />
         );
     };
@@ -286,6 +297,7 @@ export const ContributorForm = ({
                             affiliation={contributor.affiliation}
                             onAffiliationChange={handleAffiliationChange}
                             error={required && !contributor.affiliation && !isContributorAssigned}
+                            errorDescriptionId={errorDescriptionId}
                             disabled={disabled}
                         />
                     </Grid>
@@ -420,6 +432,7 @@ ContributorForm.propTypes = {
     disabled: PropTypes.bool,
     disableNameAsPublished: PropTypes.bool,
     displayCancel: PropTypes.bool,
+    errorDescriptionId: PropTypes.string,
     isContributorAssigned: PropTypes.bool,
     isNtro: PropTypes.bool,
     locale: PropTypes.object,
