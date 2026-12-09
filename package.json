@@ -251,6 +251,7 @@
   },
   "overrides": {
     "cross-spawn": "^7.1.2",
+    "unzipper": ">=0.12.4",
     "prosemirror-view": "^1.42.6",
     "compression": "^1.8.2",
     "source-map-js": "^1.2.2",
