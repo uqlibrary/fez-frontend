@@ -727,4 +727,68 @@ describe('ContributorsEditor', () => {
         );
         expect(queryByText(authorName)).toBeInTheDocument();
     });
+
+    describe('scale of significance with form reducer', () => {
+        const sos = name => ({
+            id: 0,
+            key: 0,
+            value: { plainText: 'Missing', htmlText: 'Missing' },
+            author: { rek_author: name },
+        });
+        const contributor = (name, id) => ({ nameAsPublished: name, aut_id: id, affiliations: [] });
+        const sosProps = (scaleOfSignificance, value) => ({
+            useFormReducer: true,
+            isAdmin: true,
+            name: 'test',
+            actions: { updateAdminScaleSignificance: jest.fn() },
+            scaleOfSignificance,
+            value,
+        });
+
+        it('adds an item to the scale and dispatches it when a contributor is added via props', () => {
+            const props = sosProps([], [contributor('A', 1)]);
+            const { rerender } = setup(props);
+            // the editor copies the scale from props into its state when it changes
+            setup({ ...props, scaleOfSignificance: [sos('A')] }, rerender);
+            expect(props.actions.updateAdminScaleSignificance).not.toHaveBeenCalled();
+
+            setup(
+                { ...props, scaleOfSignificance: [sos('A')], value: [contributor('A', 1), contributor('B', 2)] },
+                rerender,
+            );
+            expect(props.actions.updateAdminScaleSignificance).toHaveBeenCalledTimes(1);
+            expect(props.actions.updateAdminScaleSignificance).toHaveBeenCalledWith([
+                expect.objectContaining({ author: { rek_author: 'A' } }),
+                expect.objectContaining({ author: { rek_author: 'B' } }),
+            ]);
+        });
+
+        it('removes an item from the scale and dispatches it when a contributor is removed', () => {
+            const props = sosProps([], [contributor('A', 1), contributor('B', 2)]);
+            const { rerender } = setup(props);
+            setup({ ...props, scaleOfSignificance: [sos('A'), sos('B')] }, rerender);
+
+            setup({ ...props, scaleOfSignificance: [sos('A'), sos('B')], value: [contributor('A', 1)] }, rerender);
+            expect(props.actions.updateAdminScaleSignificance).toHaveBeenCalledTimes(1);
+            expect(props.actions.updateAdminScaleSignificance).toHaveBeenCalledWith([
+                expect.objectContaining({ author: { rek_author: 'A' } }),
+            ]);
+        });
+
+        it('does not dispatch when the scale of significance changes via props', () => {
+            const props = sosProps([sos('A')], [contributor('A', 1)]);
+            const { rerender } = setup(props);
+
+            setup({ ...props, scaleOfSignificance: [sos('A'), sos('B')] }, rerender);
+            expect(props.actions.updateAdminScaleSignificance).not.toHaveBeenCalled();
+        });
+
+        it('does not dispatch when unrelated props change', () => {
+            const props = sosProps([sos('A')], [contributor('A', 1)]);
+            const { rerender } = setup(props);
+
+            setup({ ...props, disabled: true }, rerender);
+            expect(props.actions.updateAdminScaleSignificance).not.toHaveBeenCalled();
+        });
+    });
 });

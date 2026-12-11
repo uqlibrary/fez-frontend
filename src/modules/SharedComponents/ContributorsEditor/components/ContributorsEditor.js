@@ -78,61 +78,80 @@ export class ContributorsEditor extends PureComponent {
 
     constructor(props) {
         super(props);
-        const items = this.getContributorsWithAffiliationsFromProps(props);
+        const items = ContributorsEditor.getContributorsWithAffiliationsFromProps(props);
         this.state = {
             contributors: items,
+            // previous values, used by getDerivedStateFromProps to detect changes
+            prevContributors: items,
+            prevValueJson: JSON.stringify(props.value),
+            prevIsNtro: props.isNtro,
+            prevScaleOfSignificance: props.scaleOfSignificance,
+            // scale of significance list that needs to be synced to the form reducer, see componentDidUpdate
+            scaleOfSignificanceToDispatch: null,
             error: this.props.required && !hasAtLeastOneItemSelected(items) && locale.validationErrors.authorRequired,
             errorMessage: '',
             isCurrentAuthorSelected: false,
             contributorIndexSelectedToEdit: null,
-            scaleOfSignificance: this.buildInitialScaleOfSignificance(props),
+            scaleOfSignificance: ContributorsEditor.buildInitialScaleOfSignificance(props),
             locale: props.locale,
         };
         this.props.onChange?.(this.state.contributors);
     }
 
-    componentDidUpdate(prevProps, prevState) {
+    static getDerivedStateFromProps(props, state) {
+        const nextState = {
+            prevIsNtro: props.isNtro,
+            prevScaleOfSignificance: props.scaleOfSignificance,
+        };
+        let contributors = state.contributors;
+
         // Authors, not used by SoS
-        if (JSON.stringify(prevProps?.value) !== JSON.stringify(this.props?.value)) {
-            const items = this.getContributorsWithAffiliationsFromProps(this.props);
-            // TODO: Refactor to avoid calling setState inside componentDidUpdate.
-            // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update
-            this.setState({
-                contributors: items,
-                error:
-                    this.props.required && !hasAtLeastOneItemSelected(items) && locale.validationErrors.authorRequired,
-            });
+        const valueJson = JSON.stringify(props.value);
+        if (valueJson !== state.prevValueJson) {
+            contributors = ContributorsEditor.getContributorsWithAffiliationsFromProps(props);
+            nextState.contributors = contributors;
+            nextState.error =
+                props.required && !hasAtLeastOneItemSelected(contributors) && locale.validationErrors.authorRequired;
+            nextState.prevValueJson = valueJson;
         }
+        nextState.prevContributors = contributors;
+
+        // == SoS specific section
+        if (props.isNtro === true && state.prevIsNtro !== props.isNtro) {
+            nextState.scaleOfSignificance = ContributorsEditor.buildInitialScaleOfSignificance(props);
+        } else if (props.useFormReducer) {
+            const updated = diff(props.scaleOfSignificance, state.prevScaleOfSignificance);
+            if (Object.keys(updated).length > 0) {
+                nextState.scaleOfSignificance = props.scaleOfSignificance;
+            } else if (contributors !== state.prevContributors) {
+                const newSos = ContributorsEditor.handleSoSChange(
+                    state.prevContributors,
+                    contributors,
+                    state.scaleOfSignificance,
+                );
+                if (newSos) {
+                    nextState.scaleOfSignificance = newSos;
+                    nextState.scaleOfSignificanceToDispatch = newSos;
+                }
+            }
+        }
+        // == End SoS specific section
+
+        return nextState;
+    }
+
+    componentDidUpdate(prevProps, prevState) {
+        // notify parent component when local state has been updated, eg contributors added/removed/reordered
         if (!isArrayDeeplyEqual(prevState?.contributors, this.state?.contributors)) {
             this.props.onChange?.(this.state.contributors);
         }
 
-        // == SoS specific section
-        if (this.props.isNtro === true && prevProps.isNtro !== this.props.isNtro) {
-            // TODO: Refactor to avoid calling setState inside componentDidUpdate.
-            // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update
-            this.setState({ scaleOfSignificance: this.buildInitialScaleOfSignificance(this.props) });
-            // notify parent component when local state has been updated, eg contributors added/removed/reordered
-        } else if (this.props.useFormReducer) {
-            const updated = diff(this.props.scaleOfSignificance, prevProps.scaleOfSignificance);
-            if (Object.keys(updated).length > 0) {
-                // TODO: Refactor to avoid calling setState inside componentDidUpdate.
-                // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update
-                this.setState({ scaleOfSignificance: this.props.scaleOfSignificance });
-            } else {
-                const newSos = this.handleSoSChange(
-                    prevState.contributors,
-                    this.state.contributors,
-                    this.props.scaleOfSignificance,
-                );
-                // TODO: Refactor to avoid calling setState inside componentDidUpdate.
-                // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update
-                this.setState({ scaleOfSignificance: newSos });
-            }
+        if (this.state.scaleOfSignificanceToDispatch !== prevState.scaleOfSignificanceToDispatch) {
+            this.props.actions.updateAdminScaleSignificance(this.state.scaleOfSignificanceToDispatch);
         }
-        // == End SoS specific section
     }
-    buildInitialScaleOfSignificance = props => {
+
+    static buildInitialScaleOfSignificance = props => {
         if (!props.isNtro) return [];
 
         const scaleOfSignificance = [];
@@ -194,10 +213,10 @@ export class ContributorsEditor extends PureComponent {
         return scaleOfSignificance;
     };
 
-    getContributorsFromProps = props => props.value || (props?.name && props?.value) || [];
+    static getContributorsFromProps = props => props.value || (props?.name && props?.value) || [];
 
-    getContributorsWithAffiliationsFromProps = props => {
-        const authors = this.getContributorsFromProps(props);
+    static getContributorsWithAffiliationsFromProps = props => {
+        const authors = ContributorsEditor.getContributorsFromProps(props);
         if (authors.every(author => !!author.affiliations)) return authors;
 
         const affiliations = props.record?.fez_author_affiliation ?? [];
@@ -423,10 +442,13 @@ export class ContributorsEditor extends PureComponent {
         );
     };
 
-    handleSoSChange = (oldContribs, newContribs) => {
+    /**
+     * @returns the updated scale of significance list, or null if the contributors haven't changed
+     */
+    static handleSoSChange = (oldContribs, newContribs, currentSoS) => {
         const updated = diff(oldContribs, newContribs);
         if (Object.keys(updated).length < 1) {
-            return this.state.scaleOfSignificance;
+            return null;
         } else {
             // First check for length changes - that means either a new contrib is added, or one is deleted.
             // Check if one is Added.
@@ -445,15 +467,15 @@ export class ContributorsEditor extends PureComponent {
                     },
                 };
                 if (newContribs.length > 1) {
-                    newList = [...this.state.scaleOfSignificance, newItem];
-                } else if (this.state?.scaleOfSignificance?.length === 0) {
+                    newList = [...currentSoS, newItem];
+                } else if (currentSoS?.length === 0) {
                     newList = [newItem]; // reset newList if incoming SoS value is not populated
                 } else {
-                    newList = this.state.scaleOfSignificance; // otherwise reset to incoming SoS prop value
+                    newList = currentSoS; // otherwise reset to incoming SoS prop value
                 }
             } else if (oldContribs.length > newContribs.length) {
                 let found = false;
-                newList = [...this.state.scaleOfSignificance];
+                newList = [...currentSoS];
                 oldContribs.map((contributor, index) => {
                     if (!found && JSON.stringify(contributor) !== JSON.stringify(newContribs[index])) {
                         newList.splice(index, 1);
@@ -462,11 +484,11 @@ export class ContributorsEditor extends PureComponent {
                 });
             } else {
                 const changedIndexes = [];
-                const scaleOfSignificance = [...this.state.scaleOfSignificance];
-                this.state.scaleOfSignificance.length > 0 &&
-                    newContribs.length === this.state.scaleOfSignificance.length &&
+                const scaleOfSignificance = [...currentSoS];
+                currentSoS.length > 0 &&
+                    newContribs.length === currentSoS.length &&
                     newContribs.map((contrib, index) => {
-                        if (contrib.nameAsPublished !== this.state.scaleOfSignificance[index].author.rek_author) {
+                        if (contrib.nameAsPublished !== currentSoS[index].author.rek_author) {
                             changedIndexes.push(index);
                         }
                     });
@@ -479,15 +501,13 @@ export class ContributorsEditor extends PureComponent {
                 if (changedIndexes.length === 2) {
                     // It's an order change
 
-                    scaleOfSignificance[changedIndexes[0]] = this.state.scaleOfSignificance[changedIndexes[1]];
-                    scaleOfSignificance[changedIndexes[1]] = this.state.scaleOfSignificance[changedIndexes[0]];
+                    scaleOfSignificance[changedIndexes[0]] = currentSoS[changedIndexes[1]];
+                    scaleOfSignificance[changedIndexes[1]] = currentSoS[changedIndexes[0]];
                 }
 
                 newList = scaleOfSignificance;
             }
             const dedupedList = uniqWith(newList, (a, b) => a.author.rek_author === b.author.rek_author);
-            this.props.actions.updateAdminScaleSignificance(dedupedList);
-
             return dedupedList;
         }
     };
