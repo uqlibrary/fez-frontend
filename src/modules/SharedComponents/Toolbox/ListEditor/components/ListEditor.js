@@ -72,11 +72,13 @@ export default class ListEditor extends Component {
     constructor(props) {
         super(props);
         const valuesAsJson = this.getPropValueAsJson(props);
+        const itemList = valuesAsJson
+            ? this.mapValueToList(props.searchKey?.value, valuesAsJson)
+            : /* istanbul ignore next */ [];
         this.state = {
             prevValuesAsJson: valuesAsJson,
-            itemList: valuesAsJson
-                ? this.mapValueToList(props.searchKey?.value, valuesAsJson)
-                : /* istanbul ignore next */ [],
+            itemList,
+            prevItemList: itemList,
             itemIndexSelectedToEdit: null,
             value: JSON.stringify(''),
             transformedState: JSON.stringify(''),
@@ -92,26 +94,35 @@ export default class ListEditor extends Component {
     }
 
     static getDerivedStateFromProps(props, state) {
+        let nextState = null;
+        let itemList = state.itemList;
+
         const propsValueJsonString = JSON.stringify(props.value || '');
         if (propsValueJsonString !== state.value && propsValueJsonString !== state.transformedState) {
-            const newList = props.value
+            itemList = props.value
                 ? props.value.map(item => item[props.searchKey?.value])
                 : /* istanbul ignore next */ [];
-            return {
-                value: propsValueJsonString,
-                itemList: newList,
+            nextState = { value: propsValueJsonString, itemList };
+        }
+
+        // Keep transformedState in sync with itemList here (rather than in componentDidUpdate), so that the value
+        // echoed back by the parent via props.value is not mistaken for an external change.
+        if (itemList !== state.prevItemList) {
+            nextState = {
+                ...nextState,
+                prevItemList: itemList,
+                transformedState: JSON.stringify(
+                    itemList.map((item, index) => props.transformFunction(props.searchKey, item, index)),
+                ),
             };
         }
-        return null;
+        return nextState;
     }
+
     componentDidUpdate(prevProps, prevState) {
         if (this.props.onChange && !isArrayDeeplyEqual(prevState.itemList, this.state.itemList)) {
             // notify parent component when local state has been updated, eg itemList added/removed/reordered
-            const transformedState = this.transformOutput(this.state.itemList);
-            // TODO: Refactor to avoid calling setState inside componentDidUpdate.
-            // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update
-            this.setState({ transformedState: JSON.stringify(transformedState) });
-            this.props.onChange(transformedState);
+            this.props.onChange(this.transformOutput(this.state.itemList));
         }
     }
 
