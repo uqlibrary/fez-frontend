@@ -775,6 +775,19 @@ describe('ContributorsEditor', () => {
             ]);
         });
 
+        it('keeps the existing scale when the first contributor is added and a scale is already populated', () => {
+            const props = sosProps([], []);
+            const { rerender } = setup(props);
+            setup({ ...props, scaleOfSignificance: [sos('Existing')] }, rerender);
+            expect(props.actions.updateAdminScaleSignificance).not.toHaveBeenCalled();
+
+            setup({ ...props, scaleOfSignificance: [sos('Existing')], value: [contributor('A', 1)] }, rerender);
+            expect(props.actions.updateAdminScaleSignificance).toHaveBeenCalledTimes(1);
+            expect(props.actions.updateAdminScaleSignificance).toHaveBeenCalledWith([
+                expect.objectContaining({ author: { rek_author: 'Existing' } }),
+            ]);
+        });
+
         it('does not dispatch when the scale of significance changes via props', () => {
             const props = sosProps([sos('A')], [contributor('A', 1)]);
             const { rerender } = setup(props);
