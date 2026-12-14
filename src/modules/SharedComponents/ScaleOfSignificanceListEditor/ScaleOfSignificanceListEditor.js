@@ -83,6 +83,8 @@ export class ScaleOfSignificanceListEditor extends Component {
             formMode: 'edit',
         };
         this.state.originalItemList = this.state.itemList;
+        // previous prop value, used by getDerivedStateFromProps to detect changes
+        this.state.prevScaleOfSignificance = props.scaleOfSignificance;
 
         this.transformOutput = this.transformOutput.bind(this);
         this.saveChangeToItem = this.saveChangeToItem.bind(this);
@@ -94,6 +96,14 @@ export class ScaleOfSignificanceListEditor extends Component {
         this.showFormInEditMode = this.showFormInEditMode.bind(this);
     }
 
+    static getDerivedStateFromProps(props, state) {
+        const nextState = { prevScaleOfSignificance: props.scaleOfSignificance };
+        if (Object.keys(diff(props.scaleOfSignificance, state.prevScaleOfSignificance)).length > 0) {
+            nextState.itemList = [...props.scaleOfSignificance];
+        }
+        return nextState;
+    }
+
     componentDidUpdate(prevProps, prevState) {
         /* istanbul ignore else */
         if (
@@ -103,16 +113,11 @@ export class ScaleOfSignificanceListEditor extends Component {
             this.props.onChange(this.transformOutput(this.state.itemList));
         }
 
-        if (Object.keys(diff(this.props.scaleOfSignificance, prevProps.scaleOfSignificance)).length > 0) {
-            // TODO: Refactor to avoid calling setState inside componentDidUpdate.
-            // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-update
-            this.setState({
-                itemList: [...this.props.scaleOfSignificance],
-            });
-        } else if (Object.keys(diff(this.state.itemList, prevState.itemList)).length > 0) {
+        if (Object.keys(diff(this.state.itemList, prevState.itemList)).length > 0) {
             this.props.actions.updateAdminScaleSignificance(this.state.itemList);
         }
     }
+
     transformOutput = items => {
         return items.map((item, index) => this.props.transformFunction(this.props.searchKey, item, index));
     };

@@ -1,5 +1,7 @@
 import React from 'react';
-import ScaleOfSignificanceListEditor from '../ScaleOfSignificanceListEditor';
+import ScaleOfSignificanceListEditor, {
+    ScaleOfSignificanceListEditor as UnconnectedEditor,
+} from '../ScaleOfSignificanceListEditor';
 import { render, WithReduxStore, fireEvent, within, setRichTextEditorValue } from 'test-utils';
 
 const defaultProps = {
@@ -213,5 +215,57 @@ describe('ScaleOfSignificanceListEditor tests', () => {
         fireEvent.click(getByTestId('test-list-editor-list-row-0-move-down'));
         expect(getByTestId('test-list-editor-list-row-0')).toHaveTextContent(/Author 1/);
         expect(getByTestId('test-list-editor-list-row-1')).toHaveTextContent(/Author 2/);
+    });
+
+    describe('scale of significance from props', () => {
+        const sos = (name, order) => ({
+            id: order,
+            key: 1,
+            value: { plainText: 'Statement', htmlText: 'Statement' },
+            author: { rek_author: name, rek_author_order: order },
+        });
+        const renderUnconnected = props => (
+            <UnconnectedEditor
+                {...defaultProps}
+                name="test"
+                value={undefined}
+                actions={{ updateAdminScaleSignificance: jest.fn() }}
+                {...props}
+            />
+        );
+
+        it('replaces the list when the scaleOfSignificance prop changes and notifies onChange and the reducer', () => {
+            const onChange = jest.fn();
+            const actions = { updateAdminScaleSignificance: jest.fn() };
+            const props = { onChange, actions, scaleOfSignificance: [] };
+            const { rerender, getByTestId, queryByTestId } = render(renderUnconnected(props));
+            expect(queryByTestId('test-list-editor-list-row-0')).not.toBeInTheDocument();
+            expect(onChange).not.toHaveBeenCalled();
+            expect(actions.updateAdminScaleSignificance).not.toHaveBeenCalled();
+
+            const updated = [sos('Author 1', 0), sos('Author 2', 1)];
+            rerender(renderUnconnected({ ...props, scaleOfSignificance: updated }));
+
+            expect(getByTestId('test-list-editor-list-row-0')).toHaveTextContent(/Author 1/);
+            expect(getByTestId('test-list-editor-list-row-1')).toHaveTextContent(/Author 2/);
+            expect(onChange).toHaveBeenCalledTimes(1);
+            expect(onChange).toHaveBeenCalledWith([
+                { rek_value: updated[0], rek_order: 1 },
+                { rek_value: updated[1], rek_order: 2 },
+            ]);
+            expect(actions.updateAdminScaleSignificance).toHaveBeenCalledTimes(1);
+            expect(actions.updateAdminScaleSignificance).toHaveBeenCalledWith(updated);
+        });
+
+        it('does nothing when an unrelated prop changes', () => {
+            const onChange = jest.fn();
+            const actions = { updateAdminScaleSignificance: jest.fn() };
+            const props = { onChange, actions, scaleOfSignificance: [sos('Author 1', 0)] };
+            const { rerender } = render(renderUnconnected(props));
+
+            rerender(renderUnconnected({ ...props, disabled: true, scaleOfSignificance: [sos('Author 1', 0)] }));
+            expect(onChange).not.toHaveBeenCalled();
+            expect(actions.updateAdminScaleSignificance).not.toHaveBeenCalled();
+        });
     });
 });
