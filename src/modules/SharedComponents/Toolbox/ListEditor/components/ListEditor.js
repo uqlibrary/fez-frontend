@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import ListRowHeader from './ListRowHeader';
 import ListRow from './ListRow';
@@ -7,132 +7,86 @@ import { GenericTemplate } from './GenericTemplate';
 import FormHelperText from '@mui/material/FormHelperText';
 import { isArrayDeeplyEqual } from '../../../../../helpers/general';
 
-export default class ListEditor extends Component {
-    static propTypes = {
-        formComponent: PropTypes.oneOfType([PropTypes.func.isRequired, PropTypes.object.isRequired]),
-        inputField: PropTypes.oneOfType([
-            PropTypes.object, // eg connected auto complete fields
-            PropTypes.func,
-        ]),
-        className: PropTypes.string,
-        searchKey: PropTypes.object.isRequired,
-        maxCount: PropTypes.number,
-        isValid: PropTypes.func,
-        disabled: PropTypes.bool,
-        onChange: PropTypes.func,
-        locale: PropTypes.object,
-        hideReorder: PropTypes.bool,
-        distinctOnly: PropTypes.bool,
-        error: PropTypes.bool,
-        errorText: PropTypes.string,
-        remindToAdd: PropTypes.bool,
-        transformFunction: PropTypes.func.isRequired,
-        maxInputLength: PropTypes.number,
-        inputNormalizer: PropTypes.func,
-        rowItemTemplate: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
-        category: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-        required: PropTypes.bool,
-        scrollList: PropTypes.bool,
-        scrollListHeight: PropTypes.number,
-        canEdit: PropTypes.bool,
-        getItemSelectedToEdit: PropTypes.func,
-        listEditorId: PropTypes.string.isRequired,
-        onAddItem: PropTypes.func,
-    };
+export const mapValueToList = (key, valueAsJson) =>
+    valueAsJson ? valueAsJson.map(item => item[key]) : /* istanbul ignore next */ [];
 
-    static defaultProps = {
-        canEdit: false,
-        hideReorder: false,
-        distinctOnly: false,
-        searchKey: {
-            value: 'rek_value',
-            order: 'rek_order',
-        },
-        maxCount: 0,
-        transformFunction: (searchKey, item, index) => ({
-            [searchKey.value]: item,
-            [searchKey.order]: index + 1,
-        }),
-        rowItemTemplate: GenericTemplate,
-        inputNormalizer: value => value,
+export const DEFAULT_LOCALE = {
+    form: {
         locale: {
-            form: {
-                locale: {
-                    inputFieldLabel: 'NoLabel',
-                },
-            },
+            inputFieldLabel: 'NoLabel',
         },
-        required: false,
-        scrollList: false,
-        scrollListHeight: 250,
-        getItemSelectedToEdit: (list, index) => list[index] || null,
-        onAddItem: state => state,
-    };
+    },
+};
+export const DEFAULT_SEARCH_KEY = {
+    value: 'rek_value',
+    order: 'rek_order',
+};
+export const DEFAULT_TRANSFORM = (searchKey, item, index) => ({
+    [searchKey.value]: item,
+    [searchKey.order]: index + 1,
+});
+export const DEFAULT_ITEM_SELECTED_TO_EDIT = (list, index) => list[index] || null;
+export const DEFAULT_ON_ADD_ITEM = state => state;
+export const DEFAULT_NORMALISER = value => value;
 
-    constructor(props) {
-        super(props);
-        const valuesAsJson = this.getPropValueAsJson(props);
-        const itemList = valuesAsJson
-            ? this.mapValueToList(props.searchKey?.value, valuesAsJson)
-            : /* istanbul ignore next */ [];
-        this.state = {
-            prevValuesAsJson: valuesAsJson,
-            itemList,
-            prevItemList: itemList,
-            itemIndexSelectedToEdit: null,
-            value: JSON.stringify(''),
-            transformedState: JSON.stringify(''),
-        };
+const ListEditor = ({
+    formComponent: FormComponent,
+    inputField,
+    className,
+    isValid,
+    disabled,
+    onChange,
+    error,
+    errorText,
+    remindToAdd,
+    maxInputLength,
+    category,
+    listEditorId,
+    required = false,
+    scrollList = false,
+    scrollListHeight = 250,
+    canEdit = false,
+    hideReorder = false,
+    distinctOnly = false,
+    maxCount = 0,
+    rowItemTemplate = GenericTemplate,
+    searchKey = DEFAULT_SEARCH_KEY,
+    locale = DEFAULT_LOCALE,
+    transformFunction = DEFAULT_TRANSFORM,
+    getItemSelectedToEdit = DEFAULT_ITEM_SELECTED_TO_EDIT,
+    onAddItem = DEFAULT_ON_ADD_ITEM,
+    inputNormalizer = DEFAULT_NORMALISER,
+    ...props
+}) => {
+    const value = props?.value;
+    const [itemList, setItemList] = useState(() => mapValueToList(searchKey?.value, value));
+    const [itemIndexSelectedToEdit, setItemIndexSelectedToEdit] = useState(null);
 
-        this.transformOutput = this.transformOutput.bind(this);
-        this.addItem = this.addItem.bind(this);
-        this.moveUpList = this.moveUpList.bind(this);
-        this.moveDownList = this.moveDownList.bind(this);
-        this.deleteItem = this.deleteItem.bind(this);
-        this.deleteAllItems = this.deleteAllItems.bind(this);
-        this.editItem = this.editItem.bind(this);
+    const [prevValueJson, setPrevValueJson] = useState(JSON.stringify(props.value || ''));
+    const prevItemList = useRef(itemList);
+
+    const transformedList = useMemo(
+        () => itemList.map((item, i) => transformFunction(searchKey, item, i)),
+        [itemList, transformFunction, searchKey],
+    );
+    const transformedState = useMemo(() => JSON.stringify(transformedList), [transformedList]);
+
+    // replaces getDerivedStateFromProps
+    const valueJson = JSON.stringify(value || '');
+    if (valueJson !== prevValueJson) {
+        setPrevValueJson(valueJson);
+        // ignore the parent echoing back the value we just emitted via onChange
+        if (valueJson !== transformedState) {
+            setItemList(mapValueToList(searchKey?.value, value));
+        }
     }
 
-    static getDerivedStateFromProps(props, state) {
-        let nextState = null;
-        let itemList = state.itemList;
-
-        const propsValueJsonString = JSON.stringify(props.value || '');
-        if (propsValueJsonString !== state.value && propsValueJsonString !== state.transformedState) {
-            itemList = props.value
-                ? props.value.map(item => item[props.searchKey?.value])
-                : /* istanbul ignore next */ [];
-            nextState = { value: propsValueJsonString, itemList };
+    useEffect(() => {
+        if (onChange && !isArrayDeeplyEqual(prevItemList.current, itemList)) {
+            onChange(transformedList);
         }
-
-        // Keep transformedState in sync with itemList here (rather than in componentDidUpdate), so that the value
-        // echoed back by the parent via props.value is not mistaken for an external change.
-        if (itemList !== state.prevItemList) {
-            nextState = {
-                ...nextState,
-                prevItemList: itemList,
-                transformedState: JSON.stringify(
-                    itemList.map((item, index) => props.transformFunction(props.searchKey, item, index)),
-                ),
-            };
-        }
-        return nextState;
-    }
-
-    componentDidUpdate(prevProps, prevState) {
-        if (this.props.onChange && !isArrayDeeplyEqual(prevState.itemList, this.state.itemList)) {
-            // notify parent component when local state has been updated, eg itemList added/removed/reordered
-            this.props.onChange(this.transformOutput(this.state.itemList));
-        }
-    }
-
-    mapValueToList = (key, valueAsJson) =>
-        valueAsJson ? valueAsJson.map(item => item[key]) : /* istanbul ignore next */ [];
-    getPropValueAsJson = props => (props?.name && props?.value ? props?.value : []);
-
-    transformOutput = items => {
-        return items.map((item, index) => this.props.transformFunction(this.props.searchKey, item, index));
-    };
+        prevItemList.current = itemList;
+    }, [itemList, transformedList, onChange]);
 
     /**
      *  if item is not selected to edit
@@ -144,9 +98,9 @@ export default class ListEditor extends Component {
      * @param list array
      * @returns bool
      */
-    isItemInTheList = (item, list) => {
+    const isItemInTheList = (item, list) => {
         if ((!!item.key && !!item.value) || (!!item.id && !!item.value)) {
-            if (this.state.itemIndexSelectedToEdit === null) {
+            if (itemIndexSelectedToEdit === null) {
                 return (
                     list.filter(listItem => {
                         return (
@@ -175,12 +129,11 @@ export default class ListEditor extends Component {
         }
     };
 
-    addItem = item => {
+    const addItem = item => {
         if (
             !!item &&
-            (this.props.maxCount === 0 || this.state.itemList.length < this.props.maxCount) &&
-            ((this.props.distinctOnly && !this.isItemInTheList(item, this.state.itemList)) ||
-                (!this.props.distinctOnly && this.state.itemList.indexOf(item) === -1))
+            (maxCount === 0 || itemList.length < maxCount) &&
+            ((distinctOnly && !isItemInTheList(item, itemList)) || (!distinctOnly && itemList.indexOf(item) === -1))
         ) {
             let newState = {};
             // If when the item is submitted, there is no maxCount,
@@ -188,182 +141,183 @@ export default class ListEditor extends Component {
             if ((!!item.key && !!item.value) || (!!item.id && !!item.value)) {
                 // Item is an object with {key: 'something', value: 'something'} - as per FoR codes
                 // OR item is an object with {id: 'PID:1234', value: 'Label'} - as per related datasets
-                if (this.state.itemIndexSelectedToEdit !== null && this.state.itemIndexSelectedToEdit > -1) {
+                if (itemIndexSelectedToEdit !== null && itemIndexSelectedToEdit > -1) {
                     newState = {
                         itemList: [
-                            ...this.state.itemList.slice(0, this.state.itemIndexSelectedToEdit),
+                            ...itemList.slice(0, itemIndexSelectedToEdit),
                             item,
-                            ...this.state.itemList.slice(this.state.itemIndexSelectedToEdit + 1),
+                            ...itemList.slice(itemIndexSelectedToEdit + 1),
                         ],
                         itemIndexSelectedToEdit: null,
                     };
                 } else {
-                    newState = {
-                        itemList: [...this.state.itemList, item],
-                    };
+                    newState = { itemList: [...itemList, item] };
                 }
             } else if (!!item && !item.key && !item.value && item.includes('|')) {
                 // Item is a string with pipes in it - we will strip and separate the values to be individual keywords
-                const commaSepListToArray = item.split('|'); // Convert the string to an array of values
-                // Filter out empty array values
+                const commaSepListToArray = item.split('|');
                 const cleanArray = commaSepListToArray.filter(item => item.trim() !== '');
-                const totalArray = [...this.state.itemList, ...cleanArray]; // Merge into the list
-                if (totalArray.length > this.props.maxCount && this.props.maxCount > 0) {
-                    // If the final list is longer that maxCount, trim it back
-                    totalArray.length = this.props.maxCount;
+                const totalArray = [...itemList, ...cleanArray];
+                if (totalArray.length > maxCount && maxCount > 0) {
+                    totalArray.length = maxCount;
                 }
-                newState = {
-                    itemList: [...totalArray],
-                };
+                newState = { itemList: [...totalArray] };
             } else {
-                if (this.state.itemIndexSelectedToEdit !== null && this.state.itemIndexSelectedToEdit > -1) {
-                    const itemSelected = !!this.state.itemList[this.state.itemIndexSelectedToEdit].key
-                        ? {
-                              ...this.state.itemList[this.state.itemIndexSelectedToEdit],
-                              key: item,
-                          }
+                if (itemIndexSelectedToEdit !== null && itemIndexSelectedToEdit > -1) {
+                    const itemSelected = !!itemList[itemIndexSelectedToEdit].key
+                        ? { ...itemList[itemIndexSelectedToEdit], key: item }
                         : item;
                     newState = {
                         itemList: [
-                            ...this.state.itemList.slice(0, this.state.itemIndexSelectedToEdit),
+                            ...itemList.slice(0, itemIndexSelectedToEdit),
                             itemSelected,
-                            ...this.state.itemList.slice(this.state.itemIndexSelectedToEdit + 1),
+                            ...itemList.slice(itemIndexSelectedToEdit + 1),
                         ],
                         itemIndexSelectedToEdit: null,
                     };
                 } else {
                     // Item is just a string - so just add it
-                    newState = { itemList: [...this.state.itemList, item] };
+                    newState = { itemList: [...itemList, item] };
                 }
             }
-            this.setState((this.props.onAddItem && this.props.onAddItem(newState)) || newState);
+
+            // onAddItem lets the caller adjust the new state (e.g. sort the list) before it is applied
+            const result = onAddItem(newState) || newState;
+            setItemList(result.itemList);
+            if ('itemIndexSelectedToEdit' in result) setItemIndexSelectedToEdit(result.itemIndexSelectedToEdit);
         }
     };
 
-    moveUpList = (item, index) => {
+    const moveUpList = (item, index) => {
         /* istanbul ignore next */
         if (index === 0) return;
-        const nextList = this.state.itemList[index - 1];
-        this.setState({
-            itemList: [
-                ...this.state.itemList.slice(0, index - 1),
-                item,
-                nextList,
-                ...this.state.itemList.slice(index + 1),
-            ],
-        });
+        const nextList = itemList[index - 1];
+        setItemList([...itemList.slice(0, index - 1), item, nextList, ...itemList.slice(index + 1)]);
     };
 
-    moveDownList = (item, index) => {
+    const moveDownList = (item, index) => {
         /* istanbul ignore next */
-        if (index === this.state.itemList.length - 1) return;
-        const nextList = this.state.itemList[index + 1];
-        this.setState({
-            itemList: [...this.state.itemList.slice(0, index), nextList, item, ...this.state.itemList.slice(index + 2)],
-        });
+        if (index === itemList.length - 1) return;
+        const nextList = itemList[index + 1];
+        setItemList([...itemList.slice(0, index), nextList, item, ...itemList.slice(index + 2)]);
     };
 
-    deleteItem = (item, index) => {
-        this.setState({
-            itemList: this.state.itemList.filter((_, i) => i !== index),
-        });
+    const deleteItem = (item, index) => {
+        setItemList(itemList.filter((_, i) => i !== index));
     };
 
-    deleteAllItems = () => {
-        this.setState({
-            itemList: [],
-        });
+    const deleteAllItems = () => {
+        setItemList([]);
     };
 
-    editItem = index => {
-        this.setState({
-            itemIndexSelectedToEdit: index,
-        });
+    const editItem = index => {
+        setItemIndexSelectedToEdit(index);
     };
-    render() {
-        const renderListsRows = this.state.itemList.map((item, index) => {
-            return (
-                <ListRow
-                    key={item.key || item.id || `${item}-${index}`}
-                    index={index}
-                    item={item}
-                    canMoveDown={index !== this.state.itemList.length - 1}
-                    canMoveUp={index !== 0}
-                    onMoveUp={this.moveUpList}
-                    onMoveDown={this.moveDownList}
-                    onDelete={this.deleteItem}
-                    onEdit={this.editItem}
-                    {...((this.props.locale && this.props.locale.row) || {})}
-                    hideReorder={this.props.hideReorder}
-                    disabled={this.props.disabled}
-                    itemTemplate={this.props.rowItemTemplate}
-                    canEdit={this.props.canEdit}
-                    listRowId={`${this.props.listEditorId}-list-row-${index}`}
-                />
-            );
-        });
+
+    const renderListsRows = itemList.map((item, index) => {
         return (
-            <div
-                className={`${this.props.className}`}
-                id={`${this.props.listEditorId}-list-editor`}
-                data-testid={`${this.props.listEditorId}-list-editor`}
-            >
-                <this.props.formComponent
-                    inputField={this.props.inputField}
-                    key={
-                        (!!this.state.itemIndexSelectedToEdit && `${this.props.listEditorId}-form`) ||
-                        'list-editor-form'
-                    }
-                    onAdd={this.addItem}
-                    remindToAdd={this.props.remindToAdd}
-                    {...((this.props.locale && this.props.locale.form) || {})}
-                    isValid={this.props.isValid}
-                    error={this.props.error}
-                    disabled={
-                        this.props.disabled ||
-                        (this.props.maxCount > 0 && this.state.itemList.length >= this.props.maxCount)
-                    }
-                    maxInputLength={this.props.maxInputLength}
-                    normalize={this.props.inputNormalizer}
-                    category={this.props.category}
-                    required={this.props.required}
-                    itemSelectedToEdit={this.props.getItemSelectedToEdit(
-                        this.state.itemList,
-                        this.state.itemIndexSelectedToEdit,
-                    )}
-                    itemIndexSelectedToEdit={this.state.itemIndexSelectedToEdit}
-                    listEditorId={this.props.listEditorId}
-                />
-                {this.state.itemList.length > 0 && (
-                    <ListRowHeader
-                        onDeleteAll={this.deleteAllItems}
-                        hideReorder={this.props.hideReorder || this.state.itemList.length < 2}
-                        disabled={this.props.disabled}
-                        listEditorId={this.props.listEditorId}
-                        {...((this.props.locale && this.props.locale.header) || {})}
-                    />
-                )}
-                {!!this.props.scrollList && this.state.itemList.length >= this.props.scrollListHeight / 55 ? (
-                    <div
-                        className={'ListEditor-scrollable-list'}
-                        id={`${this.props.listEditorId}-list`}
-                        data-testid={`${this.props.listEditorId}-list`}
-                        style={{
-                            width: '100%',
-                            height: this.props.scrollListHeight,
-                            overflowX: 'hidden',
-                            overflowY: 'scroll',
-                        }}
-                    >
-                        {renderListsRows}
-                    </div>
-                ) : (
-                    <div id={`${this.props.listEditorId}-list`} data-testid={`${this.props.listEditorId}-list`}>
-                        {renderListsRows}
-                    </div>
-                )}
-                <FormHelperText error={this.props.error} children={this.props.errorText} />
-            </div>
+            <ListRow
+                key={item.key || item.id || `${item}-${index}`}
+                index={index}
+                item={item}
+                canMoveDown={index !== itemList.length - 1}
+                canMoveUp={index !== 0}
+                onMoveUp={moveUpList}
+                onMoveDown={moveDownList}
+                onDelete={deleteItem}
+                onEdit={editItem}
+                {...((locale && locale.row) || {})}
+                hideReorder={hideReorder}
+                disabled={disabled}
+                itemTemplate={rowItemTemplate}
+                canEdit={canEdit}
+                listRowId={`${listEditorId}-list-row-${index}`}
+            />
         );
-    }
-}
+    });
+
+    return (
+        <div className={`${className}`} id={`${listEditorId}-list-editor`} data-testid={`${listEditorId}-list-editor`}>
+            <FormComponent
+                inputField={inputField}
+                key={(!!itemIndexSelectedToEdit && `${listEditorId}-form`) || 'list-editor-form'}
+                onAdd={addItem}
+                remindToAdd={remindToAdd}
+                {...((locale && locale.form) || {})}
+                isValid={isValid}
+                error={error}
+                disabled={disabled || (maxCount > 0 && itemList.length >= maxCount)}
+                maxInputLength={maxInputLength}
+                normalize={inputNormalizer}
+                category={category}
+                required={required}
+                itemSelectedToEdit={getItemSelectedToEdit(itemList, itemIndexSelectedToEdit)}
+                itemIndexSelectedToEdit={itemIndexSelectedToEdit}
+                listEditorId={listEditorId}
+            />
+            {itemList.length > 0 && (
+                <ListRowHeader
+                    onDeleteAll={deleteAllItems}
+                    hideReorder={hideReorder || itemList.length < 2}
+                    disabled={disabled}
+                    listEditorId={listEditorId}
+                    {...((locale && locale.header) || {})}
+                />
+            )}
+            {!!scrollList && itemList.length >= scrollListHeight / 55 ? (
+                <div
+                    className={'ListEditor-scrollable-list'}
+                    id={`${listEditorId}-list`}
+                    data-testid={`${listEditorId}-list`}
+                    style={{
+                        width: '100%',
+                        height: scrollListHeight,
+                        overflowX: 'hidden',
+                        overflowY: 'scroll',
+                    }}
+                >
+                    {renderListsRows}
+                </div>
+            ) : (
+                <div id={`${listEditorId}-list`} data-testid={`${listEditorId}-list`}>
+                    {renderListsRows}
+                </div>
+            )}
+            <FormHelperText error={error} children={errorText} />
+        </div>
+    );
+};
+
+ListEditor.propTypes = {
+    formComponent: PropTypes.oneOfType([PropTypes.func.isRequired, PropTypes.object.isRequired]),
+    inputField: PropTypes.oneOfType([
+        PropTypes.object, // eg connected auto complete fields
+        PropTypes.func,
+    ]),
+    className: PropTypes.string,
+    searchKey: PropTypes.object.isRequired,
+    maxCount: PropTypes.number,
+    isValid: PropTypes.func,
+    disabled: PropTypes.bool,
+    onChange: PropTypes.func,
+    locale: PropTypes.object,
+    hideReorder: PropTypes.bool,
+    distinctOnly: PropTypes.bool,
+    error: PropTypes.bool,
+    errorText: PropTypes.string,
+    remindToAdd: PropTypes.bool,
+    transformFunction: PropTypes.func.isRequired,
+    maxInputLength: PropTypes.number,
+    inputNormalizer: PropTypes.func,
+    rowItemTemplate: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
+    category: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    required: PropTypes.bool,
+    scrollList: PropTypes.bool,
+    scrollListHeight: PropTypes.number,
+    canEdit: PropTypes.bool,
+    getItemSelectedToEdit: PropTypes.func,
+    listEditorId: PropTypes.string.isRequired,
+    onAddItem: PropTypes.func,
+};
+
+export default ListEditor;
