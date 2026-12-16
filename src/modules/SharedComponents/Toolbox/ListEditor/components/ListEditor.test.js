@@ -377,191 +377,377 @@ describe('ListEditor tests', () => {
         expect(container).toMatchSnapshot();
     });
 
-    describe('Class instance', () => {
-        const getInstance = props => {
-            const instance = new ListEditor(props ?? defaultProps);
-            instance.setState = jest.fn(newState => {
-                instance.state = { ...instance.state, ...newState };
+    describe('adding, editing and removing items', () => {
+        const listCount = () => document.querySelector('[data-testid=test-list]').childElementCount;
+        const toValue = items => items.map(item => ({ value: item }));
+        const lastChange = onChange => onChange.mock.calls[onChange.mock.calls.length - 1][0];
+        const listFrom = onChange => lastChange(onChange).map(entry => entry.value);
+
+        const setupWithForm = (testProps = {}) => {
+            const form = { current: null };
+            const FormStub = props => {
+                form.current = props;
+                return <div data-testid="form-component" />;
+            };
+            const onChange = jest.fn();
+            const utils = setup({
+                formComponent: FormStub,
+                onChange,
+                canEdit: true,
+                ...(testProps.items ? { name: 'test', value: toValue(testProps.items) } : {}),
+                ...testProps,
             });
-            return instance;
+            return {
+                ...utils,
+                form,
+                onChange,
+                add: item =>
+                    act(() => {
+                        form.current.onAdd(item);
+                    }),
+                edit: index =>
+                    act(() => {
+                        fireEvent.click(utils.getByTestId(`test-list-row-${index}-edit`));
+                    }),
+            };
         };
 
-        it('should render an item to the list', () => {
-            const instance = getInstance();
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem('one');
-            expect(instance.state.itemList.length).toEqual(1);
+        it('should add a string item to the list', () => {
+            const { add, onChange } = setupWithForm();
+            expect(listCount()).toEqual(0);
+            add('one');
+            expect(listCount()).toEqual(1);
+            expect(lastChange(onChange)).toEqual([{ value: 'one', order: 1 }]);
         });
 
-        it('should render an object item to the list', () => {
-            const instance = getInstance();
-
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem({ id: 'test', value: 'test value' });
-            expect(instance.state.itemList.length).toEqual(1);
+        it('should add an object item to the list', () => {
+            const { add, onChange } = setupWithForm();
+            add({ id: 'test', value: 'test value' });
+            expect(listCount()).toEqual(1);
+            expect(listFrom(onChange)).toEqual([{ id: 'test', value: 'test value' }]);
         });
 
         it('should update an object item in the list', () => {
-            const instance = getInstance();
+            const { add, edit, form, onChange } = setupWithForm();
+            add({ id: 'test', value: 'test value' });
+            expect(form.current.itemIndexSelectedToEdit).toBeNull();
 
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem({ id: 'test', value: 'test value' });
-            expect(instance.state.itemList.length).toEqual(1);
-            instance.editItem(0);
-            instance.addItem({ id: 'test', value: 'testing value' });
-            expect(instance.state.itemList.length).toEqual(1);
-            expect(instance.state.itemList).toEqual([{ id: 'test', value: 'testing value' }]);
+            edit(0);
+            expect(form.current.itemIndexSelectedToEdit).toEqual(0);
+            expect(form.current.itemSelectedToEdit).toEqual({ id: 'test', value: 'test value' });
+
+            add({ id: 'test', value: 'testing value' });
+            expect(listCount()).toEqual(1);
+            expect(listFrom(onChange)).toEqual([{ id: 'test', value: 'testing value' }]);
+            expect(form.current.itemIndexSelectedToEdit).toBeNull();
         });
 
-        it('should update an string item in the list', () => {
-            const instance = getInstance();
-
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem({ id: 'test', key: 'key', value: 'test value' });
-            expect(instance.state.itemList.length).toEqual(1);
-            instance.editItem(0);
-            instance.addItem('newKey');
-            expect(instance.state.itemList.length).toEqual(1);
-            expect(instance.state.itemList).toEqual([{ id: 'test', key: 'newKey', value: 'test value' }]);
+        it('should update the key of an item with a key when a string is submitted for edit', () => {
+            const { add, edit, onChange } = setupWithForm();
+            add({ id: 'test', key: 'key', value: 'test value' });
+            edit(0);
+            add('newKey');
+            expect(listCount()).toEqual(1);
+            expect(listFrom(onChange)).toEqual([{ id: 'test', key: 'newKey', value: 'test value' }]);
         });
 
-        it('should render items not more than maxCount', () => {
-            const instance = getInstance({ ...defaultProps, maxCount: 1 });
-
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem('one');
-            expect(instance.state.itemList.length).toEqual(1);
-            instance.addItem('two');
-            expect(instance.state.itemList.length).toEqual(1);
+        it('should replace a string item when a string is submitted for edit', () => {
+            const { add, edit, onChange } = setupWithForm({ items: ['one', 'two'] });
+            edit(1);
+            add('three');
+            expect(listFrom(onChange)).toEqual(['one', 'three']);
         });
 
-        it('should not add null item to the list', () => {
-            const instance = getInstance();
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem(undefined);
-            instance.addItem(null);
-            instance.addItem('');
-            expect(instance.state.itemList.length).toEqual(0);
+        it('should not add more items than maxCount and should disable the form when it is reached', () => {
+            const { add, form } = setupWithForm({ maxCount: 1 });
+            expect(form.current.disabled).toBeFalsy();
+            add('one');
+            expect(listCount()).toEqual(1);
+            expect(form.current.disabled).toBe(true);
+            add('two');
+            expect(listCount()).toEqual(1);
         });
 
-        it('should delete an item from the list', () => {
-            const instance = getInstance();
-            instance.setState({ itemList: ['one', 'two', 'three'] });
-            expect(instance.state.itemList.length).toEqual(3);
-            instance.deleteItem('one', 0);
-            expect(instance.state.itemList.length).toEqual(2);
+        it('should not add an empty item to the list', () => {
+            const { add, onChange } = setupWithForm();
+            add(undefined);
+            add(null);
+            add('');
+            expect(listCount()).toEqual(0);
+            expect(onChange).not.toHaveBeenCalled();
         });
 
-        it('should render items individually when comma separated not more than maxCount', () => {
-            const instance = getInstance({ ...defaultProps, maxCount: 5 });
-
-            expect(instance.state.itemList.length).toEqual(0);
-            instance.addItem('one');
-            expect(instance.state.itemList.length).toEqual(1);
-            instance.addItem('two|three|four');
-            expect(instance.state.itemList.length).toEqual(4);
-            instance.addItem('two|three|four||five||');
-            expect(instance.state.itemList.length).toEqual(5);
-        });
-
-        it('should set item to edit index', () => {
-            const instance = getInstance();
-            instance.setState = jest.fn(newState => {
-                instance.state = { ...instance.state, ...newState };
+        it('should delete an item from the list', async () => {
+            const { getByTestId, onChange } = setupWithForm({ items: ['one', 'two', 'three'] });
+            expect(listCount()).toEqual(3);
+            act(() => {
+                fireEvent.click(getByTestId('test-list-row-0-delete'));
             });
-            instance.setState({ itemList: ['one', 'two', 'three'] });
-            instance.editItem(1);
-            expect(instance.state.itemIndexSelectedToEdit).toEqual(1);
-        });
-
-        it('should not add duplicate item with the same "key" in the list', () => {
-            const instance = getInstance({ maxCount: 0, distinctOnly: true });
-
-            instance.setState({
-                itemList: [
-                    { key: '1234-1234', value: { ulrichs: {} } },
-                    { key: '1234-1111', value: { ulrichs: {} } },
-                ],
+            await waitFor(() => expect(getByTestId('confirm-test-list-row-0-delete')).toBeInTheDocument());
+            act(() => {
+                fireEvent.click(getByTestId('confirm-test-list-row-0-delete'));
             });
-            instance.addItem({ key: '1234-1234', value: { sherpaRomeo: {}, ulrichs: {} } });
-            expect(instance.state.itemList.length).toEqual(2); // dupe not added
-            instance.addItem({ key: '1234-1235', value: { sherpaRomeo: {}, ulrichs: {} } });
-            expect(instance.state.itemList.length).toEqual(3);
+            expect(listCount()).toEqual(2);
+            expect(listFrom(onChange)).toEqual(['two', 'three']);
         });
 
-        it('should not add duplicate item with the same "id" in the list', () => {
-            const instance = getInstance({ maxCount: 0, distinctOnly: true });
+        it('should add pipe separated text as individual items, trimmed to maxCount', () => {
+            const { add, onChange } = setupWithForm({ maxCount: 5 });
+            add('one');
+            expect(listCount()).toEqual(1);
+            add('two|three|four');
+            expect(listCount()).toEqual(4);
+            add('two|three|four||five||');
+            expect(listCount()).toEqual(5);
+            expect(listFrom(onChange)).toEqual(['one', 'two', 'three', 'four', 'two']);
+        });
 
-            instance.setState({
-                itemList: [
+        it('should add every pipe separated item when there is no maxCount', () => {
+            const { add, onChange } = setupWithForm();
+            add('one|two||three|');
+            expect(listFrom(onChange)).toEqual(['one', 'two', 'three']);
+        });
+
+        it('should set the item to edit index', () => {
+            const { edit, form } = setupWithForm({ items: ['one', 'two', 'three'] });
+            edit(1);
+            expect(form.current.itemIndexSelectedToEdit).toEqual(1);
+            expect(form.current.itemSelectedToEdit).toEqual('two');
+        });
+
+        describe('with distinctOnly', () => {
+            it('should not add a duplicate item with the same "key"', () => {
+                const { add } = setupWithForm({
+                    distinctOnly: true,
+                    items: [
+                        { key: '1234-1234', value: 'one' },
+                        { key: '1234-1111', value: 'two' },
+                    ],
+                });
+                add({ key: '1234-1234', value: 'another' });
+                expect(listCount()).toEqual(2); // dupe not added
+                add({ key: '1234-1235', value: 'three' });
+                expect(listCount()).toEqual(3);
+            });
+
+            it('should not add a duplicate item with the same "id"', () => {
+                const { add } = setupWithForm({
+                    distinctOnly: true,
+                    items: [
+                        { id: 1234, value: 'test' },
+                        { id: 2345, value: 'testing' },
+                    ],
+                });
+                add({ id: 1234, value: 'test' });
+                expect(listCount()).toEqual(2); // dupe not added
+                add({ id: 1235, value: 'testing testing' });
+                expect(listCount()).toEqual(3);
+            });
+
+            it('should not add a duplicate item with the same text', () => {
+                const { add } = setupWithForm({ distinctOnly: true, items: ['test', 'testing'] });
+                add('test');
+                expect(listCount()).toEqual(2); // dupe not added
+                add('testing testing');
+                expect(listCount()).toEqual(3);
+            });
+
+            it('should add an edited item with the same "id" but a different "value"', () => {
+                const { add, edit, onChange } = setupWithForm({
+                    distinctOnly: true,
+                    items: [
+                        { id: 1234, value: 'test' },
+                        { id: 2345, value: 'testing' },
+                    ],
+                });
+                add({ id: 1234, value: 'test' });
+                expect(listCount()).toEqual(2); // dupe not added
+                edit(1);
+                add({ id: 2345, value: 'testing testing' });
+                expect(listCount()).toEqual(2);
+                expect(listFrom(onChange)).toEqual([
                     { id: 1234, value: 'test' },
-                    { id: 2345, value: 'testing' },
-                ],
+                    { id: 2345, value: 'testing testing' },
+                ]);
             });
-            instance.addItem({ id: 1234, value: 'test' });
-            expect(instance.state.itemList.length).toEqual(2); // dupe not added
-            instance.addItem({ id: 1235, value: 'testing testing' });
-            expect(instance.state.itemList.length).toEqual(3);
-        });
 
-        it('should not add duplicate item with the same text in the list', () => {
-            const instance = getInstance({ maxCount: 0, distinctOnly: true });
-
-            instance.setState({
-                itemList: ['test', 'testing'],
-            });
-            instance.addItem('test');
-            expect(instance.state.itemList.length).toEqual(2); // dupe not added
-            instance.addItem('testing testing');
-            expect(instance.state.itemList.length).toEqual(3);
-        });
-
-        it('should add edited item with the same "id" but different "value"', () => {
-            const instance = getInstance({ maxCount: 0, distinctOnly: true });
-
-            instance.setState({
-                itemList: [
-                    { id: 1234, value: 'test' },
-                    { id: 2345, value: 'testing' },
-                ],
-            });
-            instance.addItem({ id: 1234, value: 'test' });
-            expect(instance.state.itemList.length).toEqual(2); // dupe not added
-            instance.editItem(1);
-            instance.addItem({ id: 2345, value: 'testing testing' });
-            expect(instance.state.itemList.length).toEqual(2);
-            expect(instance.state.itemList).toEqual([
-                { id: 1234, value: 'test' },
-                { id: 2345, value: 'testing testing' },
-            ]);
-        });
-
-        it('should add edited item with the same "key" but different "value"', () => {
-            const instance = getInstance({ maxCount: 0, distinctOnly: true });
-
-            instance.setState({
-                itemList: [
-                    { key: 'http://www.test.com', value: 'test site' },
+            it('should add an edited item with the same "key" but a different "value"', () => {
+                const { add, edit, onChange } = setupWithForm({
+                    distinctOnly: true,
+                    items: [
+                        { key: 'http://www.test.com', value: 'test site' },
+                        { key: 'http://www.testing.com', value: 'testing site' },
+                    ],
+                });
+                add({ key: 'http://www.test.com', value: 'test site' });
+                expect(listCount()).toEqual(2); // dupe not added
+                edit(0);
+                add({ key: 'http://www.test.com', value: 'test link' });
+                expect(listCount()).toEqual(2);
+                expect(listFrom(onChange)).toEqual([
+                    { key: 'http://www.test.com', value: 'test link' },
                     { key: 'http://www.testing.com', value: 'testing site' },
-                ],
+                ]);
             });
-            instance.addItem({ key: 'http://www.test.com', value: 'test site' });
-            expect(instance.state.itemList.length).toEqual(2); // dupe not added
-            instance.editItem(0);
-            instance.addItem({ key: 'http://www.test.com', value: 'test link' });
-            expect(instance.state.itemList.length).toEqual(2);
-            expect(instance.state.itemList).toEqual([
-                { key: 'http://www.test.com', value: 'test link' },
-                { key: 'http://www.testing.com', value: 'testing site' },
-            ]);
         });
 
-        it('should call given onAddItem function', () => {
-            const onAddItem = jest.fn();
-            const item = { key: 'http://www.test.com', value: 'test link' };
-            const instance = getInstance({ maxCount: 0, distinctOnly: true, onAddItem });
-            instance.addItem(item);
-            expect(onAddItem).toHaveBeenCalledWith({ itemList: [item] });
+        describe('onAddItem', () => {
+            it('should be called with the new state and fall back to it when nothing is returned', () => {
+                const onAddItem = jest.fn();
+                const item = { key: 'http://www.test.com', value: 'test link' };
+                const { add, onChange } = setupWithForm({ distinctOnly: true, onAddItem });
+                add(item);
+                expect(onAddItem).toHaveBeenCalledWith({ itemList: [item] });
+                expect(listFrom(onChange)).toEqual([item]);
+            });
+
+            it('should apply the state it returns', () => {
+                const onAddItem = jest.fn(state => ({ ...state, itemList: [...state.itemList].sort() }));
+                const { add, onChange } = setupWithForm({ onAddItem, items: ['b', 'c'] });
+                add('a');
+                expect(listFrom(onChange)).toEqual(['a', 'b', 'c']);
+            });
+
+            it('should apply an itemIndexSelectedToEdit it returns', () => {
+                const onAddItem = jest.fn(state => ({ ...state, itemIndexSelectedToEdit: 0 }));
+                const { add, form } = setupWithForm({ onAddItem });
+                add('one');
+                expect(form.current.itemIndexSelectedToEdit).toEqual(0);
+            });
+        });
+    });
+
+    it('should use default values for optional props that are omitted', () => {
+        const onChange = jest.fn();
+        const form = { current: null };
+        const FormStub = props => {
+            form.current = props;
+            return <div data-testid="form-component" />;
+        };
+        const { getByTestId } = rtlRender(
+            <ListEditor formComponent={FormStub} listEditorId="test" onChange={onChange} />,
+        );
+        ['a', 'b', 'c', 'd', 'e', 'f'].forEach(item =>
+            act(() => {
+                form.current.onAdd(item);
+            }),
+        );
+
+        // default searchKey, no maxCount limit, and the default (non-scrolling) list
+        expect(onChange).toHaveBeenLastCalledWith(
+            ['a', 'b', 'c', 'd', 'e', 'f'].map((item, index) => ({ rek_value: item, rek_order: index + 1 })),
+        );
+        expect(form.current.disabled).toBeFalsy();
+        expect(form.current.required).toBe(false);
+        expect(getByTestId('test-list')).not.toHaveStyle('overflow-y: scroll');
+        // reordering is available by default
+        expect(getByTestId('test-list-row-1-move-up')).toBeInTheDocument();
+        // not editable by default
+        expect(document.querySelector('[data-testid=test-list-row-1-edit]')).not.toBeInTheDocument();
+        // default normalizer leaves the input untouched
+        expect(form.current.normalize('test')).toBe('test');
+    });
+
+    describe('syncing with the value prop', () => {
+        const items = ['one', 'two'];
+        const valueFor = list => list.map(item => ({ value: item }));
+        const listCount = () => document.querySelector('[data-testid=test-list]').childElementCount;
+
+        it('should render the value without a name and without calling onChange on mount', () => {
+            const onChange = jest.fn();
+            const { getByTestId } = setup({ onChange, value: valueFor(items) });
+            expect(listCount()).toEqual(2);
+            expect(getByTestId('test-list-row-1')).toHaveTextContent('two');
+            expect(onChange).not.toHaveBeenCalled();
+        });
+
+        it('should replace the list when the value prop changes and tell the parent', () => {
+            const onChange = jest.fn();
+            const { rerender, getByTestId } = setup({ onChange, name: 'test', value: valueFor(items) });
+            expect(listCount()).toEqual(2);
+
+            setup({ onChange, name: 'test', value: valueFor(['three']) }, rerender);
+            expect(listCount()).toEqual(1);
+            expect(getByTestId('test-list-row-0')).toHaveTextContent('three');
+            expect(onChange).toHaveBeenCalledTimes(1);
+            expect(onChange).toHaveBeenCalledWith([{ value: 'three', order: 1 }]);
+        });
+
+        it('should empty the list when the value prop becomes empty', () => {
+            const { rerender } = setup({ name: 'test', value: valueFor(items) });
+            setup({ name: 'test', value: undefined }, rerender);
+            expect(listCount()).toEqual(0);
+        });
+
+        it('should keep the list when the parent echoes back the value emitted by onChange', () => {
+            const Parent = () => {
+                const [value, setValue] = React.useState([]);
+                return (
+                    <>
+                        <button data-testid="reset" onClick={() => setValue([])} />
+                        <ListEditor
+                            {...defaultProps}
+                            name="test"
+                            value={value}
+                            onChange={setValue}
+                            formComponent={FreeTextForm}
+                        />
+                    </>
+                );
+            };
+            const { getByTestId } = rtlRender(<Parent />);
+            addItemsToList({ items: ['one', 'two', 'three'], getByTestId });
+            expect(getByTestId('test-list-row-2')).toHaveTextContent('three');
+
+            // a genuine external change after the echo is still applied
+            act(() => {
+                fireEvent.click(getByTestId('reset'));
+            });
+            expect(listCount()).toEqual(0);
+        });
+
+        it('should keep items added locally while the value prop has not changed', () => {
+            const { getByTestId } = setup({ name: 'test', value: [], formComponent: FreeTextForm });
+            addItemsToList({ items: ['one', 'two'], getByTestId });
+            expect(getByTestId('test-list-row-1')).toHaveTextContent('two');
+        });
+
+        it('should not rebuild items from the echoed value when the transform loses information', () => {
+            const form = { current: null };
+            const FormStub = props => {
+                form.current = props;
+                return <div data-testid="form-component" />;
+            };
+            const Parent = () => {
+                const [value, setValue] = React.useState([]);
+                return (
+                    <ListEditor
+                        {...defaultProps}
+                        name="test"
+                        value={value}
+                        onChange={setValue}
+                        formComponent={FormStub}
+                        // only the key survives the round trip through the parent
+                        transformFunction={(searchKey, item, index) => ({
+                            [searchKey.value]: item.key,
+                            [searchKey.order]: index + 1,
+                        })}
+                    />
+                );
+            };
+            const { getByTestId } = rtlRender(<Parent />);
+            act(() => {
+                form.current.onAdd({ key: 'k1', value: 'v1' });
+            });
+            // the row still renders the original object (its value), not the echoed key
+            expect(getByTestId('test-list-row-0')).toHaveTextContent('v1');
+        });
+
+        it('should not call onChange again when an unrelated prop changes', () => {
+            const onChange = jest.fn();
+            const { rerender } = setup({ onChange, name: 'test', value: valueFor(items) });
+            setup({ onChange, name: 'test', value: valueFor(items), disabled: true }, rerender);
+            expect(onChange).not.toHaveBeenCalled();
         });
     });
 });
