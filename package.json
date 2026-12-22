@@ -193,7 +193,7 @@
     "@tiptap/react": "^3.30.5",
     "@types/lodash": "^4.17.16",
     "@vis.gl/react-google-maps": "^1.8.3",
-    "axios": ">=1.20.0",
+    "axios": ">=1.21.0",
     "axios-cache-interceptor": "^1.12.0",
     "can-deparam": "^1.1.1",
     "can-param": "^1.0.4",
@@ -202,6 +202,7 @@
     "debounce-promise": "^3.1.2",
     "deep-object-diff": "^1.1.0",
     "dompurify": "^3.5.1",
+    "es-toolkit": "^1.53.1",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.2",
     "fuse.js": "^6.4.0",
@@ -277,7 +278,8 @@
       "unzipper": "^0.12.5",
       "uuid": "^11.1.1"
     },
-    "http-proxy-middleware": "^4.2.2"
+    "http-proxy-middleware": "^4.2.2",
+    "es-toolkit": "^1.53.1"
   },
   "browserslist": [
     "last 2 Firefox versions",
