@@ -115,7 +115,7 @@
     "eslint-webpack-plugin": "^6.0.0",
     "fork-ts-checker-webpack-plugin": "^9.1.0",
     "globals": "^16.3.0",
-    "html-react-parser": "^5.2.6",
+    "html-react-parser": "^6.1.13",
     "html-webpack-plugin": "^5.5.0",
     "http-proxy-middleware": "^4.2.2",
     "jest": "30.4.2",
@@ -387,7 +387,7 @@
   },
   "jest": {
     "transform": {
-      "node_modules[\\\\/](query-string|filter-obj|split-on-first)[\\\\/].*\\.js$": [
+      "node_modules[\\\\/](query-string|filter-obj|split-on-first|htmlparser2|domhandler|domutils|dom-serializer|domelementtype|entities)[\\\\/].*\\.js$": [
         "<rootDir>/node_modules/babel-jest",
         {
           "plugins": [
@@ -456,7 +456,7 @@
       "^react-router$": "<rootDir>/__mocks__/react-router.js"
     },
     "transformIgnorePatterns": [
-      "<rootDir>/node_modules/(?!(react-router|cookie-es|query-string|filter-obj|split-on-first)/)"
+      "<rootDir>/node_modules/(?!(react-router|cookie-es|query-string|filter-obj|split-on-first|htmlparser2|domhandler|domutils|dom-serializer|domelementtype|entities)/)"
     ],
     "reporters": [
       "default",
